@@ -126,6 +126,9 @@ public static class NotificationsModule
         services.AddIntegrationEventHandler<Platform.Contracts.SubscriptionTrialEnding, EmailOwnerAboutSubscription>();
         services.AddIntegrationEventHandler<Platform.Contracts.BrandClosureRequested, EmailOwnerAboutSubscription>();
         services.AddIntegrationEventHandler<Platform.Contracts.BrandClosureRejected, EmailOwnerAboutSubscription>();
+        services.AddIntegrationEventHandler<Platform.Contracts.BrandSuspended, EmailOwnerAboutSuspension>();
+        services.AddIntegrationEventHandler<Platform.Contracts.BrandReopened, EmailOwnerAboutSuspension>();
+        services.AddIntegrationEventHandler<Platform.Contracts.BrandSuspended, CancelStaffPushOnSuspension>();
         services.AddIntegrationEventHandler<Platform.Contracts.SubscriptionPastDue, EmailOwnerAboutSubscription>();
         services.AddIntegrationEventHandler<Platform.Contracts.SubscriptionReadOnly, EmailOwnerAboutSubscription>();
         services.AddIntegrationEventHandler<Platform.Contracts.SubscriptionReadOnlySoon, EmailOwnerAboutSubscription>();

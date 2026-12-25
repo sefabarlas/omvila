@@ -2,6 +2,7 @@ using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using NodaTime;
+using Omvila.Infrastructure.Security;
 using Omvila.Infrastructure.Sms;
 using Omvila.Infrastructure.WhatsApp;
 using Omvila.Modules.Customers.Contracts;
@@ -21,7 +22,8 @@ internal sealed class NotificationOutbox(
     IOptions<WhatsAppOptions> whatsApp,
     IOptions<SmsOptions> sms,
     IMessageChannelPreferences channelPreferences,
-    ITenantQueries tenants) : INotificationOutbox
+    ITenantQueries tenants,
+    IBrandSuspensionGate suspension) : INotificationOutbox
 {
     public async Task EnqueueSmsAsync(SmsNotification notification, CancellationToken ct)
     {
@@ -81,6 +83,12 @@ internal sealed class NotificationOutbox(
         if (!PushTemplates.TryRender(notification.EventCode, notification.Values, notification.Variant, out _, out _))
         {
             throw new InvalidOperationException($"Push şablonu yok: {notification.EventCode} {notification.Variant}");
+        }
+
+        // Kural: durum-makinesi.md § 10 Sistem işleri (askıda personel ve sahip push'u gitmez; panel kaydı çağıranda yazılır)
+        if (await suspension.IsSuspendedAsync(notification.BrandId, ct))
+        {
+            return;
         }
 
         var zone = DateTimeZoneProviders.Tzdb.GetZoneOrNull(notification.TimeZoneId) ?? DateTimeZoneProviders.Tzdb[PlatformDefaults.DefaultTimeZoneId];

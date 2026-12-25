@@ -216,6 +216,7 @@ MeAppointment detay({
   MeAppointmentDeposit? deposit,
   bool canCancel = true,
   bool canReschedule = true,
+  bool bookingClosed = false,
   bool canReview = false,
   bool canRebook = true,
   MeAppointmentReview? review,
@@ -281,8 +282,10 @@ MeAppointment detay({
     deposit: deposit,
     canCancel: canCancel,
     cancelDeadlineUtc: startUtc.subtract(const Duration(hours: 24)),
-    canReschedule: canReschedule,
-    rescheduleDeadlineUtc: startUtc.subtract(const Duration(hours: 12)),
+    canReschedule: canReschedule && !bookingClosed,
+    rescheduleDeadlineUtc: bookingClosed
+        ? null
+        : startUtc.subtract(const Duration(hours: 12)),
     canReview: canReview,
     canRebook: canRebook,
     review: review,

@@ -76,7 +76,42 @@ internal sealed class Subscription
     /// <summary>Arşivden önceki uyarı yazıldı (bir kez).</summary>
     public Instant? ArchiveSoonNotifiedUtc { get; private set; }
 
+    /// <summary>Marka askıya alınınca sürenin durduğu gün (K3, T-189); süre işliyorsa boş.</summary>
+    public LocalDate? PausedOn { get; private set; }
+
     public Instant CreatedUtc { get; private set; }
+
+    /// <summary>Kalan ve geçen günlerin sayılacağı gün: süre durduysa durduğu gün, işliyorsa bugün (K3).</summary>
+    public LocalDate CountingDay(LocalDate today) => PausedOn is { } paused && paused < today ? paused : today;
+
+    // Kural: durum-makinesi.md § 8 "Askıda süre durur" (K3, T-189)
+    public void Pause(LocalDate today) => PausedOn ??= today;
+
+    /// <summary>
+    /// Marka yeniden açıldı: deneme bitişi, dönem sonu, gecikme, salt okunur ve iptal günleri askıda geçen gün kadar kayar. Dönem başı
+    /// yalnız denemede kayar: ücretli dönemin faturası dönem başıyla eşleşir (SubscriptionBilling), kayarsa ikinci fatura kesilir.
+    /// </summary>
+    // Kural: durum-makinesi.md § 8 "Askıda süre durur" (K3, T-189)
+    public void Resume(LocalDate today)
+    {
+        if (PausedOn is not { } paused)
+        {
+            return;
+        }
+
+        PausedOn = null;
+        var days = Math.Max(0, Period.DaysBetween(paused, today));
+        if (Status == SubscriptionStatus.Trialing)
+        {
+            CurrentPeriodStart = CurrentPeriodStart.PlusDays(days);
+        }
+
+        CurrentPeriodEnd = CurrentPeriodEnd.PlusDays(days);
+        TrialEndsOn = TrialEndsOn?.PlusDays(days);
+        PastDueSince = PastDueSince?.PlusDays(days);
+        ReadOnlySince = ReadOnlySince?.PlusDays(days);
+        CancelledOn = CancelledOn?.PlusDays(days);
+    }
 
     /// <summary>
     /// Plan değişikliği (sözleşme adminChangePlan): hemen geçerlidir, yeni fiyat bir sonraki faturadan uygulanır. Sınır denetimi
@@ -223,6 +258,8 @@ internal sealed class Subscription
     /// </summary>
     public bool CloseOnRequest(LocalDate today, Instant now)
     {
+        // Kural: durum-makinesi.md § 10 — askıdaki marka da kapatma talebiyle iptal edilip arşive geçer; süre yeniden işler.
+        Resume(today);
         if (Status == SubscriptionStatus.Cancelled)
         {
             return false;
@@ -300,9 +337,11 @@ internal sealed class Subscription
 
     private void BecomeActive(LocalDate periodStart, SubscriptionPaymentMethod method)
     {
+        // Gecikme dönem başından sayılır; aradaki fark, ödenmeyen dönemde askıda geçen gündür (K3) ve dönem sonuna eklenir.
+        var pausedDays = PastDueSince is { } since && periodStart == CurrentPeriodStart ? Math.Max(0, Period.DaysBetween(periodStart, since)) : 0;
         Status = SubscriptionStatus.Active;
         CurrentPeriodStart = periodStart;
-        CurrentPeriodEnd = BillingCalendar.PeriodEnd(periodStart, BillingCycle);
+        CurrentPeriodEnd = BillingCalendar.PeriodEnd(periodStart, BillingCycle).PlusDays(pausedDays);
         TrialEndsOn = null;
         PastDueSince = null;
         ReadOnlySince = null;

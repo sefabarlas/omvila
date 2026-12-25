@@ -1,6 +1,6 @@
 # Dilim 13: Markayı askıya alma
 
-> Kapsam ve K1–K6 ürün sahibince onaylandı (24 Aralık 2026). Bütün tasarımlar da onaylandı (24 Aralık 2026). Sözleşme ve alan belgeleri hazır (3. PR). Uygulama ürün sahibinin isteğiyle öne alındı (25 Aralık 2026); kalan PR'lar açılışı beklemeden hazırlanır, canlıya dağıtım ayrı karardır.
+> Kapsam ve K1–K6 ürün sahibince onaylandı (24 Aralık 2026). Bütün tasarımlar da onaylandı (24 Aralık 2026). Sözleşme ve alan belgeleri hazır (3. PR). 4–7. PR'lar hazırlandı (25 Aralık 2026). Uygulama ürün sahibinin isteğiyle öne alındı (25 Aralık 2026); kalan PR'lar açılışı beklemeden hazırlanır, canlıya dağıtım ayrı karardır.
 
 ## Amaç
 OMVILA ekibi, kuralları ihlal eden veya sahte olan bir markanın kullanımını platform panelinden durdurur ve yeniden açar. Veri silinmez, müşterilerin var olan randevuları bozulmaz.

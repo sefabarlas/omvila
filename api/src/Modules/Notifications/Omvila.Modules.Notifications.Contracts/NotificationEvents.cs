@@ -171,6 +171,12 @@ public static class NotificationEvents
     /// <summary>E-posta (Owner): "İşletmenizi kapatma talebiniz sonuçlanmadı" (R1, T-179).</summary>
     public const string OwnerBrandClosureRejected = "owner.brand_closure_rejected";
 
+    /// <summary>Marka askıya alındı (T-189; yalnız e-posta, tercihlerden bağımsız).</summary>
+    public const string OwnerBrandSuspended = "owner.brand_suspended";
+
+    /// <summary>Askıdaki marka yeniden açıldı (T-189; yalnız e-posta, tercihlerden bağımsız).</summary>
+    public const string OwnerBrandReopened = "owner.brand_reopened";
+
     /// <summary>Bildirim paneli ve e-posta (Owner): "SMS gönderen adınız onaylandı" (T-124, T-132; push yok).</summary>
     public const string OwnerSmsSenderApproved = "owner.sms_sender_approved";
 

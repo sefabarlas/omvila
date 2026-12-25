@@ -18,7 +18,8 @@ namespace Omvila.Modules.Platform.Jobs;
 /// PastDue + PastDueGraceDays → ReadOnly; ReadOnly + ReadOnlyToCancelledDays → Cancelled; Cancelled + CancelledArchiveDays
 /// → marka Archived (Tenancy.Contracts <see cref="IBrandBilling"/>, ADR-0006 K4). İşletmeye e-posta olayları (T-143): salt okunura
 /// ReadOnlyNoticeDays kala (bir kez), salt okunur olunca, iptal olunca ve arşive ArchiveNoticeDays kala (bir kez). Ödeme (havale eşleşmesi) durumu ayrıca
-/// <c>IPaymentNoticeSettlement</c> ile değiştirir.
+/// <c>IPaymentNoticeSettlement</c> ile değiştirir. Süresi duran abonelik (<see cref="Subscription.PausedOn"/>; askıdaki marka, K3)
+/// hiçbir adımda işlenmez ve e-posta almaz.
 /// </summary>
 internal sealed partial class AdvanceSubscriptionStatuses(
     PlatformDbContext db,
@@ -54,7 +55,7 @@ internal sealed partial class AdvanceSubscriptionStatuses(
     {
         var horizon = today.PlusDays(settings.TrialEndingNoticeDays);
         var due = await db.Subscriptions
-            .Where(s => s.Status == SubscriptionStatus.Trialing && s.TrialEndingNotifiedUtc == null && s.TrialEndsOn <= horizon && s.TrialEndsOn > today)
+            .Where(s => s.PausedOn == null && s.Status == SubscriptionStatus.Trialing && s.TrialEndingNotifiedUtc == null && s.TrialEndsOn <= horizon && s.TrialEndsOn > today)
             .ToListAsync(ct);
         foreach (var subscription in due.Where(s => s.IsDueForTrialEndingNotice(today, settings.TrialEndingNoticeDays)))
         {
@@ -71,8 +72,9 @@ internal sealed partial class AdvanceSubscriptionStatuses(
         LocalDate today, Instant now, PlatformOptions settings, Dictionary<Guid, string> plans, CancellationToken ct)
     {
         var due = await db.Subscriptions
-            .Where(s => (s.Status == SubscriptionStatus.Trialing && s.TrialEndsOn <= today)
-                || (s.Status == SubscriptionStatus.Active && s.CurrentPeriodEnd < today))
+            .Where(s => s.PausedOn == null
+                && ((s.Status == SubscriptionStatus.Trialing && s.TrialEndsOn <= today)
+                    || (s.Status == SubscriptionStatus.Active && s.CurrentPeriodEnd < today)))
             .ToListAsync(ct);
         foreach (var subscription in due)
         {
@@ -94,7 +96,7 @@ internal sealed partial class AdvanceSubscriptionStatuses(
     // Kural: brif C3 (salt okunurdan önceki son gün; ReadOnlyNoticeDays, gecikme dönemi başına bir kez)
     private async Task NoticeReadOnlySoonAsync(LocalDate today, Instant now, PlatformOptions settings, CancellationToken ct)
     {
-        var due = await db.Subscriptions.Where(s => s.Status == SubscriptionStatus.PastDue && s.ReadOnlySoonNotifiedUtc == null).ToListAsync(ct);
+        var due = await db.Subscriptions.Where(s => s.PausedOn == null && s.Status == SubscriptionStatus.PastDue && s.ReadOnlySoonNotifiedUtc == null).ToListAsync(ct);
         foreach (var subscription in due.Where(s => s.IsDueForReadOnlyNotice(today, settings.PastDueGraceDays, settings.ReadOnlyNoticeDays)))
         {
             subscription.MarkReadOnlySoonNotified(now);
@@ -107,7 +109,7 @@ internal sealed partial class AdvanceSubscriptionStatuses(
     private async Task MarkReadOnlyAsync(LocalDate today, PlatformOptions settings, CancellationToken ct)
     {
         var since = today.PlusDays(-settings.PastDueGraceDays);
-        var due = await db.Subscriptions.Where(s => s.Status == SubscriptionStatus.PastDue && s.PastDueSince <= since).ToListAsync(ct);
+        var due = await db.Subscriptions.Where(s => s.PausedOn == null && s.Status == SubscriptionStatus.PastDue && s.PastDueSince <= since).ToListAsync(ct);
         var account = settings.OmvilaBankAccount is { IsConfigured: true } a ? a : null;
         foreach (var subscription in due)
         {
@@ -127,7 +129,7 @@ internal sealed partial class AdvanceSubscriptionStatuses(
     private async Task CancelAsync(LocalDate today, Instant now, PlatformOptions settings, CancellationToken ct)
     {
         var since = today.PlusDays(-settings.ReadOnlyToCancelledDays);
-        var due = await db.Subscriptions.Where(s => s.Status == SubscriptionStatus.ReadOnly && s.ReadOnlySince <= since).ToListAsync(ct);
+        var due = await db.Subscriptions.Where(s => s.PausedOn == null && s.Status == SubscriptionStatus.ReadOnly && s.ReadOnlySince <= since).ToListAsync(ct);
         foreach (var subscription in due.Where(s => s.IsReadOnlyExpired(today, settings.ReadOnlyToCancelledDays)))
         {
             if (subscription.Cancel(today, now).IsSuccess)
@@ -141,7 +143,7 @@ internal sealed partial class AdvanceSubscriptionStatuses(
     private async Task NoticeArchiveSoonAsync(LocalDate today, Instant now, PlatformOptions settings, CancellationToken ct)
     {
         var due = await db.Subscriptions
-            .Where(s => s.Status == SubscriptionStatus.Cancelled && s.BrandArchivedUtc == null && s.ArchiveSoonNotifiedUtc == null)
+            .Where(s => s.PausedOn == null && s.Status == SubscriptionStatus.Cancelled && s.BrandArchivedUtc == null && s.ArchiveSoonNotifiedUtc == null)
             .ToListAsync(ct);
         foreach (var subscription in due.Where(s => s.IsDueForArchiveNotice(today, settings.CancelledArchiveDays, settings.ArchiveNoticeDays)))
         {
@@ -155,7 +157,7 @@ internal sealed partial class AdvanceSubscriptionStatuses(
     {
         var since = today.PlusDays(-settings.CancelledArchiveDays);
         var due = await db.Subscriptions
-            .Where(s => s.Status == SubscriptionStatus.Cancelled && s.BrandArchivedUtc == null && s.CancelledOn <= since)
+            .Where(s => s.PausedOn == null && s.Status == SubscriptionStatus.Cancelled && s.BrandArchivedUtc == null && s.CancelledOn <= since)
             .ToListAsync(ct);
         foreach (var subscription in due.Where(s => s.IsDueForArchive(today, settings.CancelledArchiveDays)))
         {

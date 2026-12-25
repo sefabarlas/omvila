@@ -3,6 +3,7 @@ using NodaTime;
 using Omvila.Infrastructure.Jobs;
 using Omvila.Infrastructure.Messaging;
 using Omvila.Infrastructure.Persistence;
+using Omvila.Infrastructure.Security;
 using Omvila.Modules.Sales.Contracts;
 using Omvila.Modules.Scheduling.Contracts;
 using Omvila.Modules.Scheduling.Domain;
@@ -21,7 +22,8 @@ namespace Omvila.Modules.Scheduling.Jobs;
 /// arasında iş hiç çalışmazsa o günün özeti ertesi gün gönderilmez (eski özet gecikmeli gitmez).
 /// </summary>
 internal sealed class SendDailySummaries(
-    SchedulingDbContext db, IDbSession session, ITenantQueries tenants, ICollectionQueries collections, IOutbox outbox, IClock clock) : IPeriodicJob
+    SchedulingDbContext db, IDbSession session, ITenantQueries tenants, ICollectionQueries collections, IOutbox outbox,
+    IBrandSuspensionGate suspension, IClock clock) : IPeriodicJob
 {
     private static readonly LocalTime SummaryLocalTime = new(PlatformDefaults.DailySummaryHour, 0);
 
@@ -40,6 +42,12 @@ internal sealed class SendDailySummaries(
         foreach (var brand in candidates.GroupBy(c => c.BrandId))
         {
             await session.SetTenantAsync(TenantScope.ForBrand(brand.Key), ct);
+            // Kural: durum-makinesi.md § 10 Sistem işleri (askıda sahip ve personel bildirimi gitmez)
+            if (await suspension.IsSuspendedAsync(brand.Key, ct))
+            {
+                continue;
+            }
+
             foreach (var candidate in brand)
             {
                 await SummarizeAsync(brand.Key, candidate.BranchId, now, ct);

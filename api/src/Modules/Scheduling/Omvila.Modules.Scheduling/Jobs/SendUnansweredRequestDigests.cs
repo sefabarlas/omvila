@@ -3,6 +3,7 @@ using NodaTime;
 using Omvila.Infrastructure.Jobs;
 using Omvila.Infrastructure.Messaging;
 using Omvila.Infrastructure.Persistence;
+using Omvila.Infrastructure.Security;
 using Omvila.Modules.Catalog.Contracts;
 using Omvila.Modules.Scheduling.Contracts;
 using Omvila.Modules.Scheduling.Domain;
@@ -19,7 +20,8 @@ namespace Omvila.Modules.Scheduling.Jobs;
 /// değildir. O saatte iş çalışmazsa o günün özeti gecikmeli gitmez; iki kez çalışırsa işleyici bir kez gönderir.
 /// </summary>
 internal sealed class SendUnansweredRequestDigests(
-    SchedulingDbContext db, IDbSession session, ITenantQueries tenants, IServiceDirectory services, IOutbox outbox, IClock clock) : IPeriodicJob
+    SchedulingDbContext db, IDbSession session, ITenantQueries tenants, IServiceDirectory services, IOutbox outbox,
+    IBrandSuspensionGate suspension, IClock clock) : IPeriodicJob
 {
     public string Key => "SendUnansweredRequestDigests";
 
@@ -37,6 +39,12 @@ internal sealed class SendUnansweredRequestDigests(
         foreach (var brandId in brandIds)
         {
             await session.SetTenantAsync(TenantScope.ForBrand(brandId), ct);
+            // Kural: durum-makinesi.md § 10 Sistem işleri (askıda sahip ve personel bildirimi gitmez)
+            if (await suspension.IsSuspendedAsync(brandId, ct))
+            {
+                continue;
+            }
+
             await QueueAsync(brandId, now, ct);
         }
 
