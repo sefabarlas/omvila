@@ -17,18 +17,7 @@ internal sealed partial class SmtpEmailSender(IOptions<EmailOptions> options, IL
     {
         ArgumentNullException.ThrowIfNull(message);
         var settings = options.Value;
-        using var mail = new MailMessage
-        {
-            From = new MailAddress(settings.FromAddress, message.FromName ?? settings.FromName, Encoding.UTF8),
-            Subject = message.Subject,
-            SubjectEncoding = Encoding.UTF8,
-            BodyEncoding = Encoding.UTF8,
-            Body = message.TextBody,
-            IsBodyHtml = false,
-        };
-        mail.To.Add(message.To);
-        mail.Headers.Add("X-Omvila-Event", message.EventCode);
-        mail.AlternateViews.Add(AlternateView.CreateAlternateViewFromString(message.HtmlBody, Encoding.UTF8, MediaTypeNames.Text.Html));
+        using var mail = Compose(message, settings);
 
         using var client = new SmtpClient(settings.Smtp.Host, settings.Smtp.Port) { EnableSsl = settings.Smtp.EnableSsl };
         if (!string.IsNullOrEmpty(settings.Smtp.UserName))
@@ -39,6 +28,23 @@ internal sealed partial class SmtpEmailSender(IOptions<EmailOptions> options, IL
         await client.SendMailAsync(mail, ct);
         LogSent(logger, message.EventCode);
         return EmailSendStatus.Sent;
+    }
+
+    internal static MailMessage Compose(EmailMessage message, EmailOptions settings)
+    {
+        var mail = new MailMessage
+        {
+            From = new MailAddress(settings.FromAddress, message.FromName ?? settings.FromName, Encoding.UTF8),
+            Subject = $"{settings.SubjectPrefix} {message.Subject}".Trim(),
+            SubjectEncoding = Encoding.UTF8,
+            BodyEncoding = Encoding.UTF8,
+            Body = message.TextBody,
+            IsBodyHtml = false,
+        };
+        mail.To.Add(message.To);
+        mail.Headers.Add("X-Omvila-Event", message.EventCode);
+        mail.AlternateViews.Add(AlternateView.CreateAlternateViewFromString(message.HtmlBody, Encoding.UTF8, MediaTypeNames.Text.Html));
+        return mail;
     }
 
     [LoggerMessage(Level = LogLevel.Information, Message = "Email {EventCode} sent via SMTP")]
