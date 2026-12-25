@@ -3584,7 +3584,7 @@ export interface paths {
         /**
          * Saati değiştir (müşteri)
          * @description Erteleme son süresi geçtiyse 409 cutoff_passed. Salon onaylı çalışıyorsa randevu yeniden PendingApproval olur.
-         *     Alınmış kapora yeni saate aktarılır.
+         *     Alınmış kapora yeni saate aktarılır. Marka askıdaysa 403 booking_disabled (saat arama ucu da; T-189).
          */
         post: operations["publicRescheduleAppointment"];
         delete?: never;
@@ -4177,6 +4177,7 @@ export interface paths {
          * Saati değiştir (müşteri)
          * @description publicRescheduleAppointment ile aynı kurallar (A14): erteleme son süresi geçtiyse 409 cutoff_passed, saat dolduysa 409 slot_taken + meta.alternatives.
          *     Salon onaylı çalışıyorsa randevu yeniden PendingApproval olur ("Salon onaylı çalışıyorsa yeni saat onaya düşer"); alınmış kapora yeni saate aktarılır.
+         *     Marka askıdaysa 403 booking_disabled (saat arama ucu da; T-189).
          */
         post: operations["meRescheduleAppointment"];
         delete?: never;
@@ -5596,7 +5597,7 @@ export interface components {
                 status: "Onboarding" | "Active" | "Suspended" | "Archived";
             };
             /** @description Askı bilgisi ("Hesabınız askıda" ekranı); marka askıda değilse null. Alan yoksa (eski sunucu) istemci brand.status'a bakar. */
-            suspension?: components["schemas"]["ManageSuspension"] | null;
+            suspension?: null | components["schemas"]["ManageSuspension"];
             messageChannels?: components["schemas"]["MessageChannels"];
             /**
              * @description Google Takvim sağlayıcısı açık mı (K7, T-181). false iken manageGetGoogleCalendarConnectUrl bağlantı adresi vermez; istemci Personel'deki
@@ -7903,6 +7904,7 @@ export interface components {
             canCancel: boolean;
             /** Format: date-time */
             cancelDeadlineUtc?: string | null;
+            /** @description Marka askıdaysa false ve rescheduleDeadlineUtc null (süre geçmedi, saat değişikliği kapalı; T-189). */
             canReschedule: boolean;
             /** Format: date-time */
             rescheduleDeadlineUtc?: string | null;
@@ -10045,6 +10047,7 @@ export interface components {
             canCancel: boolean;
             /** Format: date-time */
             cancelDeadlineUtc: string | null;
+            /** @description Marka askıdaysa false ve rescheduleDeadlineUtc null (süre geçmedi, saat değişikliği kapalı; T-189). */
             canReschedule: boolean;
             /** Format: date-time */
             rescheduleDeadlineUtc: string | null;
@@ -20122,6 +20125,7 @@ export interface operations {
                     "application/json": components["schemas"]["SlotSearchResult"];
                 };
             };
+            403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
             409: components["responses"]["Conflict"];
         };
@@ -20158,6 +20162,7 @@ export interface operations {
                 };
             };
             400: components["responses"]["BadRequest"];
+            403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
             409: components["responses"]["Conflict"];
             412: components["responses"]["PreconditionFailed"];
@@ -21291,6 +21296,7 @@ export interface operations {
             };
             400: components["responses"]["BadRequest"];
             401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
             409: components["responses"]["Conflict"];
         };
@@ -21330,6 +21336,7 @@ export interface operations {
             };
             400: components["responses"]["BadRequest"];
             401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
             409: components["responses"]["Conflict"];
             412: components["responses"]["PreconditionFailed"];

@@ -212,6 +212,26 @@ test.describe('Kritik akış 6: SMS bağlantısından iptal ve saat değiştirme
     expect(errors).toEqual([]);
   });
 
+  // Dilim 13 KK5 (T-189): askıdaki işletmede API saat değişikliğini kapatır ve son süreyi boş döner.
+  test('işletme askıdaysa saat değiştirilemez, randevu iptal edilir', async ({ page }) => {
+    const calls = await appointmentApi(page, { canReschedule: false, rescheduleDeadlineUtc: null });
+    await page.goto(`/r/${accessCode}?islem=saat`);
+
+    await expect(page.getByRole('heading', { name: 'Plan değişti mi?' })).toBeVisible();
+    await expect(
+      page.getByText('Online randevu kapalı. Yeni saat için salonu arayın.'),
+    ).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Saati değiştir' })).toHaveCount(0);
+    await expect(page.getByRole('link', { name: 'Salonu ara' })).toBeVisible();
+
+    await page.getByRole('button', { name: 'Randevuyu iptal et' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Randevu iptal edilsin mi?' });
+    await dialog.getByText('Planım değişti').click();
+    await dialog.getByRole('button', { name: 'İptal et' }).click();
+    await expect(dialog).toHaveCount(0);
+    expect(calls.cancel).toHaveLength(1);
+  });
+
   test('son süre geçtiyse saat değiştirme ve iptal yerine "Salonu ara"', async ({ page }) => {
     await appointmentApi(page, {
       canCancel: false,

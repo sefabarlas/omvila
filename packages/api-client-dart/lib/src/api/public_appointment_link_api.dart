@@ -268,7 +268,7 @@ _responseData = rawData == null ? null : deserialize<PublicAppointment, PublicAp
   }
 
   /// Saati değiştir (müşteri)
-  /// Erteleme son süresi geçtiyse 409 cutoff_passed. Salon onaylı çalışıyorsa randevu yeniden PendingApproval olur. Alınmış kapora yeni saate aktarılır. 
+  /// Erteleme son süresi geçtiyse 409 cutoff_passed. Salon onaylı çalışıyorsa randevu yeniden PendingApproval olur. Alınmış kapora yeni saate aktarılır. Marka askıdaysa 403 booking_disabled (saat arama ucu da; T-189). 
   ///
   /// Parameters:
   /// * [ifMatch] - GET yanıtındaki ETag değeri

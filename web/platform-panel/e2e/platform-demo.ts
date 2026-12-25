@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { api, respond } from './support';
+import { api, json, respond } from './support';
 
 // Tasarımdaki veri (platform-paneli/Main, PMarkalar, PMarkaDetay): Prism örnekleri tek satırlık; ekran karşılaştırması
 // tasarımla aynı satırlarla yapılır.
@@ -175,6 +175,58 @@ export async function brandDetailDemo(page: Page) {
       },
     });
   });
+}
+
+/**
+ * Askıya alma ve yeniden açma (Dilim 13): açık markada etki sayıları, "Askıya al" sonrası PMarkaDetayAskida verisi. Ekran anı
+ * 25 Kasım 2026 ("5 gündür askıda"). Durum isteği gövdesi döndürülen listeye yazılır.
+ */
+export async function brandStatusDemo(page: Page, initial: 'Active' | 'Suspended') {
+  await brandDetailDemo(page);
+  await page.clock.setFixedTime('2026-11-25T07:00:00Z');
+  const requests: unknown[] = [];
+  let status: string = initial;
+  let base: object = {};
+  const detail = () => {
+    return {
+      ...base,
+      brandStatus: status,
+      hasBrandEmail: true,
+      suspensionImpact: { upcomingAppointmentCount: 18, pendingAppointmentCount: 3 },
+      suspension:
+        status === 'Suspended'
+          ? {
+              suspendedUtc: '2026-11-20T11:10:00Z',
+              suspendedByName: 'Kerem Öz',
+              noticeGiven: true,
+              messageToBrand:
+                'Kaporası alınan randevuların verilmediğine dair şikâyetler aldık. Görüşmek için bize yazın.',
+              reason: 'Üç müşteri şikâyeti; 18 Kasım’da telefonla uyarıldı.',
+              unmarkedAppointmentCount: 4,
+            }
+          : null,
+    };
+  };
+  await page.route(`${api}/brands/${demoBrandId}`, async (route) => {
+    if (route.request().method() === 'GET') {
+      base = (await (await route.fetch()).json()) as object;
+      await route.fulfill(json(detail()));
+    } else {
+      await route.fallback();
+    }
+  });
+  await page.route(`${api}/brands/${demoBrandId}/status`, async (route) => {
+    if (route.request().method() !== 'POST') {
+      await route.fallback();
+      return;
+    }
+
+    const request = route.request().postDataJSON() as { status: string };
+    requests.push(request);
+    status = request.status;
+    await route.fulfill(json(detail()));
+  });
+  return requests;
 }
 
 /** Kurulumu bitmemiş marka (PMarkaDetayKurulum). */

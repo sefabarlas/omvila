@@ -3,6 +3,7 @@ using NodaTime;
 using Omvila.Infrastructure.Email;
 using Omvila.Infrastructure.Messaging;
 using Omvila.Infrastructure.Persistence;
+using Omvila.Infrastructure.Security;
 using Omvila.Modules.Identity.Contracts;
 using Omvila.Modules.Integrations.Contracts;
 using Omvila.Modules.Notifications.Contracts;
@@ -25,6 +26,7 @@ internal sealed class EmailOwnerAboutSetup(
     ISubscriptionQueries subscriptions,
     IUserNameDirectory users,
     OwnerEmailOnce once,
+    IBrandSuspensionGate suspension,
     IEmailSender email,
     IOptions<EmailOptions> options) : IIntegrationEventHandler<BrandEmailAdded>, IIntegrationEventHandler<CalendarLinkDisconnected>
 {
@@ -50,7 +52,8 @@ internal sealed class EmailOwnerAboutSetup(
         var e = integrationEvent;
         await session.SetTenantAsync(TenantScope.ForBrand(e.BrandId), ct);
         var brand = await brands.GetProfileAsync(e.BrandId, ct);
-        if (string.IsNullOrWhiteSpace(brand?.Email))
+        // Kural: durum-makinesi.md § 10 Sistem işleri (askıda sahip bildirimi gitmez)
+        if (string.IsNullOrWhiteSpace(brand?.Email) || await suspension.IsSuspendedAsync(e.BrandId, ct))
         {
             return;
         }

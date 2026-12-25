@@ -1,6 +1,7 @@
 using NodaTime;
 using Omvila.Infrastructure.Http;
 using Omvila.Infrastructure.Messaging;
+using Omvila.Infrastructure.Security;
 using Omvila.Modules.Customers.Contracts;
 using Omvila.Modules.Sales.Contracts;
 using Omvila.Modules.Scheduling.Contracts;
@@ -33,6 +34,7 @@ internal sealed class PublicAppointmentLinkChanges(
     IBrandBankAccounts bankAccounts,
     IOutbox outbox,
     IPackageSessions packageSessions,
+    IBrandSuspensionGate suspension,
     IClock clock)
 {
     private const int CancelNoteMaxLength = 300;
@@ -103,6 +105,12 @@ internal sealed class PublicAppointmentLinkChanges(
     {
         ArgumentNullException.ThrowIfNull(appointment);
         ArgumentNullException.ThrowIfNull(body);
+        // Kural: durum-makinesi.md § 10 (askıda müşteri saatini değiştiremez; salon yeni saati göremez)
+        if (await suspension.IsSuspendedAsync(appointment.BrandId, ct))
+        {
+            return Error.Forbidden(ErrorCodes.BookingDisabled);
+        }
+
         if (body.StartUtc is not { } start)
         {
             return Error.Validation("startUtc", "required");
@@ -148,6 +156,12 @@ internal sealed class PublicAppointmentLinkChanges(
     {
         ArgumentNullException.ThrowIfNull(appointment);
         ArgumentNullException.ThrowIfNull(body);
+        // Kural: durum-makinesi.md § 10 (askıda müşteri saatini değiştiremez; salon yeni saati göremez)
+        if (await suspension.IsSuspendedAsync(appointment.BrandId, ct))
+        {
+            return Error.Forbidden(ErrorCodes.BookingDisabled);
+        }
+
         if (body.Date is not { } date)
         {
             return Error.Validation("date", "required");

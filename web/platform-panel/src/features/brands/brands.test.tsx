@@ -7,6 +7,7 @@ import {
   newBrandPatch,
   sessionFixture,
   sessionsFixture,
+  suspendedBrandPatch,
 } from '@/test/fake-api';
 import { renderApp } from '@/test/render-app';
 
@@ -325,5 +326,103 @@ describe('marka detayı', () => {
     await userEvent.type(within(dialog).getByLabelText('Neden'), 'Küçülme');
     await userEvent.click(within(dialog).getByRole('button', { name: 'Planı değiştir' }));
     expect(await within(dialog).findByText('6 etkin personel, plan sınırı 1.')).toBeTruthy();
+  });
+});
+
+// Dilim 13 KK8, KK10, KK11 (PMarkaDetayYonetici, PMarkaDetayAskiyaAl, PMarkaDetayAskida, PMarkaDetayYenidenAc).
+describe('markayı askıya alma', () => {
+  const statusPath = `/api/v1/admin/brands/${brandId}/status`;
+  const card = () => screen.findByRole('region', { name: 'Marka durumu' });
+
+  it('Destek durumu görür, düğme kilitlidir', async () => {
+    renderApp(`/markalar/${brandId}`);
+    const button = within(await card()).getByRole('button', { name: 'Askıya al' });
+    expect((button as HTMLButtonElement).disabled).toBe(true);
+    expect(within(await card()).getByText('Açık')).toBeTruthy();
+  });
+
+  it('Yönetici askıya alır: etki yazılır, üç alan zorunludur, If-Match gider', async () => {
+    const calls: Record<string, unknown[]> = {};
+    renderApp(`/markalar/${brandId}`, { ...admin, calls });
+    await userEvent.click(within(await card()).getByRole('button', { name: 'Askıya al' }));
+    const dialog = await screen.findByRole('dialog', { name: 'Markayı askıya al' });
+    expect(
+      within(dialog).getByText(
+        'Yaklaşan 18 randevu ve hatırlatmaları sürer. Onay veya kapora bekleyen 3 talep, süresi dolunca iptal olur. Abonelik süresi durur.',
+      ),
+    ).toBeTruthy();
+    const submit = within(dialog).getByRole('button', { name: 'Askıya al' });
+    await userEvent.click(submit);
+    expect(await within(dialog).findByText('Bildirim durumunu seçin.')).toBeTruthy();
+    expect(within(dialog).getByText('Notu en az 3 harfle yazın.')).toBeTruthy();
+    expect(within(dialog).getByText('Nedeni en az 3 harfle yazın.')).toBeTruthy();
+    expect(calls[statusPath]).toBeUndefined();
+
+    await userEvent.click(within(dialog).getByRole('radio', { name: /Acil durum/ }));
+    await userEvent.type(within(dialog).getByLabelText('Salona yazılacak not'), 'Bize yazın.');
+    await userEvent.type(within(dialog).getByLabelText('İç neden'), 'Üç şikâyet');
+    await userEvent.click(submit);
+    expect(await screen.findByText('Marka askıya alındı')).toBeTruthy();
+    expect(calls[statusPath]?.[0]).toEqual({
+      status: 'Suspended',
+      reason: 'Üç şikâyet',
+      messageToBrand: 'Bize yazın.',
+      noticeGiven: false,
+    });
+    expect(calls[`POST ${statusPath} If-Match`]?.[0]).toBe('W/"5120"');
+    expect(within(await card()).getByText('Askıda')).toBeTruthy();
+  });
+
+  it('e-postası olmayan markada pencere telefonla aramayı söyler', async () => {
+    renderApp(`/markalar/${brandId}`, { ...admin, brand: { hasBrandEmail: false } });
+    await userEvent.click(within(await card()).getByRole('button', { name: 'Askıya al' }));
+    expect(await screen.findByText(/İşletme e-postası kayıtlı değil/)).toBeTruthy();
+  });
+
+  it('askıdaki marka: şerit, kart ve özet; Yönetici yeniden açar', async () => {
+    const calls: Record<string, unknown[]> = {};
+    renderApp(`/markalar/${brandId}`, { ...admin, calls, brand: suspendedBrandPatch });
+    expect(
+      await screen.findByText(
+        /Panel, OMVILA İşletme ve online rezervasyon 20 Kasım 14:10'dan beri kapalı\./,
+      ),
+    ).toBeTruthy();
+    expect(within(await card()).getByText('20 Kas 14:10 · Kerem Öz')).toBeTruthy();
+    expect(within(await card()).getByText('Önceden bildirildi')).toBeTruthy();
+    expect(screen.getByText('Salon planı · 9 gün kaldı, süre durdu')).toBeTruthy();
+    expect(screen.getByText('SMS · yalnız hatırlatma gider')).toBeTruthy();
+
+    await userEvent.click(within(await card()).getByRole('button', { name: 'Yeniden aç' }));
+    const dialog = await screen.findByRole('dialog', { name: 'Markayı yeniden aç' });
+    expect(
+      within(dialog).getByText(
+        'Denemede yine 9 gün kalır. Askıdayken saati geçen 4 randevuyu salon işaretler; sahibe e-posta gider.',
+      ),
+    ).toBeTruthy();
+    await userEvent.type(within(dialog).getByLabelText('İç neden'), 'Kaporalar iade edildi');
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Yeniden aç' }));
+    expect(await screen.findByText('Marka yeniden açıldı')).toBeTruthy();
+    expect(calls[statusPath]?.[0]).toEqual({ status: 'Active', reason: 'Kaporalar iade edildi' });
+    expect(within(await card()).getByText('Açık')).toBeTruthy();
+  });
+
+  it('eski sürüm: kayıt çakışması ve Yenile', async () => {
+    renderApp(`/markalar/${brandId}`, {
+      ...admin,
+      brand: suspendedBrandPatch,
+      statusError: 'concurrency_conflict',
+    });
+    await userEvent.click(within(await card()).getByRole('button', { name: 'Yeniden aç' }));
+    const dialog = await screen.findByRole('dialog', { name: 'Markayı yeniden aç' });
+    await userEvent.type(within(dialog).getByLabelText('İç neden'), 'Ödeme geldi');
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Yeniden aç' }));
+    expect(await within(dialog).findByText('Kayıt çakışması.')).toBeTruthy();
+    expect(within(dialog).getByRole('button', { name: 'Yenile' })).toBeTruthy();
+  });
+
+  it('arşivdeki markada durum kartı yok', async () => {
+    renderApp(`/markalar/${brandId}`, { ...admin, brand: { brandStatus: 'Archived' } });
+    await screen.findByRole('region', { name: 'Marka bilgileri' });
+    expect(screen.queryByRole('region', { name: 'Marka durumu' })).toBeNull();
   });
 });

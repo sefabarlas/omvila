@@ -15,6 +15,7 @@ import {
 import {
   brandDetailDemo,
   brandsDemo,
+  brandStatusDemo,
   demoBrandId,
   emptyUsageDemo,
   newBrandDemo,
@@ -111,6 +112,60 @@ const screens: ScreenCase[] = [
     name: 'PMarkaDetayKontor',
     heading: 'Kuaför Defne',
     act: (page) => expect(page.getByRole('table', { name: 'Kontör hareketleri' })).toBeVisible(),
+  },
+  // Dilim 13: markayı askıya alma.
+  {
+    path: `/markalar/${demoBrandId}`,
+    name: 'PMarkaDetayAskiyaAl',
+    heading: 'Kuaför Defne',
+    setup: async (page) => {
+      await asAdmin(page);
+      await brandStatusDemo(page, 'Active');
+    },
+    act: async (page) => {
+      await page.getByRole('button', { name: 'Askıya al' }).click();
+      const dialog = page.getByRole('dialog', { name: 'Markayı askıya al' });
+      await dialog.getByRole('radio', { name: /Önceden bildirildi/ }).check();
+      await dialog
+        .getByLabel('Salona yazılacak not')
+        .fill(
+          'Kaporası alınan randevuların verilmediğine dair şikâyetler aldık. Görüşmek için bize yazın.',
+        );
+      await dialog
+        .getByLabel('İç neden')
+        .fill('Üç müşteri şikâyeti; 18 Kasım’da telefonla uyarıldı.');
+      await settle(page);
+    },
+    viewport: { width: 1440, height: 1080 },
+  },
+  ...[1440, 1199, 899].map((width) => ({
+    path: `/markalar/${demoBrandId}`,
+    name: width === 1440 ? 'PMarkaDetayAskida' : `PMarkaDetayAskida${String(width)}`,
+    heading: 'Kuaför Defne',
+    setup: async (page: Page) => {
+      await asAdmin(page);
+      await brandStatusDemo(page, 'Suspended');
+    },
+    act: (page: Page) => expect(page.getByRole('button', { name: 'Yeniden aç' })).toBeEnabled(),
+    viewport: { width, height: 1160 },
+  })),
+  {
+    path: `/markalar/${demoBrandId}`,
+    name: 'PMarkaDetayYenidenAc',
+    heading: 'Kuaför Defne',
+    setup: async (page) => {
+      await asAdmin(page);
+      await brandStatusDemo(page, 'Suspended');
+    },
+    act: async (page) => {
+      await page.getByRole('button', { name: 'Yeniden aç' }).click();
+      await page
+        .getByRole('dialog', { name: 'Markayı yeniden aç' })
+        .getByLabel('İç neden')
+        .fill('Kaporalar iade edildi, sahiple telefonda görüşüldü.');
+      await settle(page);
+    },
+    viewport: { width: 1440, height: 1160 },
   },
   // Dilim 12: kurulumu bitmemiş marka ve Etkinlik sekmesi.
   ...[1440, 1199, 899].map((width) => ({

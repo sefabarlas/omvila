@@ -33,6 +33,10 @@ public sealed class DepositReceivedTests(PostgresFixture db) : IAsyncLifetime
             ["Auth:PublicBookingTokenMinutes"] = "600",
         });
         _api = new ManageApi(_factory, db);
+
+        // Sahte SMS günlüğü ResetAsync ile boşalmaz: önceki testlerin aynı telefona yazdığı kayıtlar silinir.
+        await _api.ScalarAsync<long>(
+            $"WITH d AS (DELETE FROM infra.dev_sms_log WHERE phone_e164 = '{RiskyPhone}' RETURNING 1) SELECT count(*) FROM d");
         _token = await _api.SignupAsync("+905324187705", "Kuaför Defne");
         var session = (await _api.GetAsync("/api/v1/manage/session", _token)).Body;
         _merkez = session.GetProperty("branches")[0].GetProperty("id").GetString()!;

@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using NodaTime;
 using Omvila.Infrastructure.Messaging;
+using Omvila.Infrastructure.Security;
 using Omvila.Modules.Customers.Contracts;
 using Omvila.Modules.Notifications.Contracts;
 using Omvila.Modules.Scheduling.Contracts;
@@ -30,6 +31,7 @@ internal sealed class WaitlistOfferEngine(
     ICustomerDirectory customers,
     ICreditLedger credits,
     IOutbox outbox,
+    IBrandSuspensionGate suspension,
     IIdGenerator ids,
     IClock clock)
 {
@@ -37,11 +39,17 @@ internal sealed class WaitlistOfferEngine(
 
     /// <summary>
     /// Boşalan saati sıradaki uygun kişiye teklif eder; kimse uymuyorsa, saat artık boş değilse veya markanın kontörü
-    /// bitmişse (teklif kimseye ulaşmaz, saat boşuna tutulmaz) null.
+    /// bitmişse (teklif kimseye ulaşmaz, saat boşuna tutulmaz) null. Askıdaki markada teklif üretilmez (T-189).
     /// </summary>
     // Kural: durum-makinesi.md § 3 (— → Pending), A4–A7 "bekleme listesi tetiklenir"
     public async Task<WaitlistOffer?> OfferFreedSlotAsync(Guid brandId, Guid branchId, Guid staffId, Instant startUtc, CancellationToken ct)
     {
+        // Kural: durum-makinesi.md § 10 Sistem işleri (askıda yeni teklif yok; dolan teklif sıradakine geçmez)
+        if (await suspension.IsSuspendedAsync(brandId, ct))
+        {
+            return null;
+        }
+
         var waiting = await db.WaitlistEntries
             .Include(e => e.Offers)
             .Where(e => e.BranchId == branchId && e.Status == WaitlistEntryStatus.Waiting)

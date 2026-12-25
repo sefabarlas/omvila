@@ -293,10 +293,10 @@ internal sealed class AdminBrandReader(
 
             var s = sub.Subscription;
             int? trialLeft = s.Status == SubscriptionStatus.Trialing && s.TrialEndsOn is { } ends
-                ? Math.Max(0, Period.Between(today, ends, PeriodUnits.Days).Days)
+                ? Math.Max(0, Period.Between(s.CountingDay(today), ends, PeriodUnits.Days).Days)
                 : null;
             int? pastDueDays = s.Status == SubscriptionStatus.PastDue && s.PastDueSince is { } since
-                ? Math.Max(0, Period.Between(since, today, PeriodUnits.Days).Days)
+                ? Math.Max(0, Period.Between(since, s.CountingDay(today), PeriodUnits.Days).Days)
                 : null;
             LocalDate? readOnlyOn = s.Status == SubscriptionStatus.PastDue && s.PastDueSince is { } from ? from.PlusDays(grace) : null;
             result.Add(new AdminBrandFacts(

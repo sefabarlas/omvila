@@ -61,7 +61,7 @@ public static class PlatformModule
         services.AddUniqueConstraintError(BrandClosureRequestConfiguration.PendingIndex, ErrorCodes.InvalidStateTransition);
         // Platform paneli (admin yüzeyi; T-119): onay sayıları, genel bakış ve markalar okuma modeli.
         services.AddScoped<IPendingApprovalCounts, PendingApprovals>();
-        services.AddScoped<AdminBrandReader>();
+        services.AddScoped<AdminBrandReader>().AddScoped<BrandSuspensionEffects>();
         services.AddScoped<AdminBrandAttentionReader>();
         services.AddScoped<AdminBrandSuspensionReader>();
         services.AddScoped<AdminBrandActivityReader>();

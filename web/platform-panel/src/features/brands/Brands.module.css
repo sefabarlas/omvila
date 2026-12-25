@@ -104,6 +104,85 @@
   text-align: right;
 }
 
+/* "Marka durumu" kartı (PMarkaDetayYonetici, PMarkaDetayAskida): açıklama ve buton satırı. */
+.statusFacts:not(:last-child) {
+  margin-bottom: calc(-1 * var(--bosluk-4));
+}
+
+.statusFacts dt {
+  flex: none;
+}
+
+.statusRow {
+  display: flex;
+  gap: var(--bosluk-4);
+  align-items: center;
+  justify-content: space-between;
+  margin: calc(var(--bosluk-2) - var(--bosluk-4)) 0 calc(var(--bosluk-4) - var(--bosluk-6));
+  padding-top: var(--bosluk-3);
+  border-top: 1px solid var(--cizgi);
+}
+
+.statusFacts + .statusRow {
+  margin-top: 0;
+}
+
+.statusRow button {
+  flex: none;
+}
+
+/* PMarkaDetayAskiyaAl "Bildirim" seçimi (tasarım sistemi ov-radio). */
+.radios {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bosluk-2) + var(--bosluk-0-5));
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.radios legend {
+  margin-bottom: var(--bosluk-2);
+  padding: 0;
+  font-size: var(--yazi-kucuk-boyut);
+  line-height: var(--yazi-kucuk-satir);
+  font-weight: 600;
+}
+
+.radio {
+  display: flex;
+  gap: calc(var(--bosluk-2) + var(--bosluk-0-5));
+  align-items: flex-start;
+  cursor: pointer;
+}
+
+.radio input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: calc(var(--bosluk-0-5) / 2) 0 0;
+  accent-color: var(--marka);
+}
+
+.radio input:focus-visible {
+  outline: 2px solid var(--odak);
+  outline-offset: 2px;
+}
+
+.radio small {
+  display: block;
+  color: var(--metin-ikincil);
+  font-size: var(--yazi-aciklama-boyut);
+  line-height: var(--yazi-aciklama-satir);
+}
+
+.radioError {
+  margin: 0;
+  color: var(--hata);
+  font-size: var(--yazi-aciklama-boyut);
+  line-height: var(--yazi-aciklama-satir);
+}
+
 /* PMarkaDetayKurulum: ilerleme çubuğu, adımlar ve alt açıklama. */
 .progress {
   display: block;

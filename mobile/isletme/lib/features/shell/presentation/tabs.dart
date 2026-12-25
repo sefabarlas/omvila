@@ -165,6 +165,9 @@ abstract final class Routes {
   /// Hesabı sil kodu (HesapSilKod).
   static const accountDeletionCode = '/profil/hesabi-sil/kod';
 
+  /// Marka askıda (HesapAskida, HesapAskidaPersonel; dilim-13).
+  static const suspended = '/hesap-askida';
+
   /// Hesabınız silindi (HesapSilindi); oturumsuz açılır.
   static const accountDeleted = '/hesap-silindi';
 
