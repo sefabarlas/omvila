@@ -2,7 +2,7 @@
 """yayinda-uzun/video.html'in ses efektleri; efekt.wav yazar (seslendirme ses.mp3'ün altında kısık çalar).
 
 Anlar video.html'deki animation-delay değerleriyle aynıdır; biri değişirse burası da değişir.
-Kullanım: python3 docs/pazarlama/reels/yayinda-uzun/efekt.py && node docs/pazarlama/reels/ortak/kaydet.mjs yayinda-uzun 24.5
+Kullanım: python3 docs/pazarlama/reels/yayinda-uzun/efekt.py && node docs/pazarlama/reels/ortak/kaydet.mjs yayinda-uzun 25.5
 """
 import sys
 from pathlib import Path
@@ -10,7 +10,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'ortak'))
 from sesler import Karisim, nefes, pop, tik, zil  # noqa: E402
 
-k = Karisim(24.5)
+k = Karisim(25.5)
 k.ekle(1.60, nefes(0.5, 700, 2000, 2.6), 0.3)           # defter
 k.ekle(2.50, pop(620, 420, 0.1, 0.03), 0.45)            # mesaj
 k.ekle(3.55, pop(300, 170, 0.14, 0.04), 0.5)            # cevapsız arama
