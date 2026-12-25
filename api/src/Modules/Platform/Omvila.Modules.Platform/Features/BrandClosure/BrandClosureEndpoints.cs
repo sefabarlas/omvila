@@ -29,11 +29,11 @@ internal static partial class BrandClosureEndpoints
     {
         app.MapApiGroup("/api/v1/manage/brand/closure-terms", Audiences.Manage)
             .MapGet(string.Empty, (BrandClosures closures) => TypedResults.Ok(closures.Terms()))
-            .WithName("manageGetBrandClosureTerms").RequirePermission(Permissions.Subscription.Manage);
+            .WithName("manageGetBrandClosureTerms").RequirePermission(Permissions.Subscription.Manage).AllowWhileSuspended();
 
         var manage = app.MapApiGroup("/api/v1/manage/brand/closure-request", Audiences.Manage);
-        manage.MapGet(string.Empty, GetAsync).WithName("manageGetBrandClosureRequest").RequirePermission(Permissions.Subscription.Manage);
-        manage.MapPost(string.Empty, RequestAsync).WithName("manageRequestBrandClosure").RequirePermission(Permissions.Subscription.Manage);
+        manage.MapGet(string.Empty, GetAsync).WithName("manageGetBrandClosureRequest").RequirePermission(Permissions.Subscription.Manage).AllowWhileSuspended();
+        manage.MapPost(string.Empty, RequestAsync).WithName("manageRequestBrandClosure").RequirePermission(Permissions.Subscription.Manage).AllowWhileSuspended();
 
         var admin = app.MapApiGroup("/api/v1/admin/brand-closure-requests", Audiences.Admin);
         admin.MapPost("/{requestId:guid}/complete", CompleteAsync).WithName("adminCompleteBrandClosure")

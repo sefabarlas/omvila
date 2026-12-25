@@ -3,7 +3,7 @@ using Omvila.Modules.Tenancy.Contracts;
 
 namespace Omvila.Modules.Tenancy.Infrastructure;
 
-internal sealed class BrandBilling(TenancyDbContext db) : IBrandBilling
+internal sealed class BrandBilling(TenancyDbContext db, NodaTime.IClock clock) : IBrandBilling
 {
     public async Task<BrandBillingProfile?> GetProfileAsync(Guid brandId, CancellationToken ct)
     {
@@ -28,6 +28,12 @@ internal sealed class BrandBilling(TenancyDbContext db) : IBrandBilling
         if (brand is null || !brand.Archive())
         {
             return false;
+        }
+
+        // Askıdayken arşivlenen markada süren askı da biter (durum-makinesi.md § 10).
+        if (await db.Suspensions.SingleOrDefaultAsync(s => s.BrandId == brandId && s.EndedUtc == null, ct) is { } open)
+        {
+            open.End(clock.GetCurrentInstant());
         }
 
         await db.SaveChangesAsync(ct);

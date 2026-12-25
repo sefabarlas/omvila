@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using NodaTime;
 using Omvila.Infrastructure.Persistence;
 using Omvila.Modules.Tenancy.Contracts;
 using Omvila.Modules.Tenancy.Domain;
@@ -11,7 +12,8 @@ namespace Omvila.Modules.Tenancy.Infrastructure;
 /// <see cref="IPlatformBrandDirectory"/>: platform okuma servisi (ADR-0006). Admin isteği platform bağlamındadır (RLS bütün
 /// markaları gösterir); başka bağlamda çağrı programlama hatasıdır.
 /// </summary>
-internal sealed class PlatformBrandDirectory(TenancyDbContext db, ITenantContext tenant, PublicBookingQueries booking, OnboardingService onboarding)
+internal sealed class PlatformBrandDirectory(
+    TenancyDbContext db, ITenantContext tenant, PublicBookingQueries booking, OnboardingService onboarding, IClock clock, IIdGenerator idGenerator)
     : IPlatformBrandDirectory
 {
     public async Task<IReadOnlyList<PlatformBrandRow>> ListAsync(CancellationToken ct)
@@ -36,7 +38,8 @@ internal sealed class PlatformBrandDirectory(TenancyDbContext db, ITenantContext
             .OrderBy(b => b.CreatedUtc)
             .Select(b => new BranchSummary(b.Id, b.Name))
             .ToListAsync(ct);
-        return new PlatformBrandProfile(row, branches, booking.BookingPageUrl(brand.Slug));
+        var suspension = brand is { SuspendedUtc: { } since, MessageToBrand: { } message } ? new BrandSuspensionInfo(since, message) : null;
+        return new PlatformBrandProfile(row, branches, booking.BookingPageUrl(brand.Slug), !string.IsNullOrWhiteSpace(brand.Email), suspension);
     }
 
     public async Task<IReadOnlyList<OnboardingProgress>> GetOnboardingAsync(Guid brandId, CancellationToken ct)
@@ -45,7 +48,8 @@ internal sealed class PlatformBrandDirectory(TenancyDbContext db, ITenantContext
         return [.. (await onboarding.ReadAsync(brandId, ct)).Select(s => new OnboardingProgress(s.Step, s.Done))];
     }
 
-    public async Task<Result> ChangeStatusAsync(Guid brandId, string status, CancellationToken ct)
+    // Kural: durum-makinesi.md § 10 (Onboarding / Active → Suspended)
+    public async Task<Result> SuspendAsync(Guid brandId, string messageToBrand, CancellationToken ct)
     {
         RequirePlatformScope();
         var brand = await db.Brands.SingleOrDefaultAsync(b => b.Id == brandId, ct);
@@ -54,15 +58,37 @@ internal sealed class PlatformBrandDirectory(TenancyDbContext db, ITenantContext
             return Error.NotFound();
         }
 
-        if (!Enum.TryParse<BrandStatus>(status, ignoreCase: false, out var target))
+        var now = clock.GetCurrentInstant();
+        var suspended = brand.Suspend(messageToBrand, now);
+        if (!suspended.IsSuccess)
         {
-            return Error.Validation("status", "invalid_format");
+            return suspended;
         }
 
-        var changed = brand.ChangeStatusByPlatform(target);
-        if (!changed.IsSuccess)
+        db.Suspensions.Add(BrandSuspension.Start(idGenerator.New(), brandId, now));
+        await db.SaveChangesAsync(ct);
+        return Result.Success();
+    }
+
+    // Kural: durum-makinesi.md § 10 (Suspended → askıdan önceki durum)
+    public async Task<Result> ReopenAsync(Guid brandId, CancellationToken ct)
+    {
+        RequirePlatformScope();
+        var brand = await db.Brands.SingleOrDefaultAsync(b => b.Id == brandId, ct);
+        if (brand is null)
         {
-            return changed;
+            return Error.NotFound();
+        }
+
+        var reopened = brand.Reopen();
+        if (!reopened.IsSuccess)
+        {
+            return reopened;
+        }
+
+        if (await db.Suspensions.SingleOrDefaultAsync(s => s.BrandId == brandId && s.EndedUtc == null, ct) is { } open)
+        {
+            open.End(clock.GetCurrentInstant());
         }
 
         await db.SaveChangesAsync(ct);

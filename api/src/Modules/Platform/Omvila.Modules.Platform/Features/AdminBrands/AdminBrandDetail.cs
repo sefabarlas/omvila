@@ -27,6 +27,9 @@ internal sealed record AdminBrandDetail(
     AdminBrandDetail.TimelineCard Timeline,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] AdminBrandDetail.LastSignInInfo? LastSignIn,
     IReadOnlyList<AdminBrandAttention> Attention,
+    bool HasBrandEmail,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] AdminBrandDetail.SuspensionCard? Suspension,
+    AdminBrandDetail.SuspensionImpactCard SuspensionImpact,
     string Version)
 {
     /// <summary>"Sahip" (telefon maskeli).</summary>
@@ -75,6 +78,18 @@ internal sealed record AdminBrandDetail(
         [property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] Instant? FirstAppointmentUtc,
         [property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] Instant? FirstOnlineAppointmentUtc,
         [property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] Instant? FirstSubscriptionPaymentUtc);
+
+    /// <summary>"Marka durumu" kartı, süren askı (sözleşme AdminBrandSuspension).</summary>
+    internal sealed record SuspensionCard(
+        Instant SuspendedUtc,
+        [property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] string? SuspendedByName,
+        [property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] bool? NoticeGiven,
+        string MessageToBrand,
+        [property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] string? Reason,
+        int UnmarkedAppointmentCount);
+
+    /// <summary>"Markayı askıya al" penceresinin sayıları (sözleşme AdminBrandSuspensionImpact).</summary>
+    internal sealed record SuspensionImpactCard(int UpcomingAppointmentCount, int PendingAppointmentCount);
 
     /// <summary>"Son giriş".</summary>
     internal sealed record LastSignInInfo(Instant SignedInUtc, string FullName);

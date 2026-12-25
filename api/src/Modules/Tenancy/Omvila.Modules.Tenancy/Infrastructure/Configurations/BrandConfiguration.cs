@@ -21,6 +21,8 @@ internal sealed class BrandConfiguration : IEntityTypeConfiguration<Brand>
         builder.Property(x => x.Slug).HasMaxLength(60);
         builder.Property(x => x.IndustryCode).HasMaxLength(20);
         builder.Property(x => x.Status).HasConversion<string>().HasMaxLength(20);
+        builder.Property(x => x.StatusBeforeSuspension).HasConversion<string>().HasMaxLength(20);
+        builder.Property(x => x.MessageToBrand).HasMaxLength(300);
         builder.Property(x => x.ShortDescription).HasMaxLength(160);
         builder.Property(x => x.LogoUrl).HasMaxLength(500);
         builder.Property(x => x.Phone).HasMaxLength(16);

@@ -8,6 +8,11 @@ public interface ITenantQueries
     /// <param name="ct">İptal belirteci.</param>
     Task<TenantSummary?> GetSummaryAsync(Guid brandId, IReadOnlyCollection<Guid>? branchIds, CancellationToken ct);
 
+    /// <summary>Markanın geçmiş ve süren askı süreleri, eskiden yeniye (MarkNoShows; K4). Süren askının sonu null'dır.</summary>
+    /// <param name="brandId">Marka.</param>
+    /// <param name="ct">İptal belirteci.</param>
+    Task<IReadOnlyList<BrandSuspensionPeriod>> GetSuspensionPeriodsAsync(Guid brandId, CancellationToken ct);
+
     /// <summary>Verilen kimliklerden markanın etkin personeline ait olanlar.</summary>
     /// <param name="brandId">Marka.</param>
     /// <param name="staffIds">Denetlenecek personel kimlikleri.</param>

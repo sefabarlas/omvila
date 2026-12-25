@@ -29,7 +29,8 @@ internal static class ManageSessionEndpoints
         app.MapApiGroup("/api/v1/manage/session", Audiences.Manage)
             .MapGet(string.Empty, GetAsync)
             .WithName("manageGetSession")
-            .RequireAuthenticated(Audiences.Manage);
+            .RequireAuthenticated(Audiences.Manage)
+            .AllowWhileSuspended();
 
     private static async Task<IResult> GetAsync(
         ClaimsPrincipal principal, IdentityDbContext db, ITenantQueries tenants, ISubscriptionQueries subscriptions, ICreditLedger credits, MessageChannels channels,
@@ -86,6 +87,13 @@ internal static class ManageSessionEndpoints
             new SessionSubscription(subscription.Status, subscription.TrialEndsOn, subscription.PastDueSince, subscription.ReadOnlyOn),
             smsCredits,
             channels.ForBrand(await tenants.AllowsCustomerWhatsAppAsync(tenant.BrandId, ct)),
-            calendar.IsGoogleCalendarEnabled));
+            calendar.IsGoogleCalendarEnabled,
+            Suspension(tenant.Suspension, membership.Role)));
     }
+
+    // Kural: sözleşme ManageSuspension — "OMVILA'nın notu" yalnız Owner'a döner (K2).
+    private static SessionSuspension? Suspension(BrandSuspensionInfo? suspension, string role) =>
+        suspension is null
+            ? null
+            : new SessionSuspension(suspension.SuspendedUtc, string.Equals(role, Roles.Owner, StringComparison.Ordinal) ? suspension.MessageToBrand : null);
 }

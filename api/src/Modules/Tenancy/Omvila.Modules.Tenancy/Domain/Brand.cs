@@ -22,6 +22,15 @@ internal sealed class Brand
 
     public BrandStatus Status { get; private set; }
 
+    /// <summary>Askıya alındığı an; yalnız Suspended'da dolu (T-189).</summary>
+    public Instant? SuspendedUtc { get; private set; }
+
+    /// <summary>Yeniden açılınca dönülecek durum (Onboarding / Active); yalnız Suspended'da dolu.</summary>
+    public BrandStatus? StatusBeforeSuspension { get; private set; }
+
+    /// <summary>Salona yazılan not; salon tarafında yalnız Owner görür. İç neden denetim kaydındadır.</summary>
+    public string? MessageToBrand { get; private set; }
+
     public string? ShortDescription { get; private set; }
 
     public string? LogoUrl { get; private set; }
@@ -204,23 +213,46 @@ internal sealed class Brand
         }
 
         Status = BrandStatus.Archived;
+        ClearSuspension();
         return true;
     }
 
     /// <summary>
-    /// Platformun askıya alması veya yeniden açması (durum-makinesi.md § 10: Active ↔ Suspended; sözleşme adminChangeBrandStatus).
-    /// Onboarding veya Archived markada ya da durum zaten istenen değerdeyse 409 invalid_state_transition.
+    /// Platformun askıya alması (durum-makinesi.md § 10: Onboarding / Active → Suspended; sözleşme adminChangeBrandStatus). Askıdan
+    /// önceki durum, askı anı ve salona yazılan not saklanır. Archived veya zaten askıdaki markada 409 invalid_state_transition.
     /// </summary>
-    public Result ChangeStatusByPlatform(BrandStatus target)
+    public Result Suspend(string messageToBrand, Instant now)
     {
-        var allowed = (Status, target) is (BrandStatus.Active, BrandStatus.Suspended) or (BrandStatus.Suspended, BrandStatus.Active);
-        if (!allowed)
+        if (Status is not (BrandStatus.Onboarding or BrandStatus.Active))
         {
             return Error.Conflict(ErrorCodes.InvalidStateTransition);
         }
 
-        Status = target;
+        StatusBeforeSuspension = Status;
+        Status = BrandStatus.Suspended;
+        SuspendedUtc = now;
+        MessageToBrand = messageToBrand;
         return Result.Success();
+    }
+
+    /// <summary>Platformun yeniden açması: marka askıdan önceki durumuna döner, askı alanları boşalır. Askıda değilse 409.</summary>
+    public Result Reopen()
+    {
+        if (Status != BrandStatus.Suspended)
+        {
+            return Error.Conflict(ErrorCodes.InvalidStateTransition);
+        }
+
+        Status = StatusBeforeSuspension ?? BrandStatus.Active;
+        ClearSuspension();
+        return Result.Success();
+    }
+
+    private void ClearSuspension()
+    {
+        StatusBeforeSuspension = null;
+        SuspendedUtc = null;
+        MessageToBrand = null;
     }
 
     /// <summary>Eşzamanlı düzenleme sürümü (PostgreSQL xmin; If-Match/ETag).</summary>
