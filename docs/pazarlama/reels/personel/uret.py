@@ -123,7 +123,7 @@ html = f'''<!DOCTYPE html>
 for i, c in enumerate(['on', '', 'on', 'vu', 'on']):
     html += f'    <span class="{c} anim" style="animation-name:cizgi; animation-duration:.4s; animation-delay:{s4 + .6 + i * .08:.2f}s"></span>\n'
 html += f'''  </div>
-  <p class="adres anim" style="animation-name:yuksel; animation-duration:.6s; animation-delay:{s4 + .95:.2f}s"><strong>14 gün ücretsiz</strong> · omvila.com.tr</p>
+  <p class="adres anim" style="animation-name:yuksel; animation-duration:.6s; animation-delay:{s4 + .95:.2f}s"><strong>31 Ocak’a kadar 30 gün ücretsiz</strong><br>omvila.com.tr</p>
 </section>
 
 </body>

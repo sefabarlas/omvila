@@ -7,6 +7,7 @@ aynı ayar; yeni seslendirme gerekmez). Çıktı <ad>-deneyin/ klasörüdür (gi
 
 Kullanım: python3 docs/pazarlama/reels/ortak/yeniden.py <ad>
           node docs/pazarlama/reels/ortak/kaydet.mjs <ad>-deneyin <süre>
+Açılış kampanyasında (31 Ocak 2027'ye kadar) paylaşılanlarda bunun yerine kampanya.py kullanılır (30 gün).
 Önce asıl klasörde ses.mp3 ve (varsa) efekt.wav bulunmalı (efekt.py ile). Seslendirmesiz videoda (KES değeri None)
 yalnız yazı değişir, efekt.wav olduğu gibi kalır.
 """
@@ -55,9 +56,12 @@ def main(ad: str) -> None:
         return
 
     k_ad, k_bas, k_son = KAPANIS
+    k_ses = REELS / k_ad / 'ses-asil.mp3'  # kampanya.py onay'ın asıl kaydını buraya alır
+    if not k_ses.exists():
+        k_ses = REELS / k_ad / 'ses.mp3'
     subprocess.run([
         'ffmpeg', '-loglevel', 'error', '-y',
-        '-i', str(kaynak / 'ses.mp3'), '-i', str(REELS / k_ad / 'ses.mp3'),
+        '-i', str(kaynak / 'ses.mp3'), '-i', str(k_ses),
         '-filter_complex',
         f'[0]atrim=0:{KES[ad]},asetpts=N/SR/TB[a];[1]atrim={k_bas}:{k_son},asetpts=N/SR/TB[b];[a][b]concat=n=2:v=0:a=1,aresample=44100,asetnsamples=n=1152:p=0',
         '-c:a', 'libmp3lame', '-b:a', '192k', str(hedef / 'ses.mp3'),
