@@ -383,6 +383,7 @@ describe('kapora (Dilim 4)', () => {
 
   it('süre sayfa açıkken dolunca randevu yeniden okunur: "Kapora gelmedi" (KK6)', async () => {
     vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
+    const intervals = vi.spyOn(globalThis, 'setInterval');
     let now = new Date(nowUtc);
     let expired = false;
     const calls = mockLink({
@@ -392,6 +393,10 @@ describe('kapora (Dilim 4)', () => {
     window.history.replaceState(null, '', `/r/${accessCode}`);
     render(<AppointmentManager code={accessCode} initialAction="view" clock={clock} />);
     expect(await screen.findByText('1 sa 58 dk kaldı')).toBeTruthy();
+    // Metin, geri sayım zamanlayıcısı kurulmadan görünebilir; kurulmadan ilerletilen saat hiçbir şeyi tetiklemez.
+    await vi.waitFor(() => {
+      expect(intervals).toHaveBeenCalledWith(expect.any(Function), 15_000);
+    });
 
     expired = true;
     now = new Date('2026-11-24T08:58:30Z');
