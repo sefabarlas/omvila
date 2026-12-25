@@ -9741,8 +9741,9 @@ components:
         suspension:
           description: Askı bilgisi ("Hesabınız askıda" ekranı); marka askıda değilse null. Alan yoksa (eski sunucu) istemci brand.status'a bakar.
           oneOf:
-            - $ref: '#/components/schemas/ManageSuspension'
+            # null önce: Prism ilk seçeneği örnek verir; sahte oturum askıda görünmesin.
             - type: 'null'
+            - $ref: '#/components/schemas/ManageSuspension'
         messageChannels: { $ref: '#/components/schemas/MessageChannels' }
         googleCalendarEnabled:
           type: boolean
