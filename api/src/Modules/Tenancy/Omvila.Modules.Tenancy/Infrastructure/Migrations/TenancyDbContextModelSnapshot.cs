@@ -257,6 +257,11 @@ namespace Omvila.Modules.Tenancy.Infrastructure.Migrations
                         .HasColumnType("character varying(500)")
                         .HasColumnName("logo_url");
 
+                    b.Property<string>("MessageToBrand")
+                        .HasMaxLength(300)
+                        .HasColumnType("character varying(300)")
+                        .HasColumnName("message_to_brand");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(160)
@@ -284,6 +289,15 @@ namespace Omvila.Modules.Tenancy.Infrastructure.Migrations
                         .HasMaxLength(20)
                         .HasColumnType("character varying(20)")
                         .HasColumnName("status");
+
+                    b.Property<string>("StatusBeforeSuspension")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("status_before_suspension");
+
+                    b.Property<Instant?>("SuspendedUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("suspended_utc");
 
                     b.Property<string>("TaxNumber")
                         .HasMaxLength(20)
@@ -588,6 +602,38 @@ namespace Omvila.Modules.Tenancy.Infrastructure.Migrations
                         .HasDatabaseName("ix_brand_slug_history_brand_id_slug");
 
                     b.ToTable("brand_slug_history", "tenancy");
+                });
+
+            modelBuilder.Entity("Omvila.Modules.Tenancy.Domain.BrandSuspension", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<Guid>("BrandId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("brand_id");
+
+                    b.Property<Instant?>("EndedUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("ended_utc");
+
+                    b.Property<Instant>("SuspendedUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("suspended_utc");
+
+                    b.HasKey("Id")
+                        .HasName("pk_brand_suspensions");
+
+                    b.HasIndex("BrandId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_brand_suspensions_open")
+                        .HasFilter("ended_utc IS NULL");
+
+                    b.HasIndex("BrandId", "SuspendedUtc")
+                        .HasDatabaseName("ix_brand_suspensions_brand_id_suspended_utc");
+
+                    b.ToTable("brand_suspensions", "tenancy");
                 });
 
             modelBuilder.Entity("Omvila.Modules.Tenancy.Domain.Staff", b =>
@@ -955,6 +1001,16 @@ namespace Omvila.Modules.Tenancy.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_brand_slug_history_brands_brand_id");
+                });
+
+            modelBuilder.Entity("Omvila.Modules.Tenancy.Domain.BrandSuspension", b =>
+                {
+                    b.HasOne("Omvila.Modules.Tenancy.Domain.Brand", null)
+                        .WithMany()
+                        .HasForeignKey("BrandId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_brand_suspensions_brands_brand_id");
                 });
 
             modelBuilder.Entity("Omvila.Modules.Tenancy.Domain.Staff", b =>

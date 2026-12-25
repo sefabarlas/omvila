@@ -3,12 +3,13 @@ using NodaTime;
 using Omvila.Infrastructure.Persistence;
 using Omvila.Modules.Scheduling.Contracts;
 using Omvila.Modules.Scheduling.Domain;
+using Omvila.Modules.Tenancy.Contracts;
 using Omvila.SharedKernel;
 
 namespace Omvila.Modules.Scheduling.Infrastructure;
 
 /// <summary><see cref="IPlatformAppointmentStats"/>: platform okuma servisi (ADR-0006); başka bağlamda çağrı programlama hatasıdır.</summary>
-internal sealed class PlatformAppointmentStats(SchedulingDbContext db, ITenantContext tenant) : IPlatformAppointmentStats
+internal sealed class PlatformAppointmentStats(SchedulingDbContext db, ITenantContext tenant, ITenantQueries tenants) : IPlatformAppointmentStats
 {
     public async Task<IReadOnlyDictionary<Guid, PlatformAppointmentCount>> CountAsync(
         Instant from, Instant to, IReadOnlyCollection<Guid>? brandIds, CancellationToken ct)
@@ -58,6 +59,27 @@ internal sealed class PlatformAppointmentStats(SchedulingDbContext db, ITenantCo
             ? null
             : await created.Where(a => a.Channel == AppointmentChannel.Online).MinAsync(a => (Instant?)a.CreatedUtc, ct);
         return new PlatformFirstAppointments(first, online);
+    }
+
+    public async Task<PlatformOpenAppointments> CountOpenAsync(Guid brandId, Instant now, CancellationToken ct)
+    {
+        RequirePlatformScope();
+        var upcoming = await db.Appointments.CountAsync(a => a.BrandId == brandId && a.Status == AppointmentStatus.Confirmed && a.StartUtc > now, ct);
+        var pending = await db.Appointments.CountAsync(a => a.BrandId == brandId && a.Status == AppointmentStatus.PendingApproval, ct);
+        return new PlatformOpenAppointments(upcoming, pending);
+    }
+
+    public async Task<int> CountUnmarkedSinceAsync(Guid brandId, Instant suspendedUtc, Instant now, CancellationToken ct)
+    {
+        RequirePlatformScope();
+        if (await tenants.GetAppointmentSettingsAsync(brandId, ct) is not { } settings)
+        {
+            return 0;
+        }
+
+        var from = suspendedUtc - Duration.FromMinutes(settings.NoShowAfterMinutes);
+        return await db.Appointments.CountAsync(
+            a => a.BrandId == brandId && a.Status == AppointmentStatus.Confirmed && a.CheckedInUtc == null && a.StartUtc >= from && a.StartUtc <= now, ct);
     }
 
     private void RequirePlatformScope()

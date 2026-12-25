@@ -33,8 +33,8 @@ internal static partial class ManageAccountDeletionEndpoints
 
         // Sınırlar giriş koduyla aynıdır: telefon başına OtpService'te, IP başına giriş politikasıyla birlikte sayılır.
         group.MapPost("/otp", RequestOtpAsync).WithName("manageRequestAccountDeletionOtp").RequireAuthenticated(Audiences.Manage)
-            .RequireRateLimiting(ManageAuthEndpoints.OtpRateLimitPolicy);
-        group.MapPost(string.Empty, DeleteAsync).WithName("manageDeleteAccount").RequireAuthenticated(Audiences.Manage);
+            .RequireRateLimiting(ManageAuthEndpoints.OtpRateLimitPolicy).AllowWhileSuspended();
+        group.MapPost(string.Empty, DeleteAsync).WithName("manageDeleteAccount").RequireAuthenticated(Audiences.Manage).AllowWhileSuspended();
     }
 
     private static async Task<IResult> RequestOtpAsync(

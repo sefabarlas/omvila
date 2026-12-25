@@ -36,7 +36,7 @@ internal static partial class ManageAuthEndpoints
         // Yenileme jetonuyla çalışır (erişim jetonunun süresi dolmuştur); çerezde CSRF için X-Requested-With.
         auth.MapPost("/refresh", RefreshAsync).WithName("manageRefreshToken").AllowAnonymous().AddEndpointFilter<XRequestedWithFilter>();
 
-        auth.MapPost("/logout", LogoutAsync).WithName("manageLogout").RequireAuthenticated(Audiences.Manage);
+        auth.MapPost("/logout", LogoutAsync).WithName("manageLogout").RequireAuthenticated(Audiences.Manage).AllowWhileSuspended();
     }
 
     private static async Task<IResult> RequestOtpAsync(ManageOtpRequest body, HttpRequest request, OtpService otp, MessageChannels channels, CancellationToken ct)

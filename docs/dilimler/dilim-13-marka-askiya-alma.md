@@ -1,6 +1,6 @@
 # Dilim 13: Markayı askıya alma
 
-> Kapsam ve K1–K6 ürün sahibince onaylandı (24 Aralık 2026). Bütün tasarımlar da onaylandı (24 Aralık 2026). Sözleşme ve alan belgeleri hazır (3. PR); sırada API var. Uygulama açılıştan (26 Aralık 2026) sonradır.
+> Kapsam ve K1–K6 ürün sahibince onaylandı (24 Aralık 2026). Bütün tasarımlar da onaylandı (24 Aralık 2026). Sözleşme ve alan belgeleri hazır (3. PR). Uygulama ürün sahibinin isteğiyle öne alındı (25 Aralık 2026); kalan PR'lar açılışı beklemeden hazırlanır, canlıya dağıtım ayrı karardır.
 
 ## Amaç
 OMVILA ekibi, kuralları ihlal eden veya sahte olan bir markanın kullanımını platform panelinden durdurur ve yeniden açar. Veri silinmez, müşterilerin var olan randevuları bozulmaz.
@@ -76,7 +76,7 @@ Hepsi yeni tasarımdır; koddan önce tuval ve `design/ekranlar/` güncellenir (
 - `platform-paneli/` (ürün sahibince onaylandı, 24 Aralık 2026): PMarkaDetayAskiyaAl, PMarkaDetayAskida, PMarkaDetayYenidenAc (yeni); PMarkaDetay, PMarkaDetayYonetici, PMarkaDetayKontorEkle, PMarkaDetayKurulum (Özet sekmesine "Marka durumu" kartı). Düğme üst barda değil bu karttadır; Destek rolünde kilitlidir.
 - `salon-paneli/` (ürün sahibince onaylandı, 24 Aralık 2026): HesapAskida (Owner: not, "OMVILA'ya yaz", "Verileri dışa aktar"), HesapAskidaPersonel (diğer roller: not yok, "Yeniden dene").
 - `isletme-uygulamasi/` (ürün sahibince onaylandı, 24 Aralık 2026): aynı iki ekranın mobil hâli. Altta "Hesabı sil" de durur; sahipte işletmeyi kapatma talebini (IsletmeKapat), personelde hesap silmeyi (HesapSil) açar. Salon panelinde kapatma talebi ekranı bugün yoktur, bu dilimde de eklenmez.
-- `bildirim-dagitim/` (ürün sahibince onaylandı, 24 Aralık 2026; tuvale eklenmesi bekliyor): EpostaAski, EpostaAskiKalkti. Bildirim tercihlerinden bağımsız gönderilir. Deneme satırı yalnız denemedeki markada, "İşaretlenecek randevu" satırı ve açıklaması yalnız sayı sıfırdan büyükse görünür. EpostaAskiKalkti görüntüsü K4 daraltılınca güncellendi: metinden "Gelmedi" çıktı.
+- `bildirim-dagitim/` (ürün sahibince onaylandı, 24 Aralık 2026; tuvale 25 Aralık 2026'da eklendi): EpostaAski, EpostaAskiKalkti. Bildirim tercihlerinden bağımsız gönderilir. Deneme satırı yalnız denemedeki markada, "İşaretlenecek randevu" satırı ve açıklaması yalnız sayı sıfırdan büyükse görünür. EpostaAskiKalkti görüntüsü K4 daraltılınca güncellendi: metinden "Gelmedi" çıktı.
 
 ## Sözleşme
 Eklemeler kırıcı değildir.

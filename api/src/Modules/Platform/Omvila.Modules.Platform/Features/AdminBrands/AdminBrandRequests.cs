@@ -10,7 +10,7 @@ internal static class AdminBrandRequests
     internal sealed record CreditGrantResult(AdminCreditTransaction Transaction, int Balance);
 
     /// <summary>Sözleşme AdminBrandStatusChange.</summary>
-    internal sealed record StatusChange(string? Status, string? Reason);
+    internal sealed record StatusChange(string? Status, string? Reason, string? MessageToBrand, bool? NoticeGiven);
 
     /// <summary>Sözleşme AdminPlanChange.</summary>
     internal sealed record PlanChange(string? PlanCode, string? BillingCycle, string? Reason);

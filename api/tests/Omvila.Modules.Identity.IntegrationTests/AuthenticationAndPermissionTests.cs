@@ -41,7 +41,9 @@ public sealed class AuthenticationAndPermissionTests(PostgresFixture db) : IAsyn
         _app = await TestApiHost.StartAsync(
             db,
             MapEndpoints,
-            services => services.AddIdentityModule(new ConfigurationBuilder().AddInMemoryCollection(db.Settings()).Build()),
+            services => services
+                .AddIdentityModule(new ConfigurationBuilder().AddInMemoryCollection(db.Settings()).Build())
+                .AddSingleton<IBrandSuspensionGate, NeverSuspended>(),
             app =>
             {
                 app.UseAuthentication();
@@ -184,5 +186,11 @@ public sealed class AuthenticationAndPermissionTests(PostgresFixture db) : IAsyn
         // Deneme: açık uç örneği.
         api.MapGet("/open", () => TypedResults.Ok()).AllowAnonymous();
         api.MapGet("/unmarked", () => TypedResults.Ok());
+    }
+
+    // Tenancy modülü bu test uygulamasında yok; askı denetimi BrandSuspensionTests'te gerçek markayla sınanır.
+    private sealed class NeverSuspended : IBrandSuspensionGate
+    {
+        public Task<bool> IsSuspendedAsync(Guid brandId, CancellationToken ct) => Task.FromResult(false);
     }
 }

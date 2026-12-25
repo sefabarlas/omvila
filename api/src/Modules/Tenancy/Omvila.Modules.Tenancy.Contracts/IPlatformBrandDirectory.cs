@@ -26,9 +26,14 @@ public interface IPlatformBrandDirectory
     /// <param name="ct">İptal belirteci.</param>
     Task<IReadOnlyList<OnboardingProgress>> GetOnboardingAsync(Guid brandId, CancellationToken ct);
 
-    /// <summary>Active ↔ Suspended; marka yoksa 404, geçiş geçersizse 409 invalid_state_transition.</summary>
+    /// <summary>"Askıya al": Onboarding / Active → Suspended; marka yoksa 404, geçiş geçersizse 409 invalid_state_transition.</summary>
     /// <param name="brandId">Marka.</param>
-    /// <param name="status"><c>Active</c> veya <c>Suspended</c>.</param>
+    /// <param name="messageToBrand">Salona yazılacak not.</param>
     /// <param name="ct">İptal belirteci.</param>
-    Task<Result> ChangeStatusAsync(Guid brandId, string status, CancellationToken ct);
+    Task<Result> SuspendAsync(Guid brandId, string messageToBrand, CancellationToken ct);
+
+    /// <summary>"Yeniden aç": Suspended → askıdan önceki durum; marka yoksa 404, askıda değilse 409 invalid_state_transition.</summary>
+    /// <param name="brandId">Marka.</param>
+    /// <param name="ct">İptal belirteci.</param>
+    Task<Result> ReopenAsync(Guid brandId, CancellationToken ct);
 }

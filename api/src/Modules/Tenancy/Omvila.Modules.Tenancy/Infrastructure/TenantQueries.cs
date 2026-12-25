@@ -22,8 +22,16 @@ internal sealed class TenantQueries(TenancyDbContext db) : ITenantQueries
         }
 
         var list = await branches.OrderBy(b => b.CreatedUtc).Select(b => new BranchSummary(b.Id, b.Name)).ToListAsync(ct);
-        return new TenantSummary(brand.Id, brand.Name, brand.Slug, brand.LogoUrl, brand.Status.ToString(), list);
+        var suspension = brand is { SuspendedUtc: { } since, MessageToBrand: { } message } ? new BrandSuspensionInfo(since, message) : null;
+        return new TenantSummary(brand.Id, brand.Name, brand.Slug, brand.LogoUrl, brand.Status.ToString(), list, suspension);
     }
+
+    public async Task<IReadOnlyList<BrandSuspensionPeriod>> GetSuspensionPeriodsAsync(Guid brandId, CancellationToken ct) =>
+        await db.Suspensions.AsNoTracking()
+            .Where(s => s.BrandId == brandId)
+            .OrderBy(s => s.SuspendedUtc)
+            .Select(s => new BrandSuspensionPeriod(s.SuspendedUtc, s.EndedUtc))
+            .ToListAsync(ct);
 
     public async Task<IReadOnlySet<Guid>> GetActiveStaffIdsAsync(Guid brandId, IReadOnlyCollection<Guid> staffIds, CancellationToken ct) =>
         (await db.Staff.AsNoTracking().Where(s => s.BrandId == brandId && s.IsActive && staffIds.Contains(s.Id)).Select(s => s.Id).ToListAsync(ct))

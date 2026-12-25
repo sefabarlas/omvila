@@ -175,6 +175,16 @@ Kiracı (tenant). Platform panelinde "Marka", salon tarafında "İşletme" diye 
 
 Değişmez: `Slug` küçük harf, `[a-z0-9-]`, 3–60 karakter. Değiştirilirse eski bağlantı 30 gün yönlendirilir (`BrandSlugHistory`, Tenancy içinde küçük tablo).
 
+### BrandSuspension
+Markanın her askı süresi (T-189). Marka açılınca `Brand.SuspendedUtc` boşaldığı için geçmiş süreler burada kalır; `MarkNoShows` ve abonelik süresi bunu okur. Not ve iç neden burada tutulmaz.
+
+| Alan | Tip | Not |
+|---|---|---|
+| Id | uuid v7 | |
+| BrandId | uuid | FK; markada tek süren askı (kısmi UNIQUE) |
+| SuspendedUtc | Instant | Askıya alındığı an |
+| EndedUtc | Instant? | Yeniden açıldığı veya arşivlendiği an; süren askıda null |
+
 ### BrandSettings
 Markanın davranış ayarları. Her alanın anlamı, varsayılanı ve ekrandaki yeri: [sureler-ve-ayarlar.md](sureler-ve-ayarlar.md). Ayarlar tek satırdır (`BrandId` PK) ve `xmin` ile korunur.
 

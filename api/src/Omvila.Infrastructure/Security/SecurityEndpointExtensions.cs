@@ -14,6 +14,13 @@ public static class SecurityEndpointExtensions
             .ProducesProblem(StatusCodes.Status403Forbidden);
 
     /// <summary>
+    /// Uç marka askıdayken de açıktır (T-189). Yalnız api-kurallari.md § Askıdaki marka listesindeki uçlarda kullanılır; rol ve izin
+    /// kuralları değişmez.
+    /// </summary>
+    public static RouteHandlerBuilder AllowWhileSuspended(this RouteHandlerBuilder builder) =>
+        builder.WithMetadata(new AllowedWhileSuspendedMetadata());
+
+    /// <summary>
     /// Admin ucu bir platform izni ister (roller-yetkiler.md § Platform rolleri; jetondaki platform_role). Yoksa 403. Uç
     /// "/api/v1/admin" grubunda (aud=admin) eşlenir; izin metadata'sı işaretsiz uç denetiminde (EndpointAudit) sayılır.
     /// </summary>

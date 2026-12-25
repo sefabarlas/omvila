@@ -60,13 +60,22 @@ internal sealed partial class MarkNoShows(
             return 0;
         }
 
+        // Kural: durum-makinesi.md § 10, K4 — askıda çalışmaz; saati askıya denk gelen randevuyu marka açıldıktan sonra da atlar.
+        var suspensions = await tenants.GetSuspensionPeriodsAsync(brandId, ct);
+        if (suspensions.Any(p => p.ToUtc is null))
+        {
+            return 0;
+        }
+
         var noShowAfter = Duration.FromMinutes(settings.NoShowAfterMinutes);
         var cutoff = now - noShowAfter;
         var due = await db.Appointments
             .Include(a => a.Items).ThenInclude(i => i.Segments)
             .Where(a => a.BrandId == brandId && a.Status == AppointmentStatus.Confirmed && a.CheckedInUtc == null && a.StartUtc <= cutoff)
             .ToListAsync(ct);
-        var marked = due.Where(a => a.MarkNoShow(now, noShowAfter).IsSuccess).ToList();
+        var marked = due
+            .Where(a => !suspensions.Any(p => p.Overlaps(a.StartUtc, a.StartUtc + noShowAfter)))
+            .Where(a => a.MarkNoShow(now, noShowAfter).IsSuccess).ToList();
         if (marked.Count == 0)
         {
             return 0;

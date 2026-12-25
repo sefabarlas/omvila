@@ -250,16 +250,10 @@ public sealed class AdminPlatformTests(PostgresFixture db) : IAsyncLifetime
               ON CONFLICT DO NOTHING RETURNING 1)
             SELECT count(*) FROM p
             """);
-        var onboarding = await _api.GetAsync($"/api/v1/admin/brands/{_defneBrand}", admin);
-        var notActive = await _api.WriteAsync(
-            HttpMethod.Post, $"/api/v1/admin/brands/{_defneBrand}/status", new { status = "Suspended", reason = "Kullanım koşulları ihlali" }, admin, onboarding.ETag);
-        notActive.Status.ShouldBe(409, "kurulumu bitmemiş marka askıya alınmaz");
-        notActive.Body.GetProperty("code").GetString().ShouldBe("invalid_state_transition");
-
         await ActivateBrandsAsync();
         var before = await _api.GetAsync($"/api/v1/admin/brands/{_defneBrand}", admin);
         var suspended = await _api.WriteAsync(
-            HttpMethod.Post, $"/api/v1/admin/brands/{_defneBrand}/status", new { status = "Suspended", reason = "Kullanım koşulları ihlali" }, admin, before.ETag);
+            HttpMethod.Post, $"/api/v1/admin/brands/{_defneBrand}/status", new { status = "Suspended", reason = "Kullanım koşulları ihlali", messageToBrand = "Koşullara aykırı kullanım.", noticeGiven = true }, admin, before.ETag);
         suspended.Status.ShouldBe(200, suspended.Body.ToString());
         suspended.Body.GetProperty("brandStatus").GetString().ShouldBe("Suspended");
         string.Equals(suspended.ETag, before.ETag, StringComparison.Ordinal).ShouldBeFalse();

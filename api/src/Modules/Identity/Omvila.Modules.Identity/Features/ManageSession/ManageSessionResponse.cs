@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using Omvila.Infrastructure.WhatsApp;
 
 namespace Omvila.Modules.Identity.Features.ManageSession;
@@ -12,4 +13,5 @@ internal sealed record ManageSessionResponse(
     SessionSubscription Subscription,
     SessionSmsCredits? SmsCredits,
     BrandMessageChannels MessageChannels,
-    bool GoogleCalendarEnabled);
+    bool GoogleCalendarEnabled,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] SessionSuspension? Suspension);

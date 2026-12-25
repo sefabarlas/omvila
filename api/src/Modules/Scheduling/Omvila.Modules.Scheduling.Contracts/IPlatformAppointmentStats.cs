@@ -30,4 +30,20 @@ public interface IPlatformAppointmentStats
     /// <param name="brandId">Marka.</param>
     /// <param name="ct">İptal belirteci.</param>
     Task<PlatformFirstAppointments> GetFirstAppointmentsAsync(Guid brandId, CancellationToken ct);
+
+    /// <summary>Başlangıcı gelmemiş onaylı randevular ve onay (veya kapora) bekleyen talepler.</summary>
+    /// <param name="brandId">Marka.</param>
+    /// <param name="now">Şimdi.</param>
+    /// <param name="ct">İptal belirteci.</param>
+    Task<PlatformOpenAppointments> CountOpenAsync(Guid brandId, Instant now, CancellationToken ct);
+
+    /// <summary>
+    /// Askıdayken saati geçen ve Onaylandı kalan randevular (K4): MarkNoShows'un askı nedeniyle atladıklarıyla aynı küme. Marka
+    /// açılınca salon gelenleri "Geldi" ile işaretler.
+    /// </summary>
+    /// <param name="brandId">Marka.</param>
+    /// <param name="suspendedUtc">Askıya alındığı an.</param>
+    /// <param name="now">Şimdi.</param>
+    /// <param name="ct">İptal belirteci.</param>
+    Task<int> CountUnmarkedSinceAsync(Guid brandId, Instant suspendedUtc, Instant now, CancellationToken ct);
 }

@@ -17,6 +17,8 @@ internal sealed class TenancyDbContext(DbContextOptions<TenancyDbContext> option
 
     public DbSet<BrandSlugHistory> SlugHistory => Set<BrandSlugHistory>();
 
+    public DbSet<BrandSuspension> Suspensions => Set<BrandSuspension>();
+
     public DbSet<Branch> Branches => Set<Branch>();
 
     public DbSet<Staff> Staff => Set<Staff>();

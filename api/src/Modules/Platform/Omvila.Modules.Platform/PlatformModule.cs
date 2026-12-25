@@ -63,6 +63,7 @@ public static class PlatformModule
         services.AddScoped<IPendingApprovalCounts, PendingApprovals>();
         services.AddScoped<AdminBrandReader>();
         services.AddScoped<AdminBrandAttentionReader>();
+        services.AddScoped<AdminBrandSuspensionReader>();
         services.AddScoped<AdminBrandActivityReader>();
         services.AddScoped<AdminBrandUsageReader>();
         // Onay kuyrukları, banka hareketleri, abonelikler, denetim kaydı ve planlar (T-124).

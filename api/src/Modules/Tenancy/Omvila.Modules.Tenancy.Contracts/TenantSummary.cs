@@ -7,4 +7,6 @@ namespace Omvila.Modules.Tenancy.Contracts;
 /// <param name="LogoUrl">Logo.</param>
 /// <param name="Status">Onboarding, Active, Suspended, Archived.</param>
 /// <param name="Branches">Kapsamdaki etkin şubeler (oluşturulma sırasıyla; ilk şube başta).</param>
-public sealed record TenantSummary(Guid BrandId, string Name, string Slug, string? LogoUrl, string Status, IReadOnlyList<BranchSummary> Branches);
+/// <param name="Suspension">Süren askı; marka askıda değilse null. Not yalnız Owner'a döner (çağıran süzer).</param>
+public sealed record TenantSummary(
+    Guid BrandId, string Name, string Slug, string? LogoUrl, string Status, IReadOnlyList<BranchSummary> Branches, BrandSuspensionInfo? Suspension);

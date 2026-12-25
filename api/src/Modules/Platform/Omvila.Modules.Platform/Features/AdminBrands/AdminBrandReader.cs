@@ -34,6 +34,7 @@ internal sealed class AdminBrandReader(
     IBrandSignInDirectory signIns,
     IPendingApprovalCounts approvals,
     AdminBrandAttentionReader attention,
+    AdminBrandSuspensionReader suspensions,
     Integrations.Contracts.IPlatformCalendarLinks calendars,
     IClock clock,
     IOptions<PlatformOptions> options)
@@ -179,10 +180,7 @@ internal sealed class AdminBrandReader(
         var consumed = await credits.GetConsumedSinceAsync(brandId, now - Duration.FromDays(RecentCreditDays), ct);
         var balance = Math.Max(0, facts.CreditBalance);
         var recent = await CreditRowsAsync(brandId, RecentCreditLimit, null, now - Duration.FromDays(RecentCreditDays), ct);
-        var subscription = facts.Subscription;
         var version = unchecked(profile.Brand.Version + await SubscriptionVersionAsync(brandId, ct));
-        var pending = await PendingSubscriptionNoticeAsync(brandId, ct);
-
         var detail = new AdminBrandDetail(
             profile.Brand.Id,
             profile.Brand.Name,
@@ -198,19 +196,7 @@ internal sealed class AdminBrandReader(
             await customers.CountBrandCustomersAsync(brandId, ct),
             await calendars.CountConnectedStaffAsync(brandId, ct),
             new AdminBrandDetail.SmsSenderInfo(sender.Name, sender.Status, sender.EffectiveName, sender.SubmittedUtc, sender.DecidedUtc, sender.RejectionReason),
-            new AdminBrandDetail.SubscriptionCard(
-                subscription.Status.ToString(),
-                facts.Plan.Code,
-                facts.Plan.Name,
-                subscription.BillingCycle.ToString(),
-                PaymentMethod: subscription.PaymentMethod?.ToString(),
-                subscription.TrialEndsOn,
-                facts.TrialDaysLeft,
-                subscription.PastDueSince,
-                facts.ReadOnlyOn,
-                subscription.TransferCode,
-                pending?.Id,
-                pending?.NotifiedUtc),
+            SubscriptionCard(facts, await PendingSubscriptionNoticeAsync(brandId, ct)),
             new AdminBrandDetail.CreditsCard(balance, consumed > 0 ? (int)(balance * (long)RecentCreditDays / consumed) : null),
             MonthCard(facts.Month),
             [.. recent.Take(RecentCreditLimit)],
@@ -218,8 +204,29 @@ internal sealed class AdminBrandReader(
             await TimelineAsync(profile.Brand, ct),
             await LastSignInAsync(brandId, ct),
             (await attention.GetAsync([facts], ct)).GetValueOrDefault(brandId) ?? [],
+            profile.HasEmail,
+            profile.Suspension is { } active ? await suspensions.ReadAsync(brandId, active, now, ct) : null,
+            await suspensions.ImpactAsync(brandId, now, ct),
             ETagVersion.Format(version));
         return (detail, version);
+    }
+
+    private static AdminBrandDetail.SubscriptionCard SubscriptionCard(AdminBrandFacts facts, (Guid Id, Instant NotifiedUtc)? pending)
+    {
+        var subscription = facts.Subscription;
+        return new AdminBrandDetail.SubscriptionCard(
+            subscription.Status.ToString(),
+            facts.Plan.Code,
+            facts.Plan.Name,
+            subscription.BillingCycle.ToString(),
+            PaymentMethod: subscription.PaymentMethod?.ToString(),
+            subscription.TrialEndsOn,
+            facts.TrialDaysLeft,
+            subscription.PastDueSince,
+            facts.ReadOnlyOn,
+            subscription.TransferCode,
+            pending?.Id,
+            pending?.NotifiedUtc);
     }
 
     /// <summary>"Kontör" sekmesi (yeniden eskiye; gönderimler gün başına toplanmış).</summary>

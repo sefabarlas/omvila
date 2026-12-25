@@ -193,7 +193,7 @@ Sistem işleri:
 
 | İş | Askıda |
 |---|---|
-| `MarkNoShows` | Çalışmaz; askı süresine denk gelen randevuyu açıldıktan sonra da atlar |
+| `MarkNoShows` | Çalışmaz; başlangıcı ile Gelmedi anı arası askı süresine (`BrandSuspension`) değen randevuyu açıldıktan sonra da atlar |
 | `ExtendRecurringSeries` | Yeni randevu üretmez |
 | Bekleme listesi teklif motoru | Yeni teklif üretmez |
 | `AdvanceSubscriptionStatuses` | Markayı atlar (§ 8) |

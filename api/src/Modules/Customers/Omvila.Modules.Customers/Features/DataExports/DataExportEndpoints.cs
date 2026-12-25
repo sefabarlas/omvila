@@ -32,10 +32,12 @@ internal static partial class DataExportEndpoints
         group.MapPost(string.Empty, RequestAsync)
             .WithName("manageRequestDataExport")
             .RequirePermission(Permissions.Customer.Export)
+            .AllowWhileSuspended()
             .RequireIdempotencyKey();
         group.MapGet("/latest", GetLatestAsync)
             .WithName("manageGetLatestDataExport")
-            .RequirePermission(Permissions.Customer.Export);
+            .RequirePermission(Permissions.Customer.Export)
+            .AllowWhileSuspended();
 
         // Bağlantı e-postayla gider ve oturumsuz açılır: yetki jetonun imzası ve süresidir (DataExportLinks).
         app.MapApiGroup("/api/v1/public/data-exports")

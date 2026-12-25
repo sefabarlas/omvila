@@ -27,6 +27,7 @@ namespace Omvila.Modules.Platform.Features.AdminBrands;
 /// </summary>
 internal static class AdminBrandEndpoints
 {
+    private const string SuspendedStatus = "Suspended";
     private const string BrandEntity = "Brand";
     private const string SubscriptionEntity = "Subscription";
     private const string CreditTransactionEntity = "CreditTransaction";
@@ -185,23 +186,12 @@ internal static class AdminBrandEndpoints
         Guid brandId, AdminBrandRequests.StatusChange body, HttpContext http, AdminBrandReader reader, IPlatformBrandDirectory brands,
         IAuditLog audit, CancellationToken ct)
     {
-        var errors = new Dictionary<string, string[]>(StringComparer.Ordinal);
-        if (body.Status is not ("Active" or "Suspended"))
-        {
-            errors["status"] = [body.Status is null ? "required" : "invalid_format"];
-        }
-
-        var reason = body.Reason?.Trim();
-        if (reason is null || reason.Length is < 3 or > 300)
-        {
-            errors["reason"] = [reason is null ? "required" : "out_of_range"];
-        }
-
-        if (errors.Count > 0)
+        if (ValidateStatusChange(body) is { Count: > 0 } errors)
         {
             return Error.Validation(errors).ToProblem();
         }
 
+        var suspend = string.Equals(body.Status, SuspendedStatus, StringComparison.Ordinal);
         var current = await reader.GetDetailAsync(brandId, ct);
         if (current is not { } before)
         {
@@ -213,20 +203,59 @@ internal static class AdminBrandEndpoints
             return Error.PreconditionFailed().ToProblem();
         }
 
-        var changed = await brands.ChangeStatusAsync(brandId, body.Status!, ct);
+        var changed = suspend ? await brands.SuspendAsync(brandId, body.MessageToBrand!.Trim(), ct) : await brands.ReopenAsync(brandId, ct);
         if (!changed.IsSuccess)
         {
             return changed.Error.ToProblem();
         }
 
-        await audit.WriteAsync(
-            Entry(http, brandId, AuditAction.Update, BrandEntity, brandId, new Dictionary<string, object?>(StringComparer.Ordinal)
-            {
-                ["status"] = new[] { before.Detail.BrandStatus, body.Status },
-                ["reason"] = reason,
-            }),
-            ct);
+        var status = (await brands.GetAsync(brandId, ct))!.Brand.Status;
+        var changes = new Dictionary<string, object?>(StringComparer.Ordinal)
+        {
+            ["status"] = new[] { before.Detail.BrandStatus, status },
+            ["reason"] = body.Reason!.Trim(),
+        };
+        if (suspend)
+        {
+            changes["noticeGiven"] = body.NoticeGiven;
+        }
+
+        await audit.WriteAsync(Entry(http, brandId, AuditAction.Update, BrandEntity, brandId, changes), ct);
         return await DetailAsync(http, reader, brandId, ct);
+    }
+
+    // Kural: sözleşme AdminBrandStatusChange — salona not ve bildirim seçimi yalnız Suspended'da zorunlu, Active'de yok sayılır.
+    private static Dictionary<string, string[]> ValidateStatusChange(AdminBrandRequests.StatusChange body)
+    {
+        var errors = new Dictionary<string, string[]>(StringComparer.Ordinal);
+        if (body.Status is not ("Active" or SuspendedStatus))
+        {
+            errors["status"] = [body.Status is null ? "required" : "invalid_format"];
+        }
+
+        var reason = body.Reason?.Trim();
+        if (reason is null || reason.Length is < 3 or > 300)
+        {
+            errors["reason"] = [reason is null ? "required" : "out_of_range"];
+        }
+
+        if (!string.Equals(body.Status, SuspendedStatus, StringComparison.Ordinal))
+        {
+            return errors;
+        }
+
+        var message = body.MessageToBrand?.Trim();
+        if (message is null || message.Length is < 3 or > 300)
+        {
+            errors["messageToBrand"] = [string.IsNullOrEmpty(message) ? "required" : "out_of_range"];
+        }
+
+        if (body.NoticeGiven is null)
+        {
+            errors["noticeGiven"] = ["required"];
+        }
+
+        return errors;
     }
 
     private static async Task<IResult> ChangePlanAsync(
