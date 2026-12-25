@@ -99,8 +99,8 @@ internal sealed class AdminSubscriptionReader(
             {
                 var s = x.Subscription;
                 var balance = Math.Max(0, balances.GetValueOrDefault(s.BrandId));
-                int? trialLeft = s.Status == SubscriptionStatus.Trialing && s.TrialEndsOn is { } ends ? Math.Max(0, Period.DaysBetween(today, ends)) : null;
-                int? pastDueDays = s.Status == SubscriptionStatus.PastDue && s.PastDueSince is { } since ? Math.Max(0, Period.DaysBetween(since, today)) : null;
+                int? trialLeft = s.Status == SubscriptionStatus.Trialing && s.TrialEndsOn is { } ends ? Math.Max(0, Period.DaysBetween(s.CountingDay(today), ends)) : null;
+                int? pastDueDays = s.Status == SubscriptionStatus.PastDue && s.PastDueSince is { } since ? Math.Max(0, Period.DaysBetween(since, s.CountingDay(today))) : null;
                 var step = SubscriptionNextStep.For(s, balance, settings.PastDueGraceDays, settings.CancelledArchiveDays);
                 return new AdminSubscriptionListItem(
                     s.BrandId, names[s.BrandId], x.PlanName, s.Status, pastDueDays, trialLeft, balance, SubscriptionNextStep.IsCreditsLow(balance),

@@ -3,6 +3,7 @@ using NodaTime;
 using Omvila.Infrastructure.Email;
 using Omvila.Infrastructure.Messaging;
 using Omvila.Infrastructure.Persistence;
+using Omvila.Infrastructure.Security;
 using Omvila.Modules.Notifications.Contracts;
 using Omvila.Modules.Notifications.Templates;
 using Omvila.Modules.Tenancy.Contracts;
@@ -15,7 +16,7 @@ namespace Omvila.Modules.Notifications.IntegrationEventHandlers;
 /// inişte (<see cref="SmsCreditsLow"/>; yetersiz kontörle atlanan her SMS'te değil). İşlenene kadar bakiye eşiğin üstüne
 /// çıktıysa veya işletme e-postası yoksa gönderilmez. Push ve bildirim paneli <see cref="NotifyCreditsLow"/>'dadır.
 /// owner.credits_exhausted (brif C8, T-144): kontör bittiği için SMS atlandığında (<see cref="SmsCreditsInsufficient"/>, bakiye 0),
-/// marka başına günde en çok bir kez (<see cref="OwnerEmailOnce"/>, OMVILA takvimi).
+/// marka başına günde en çok bir kez (<see cref="OwnerEmailOnce"/>, OMVILA takvimi). Askıdaki markada ikisi de gitmez (T-189).
 /// </summary>
 internal sealed class EmailCreditsLow(
     IDbSession session,
@@ -23,6 +24,7 @@ internal sealed class EmailCreditsLow(
     ICreditLedger ledger,
     SmsUsage usage,
     OwnerEmailOnce once,
+    IBrandSuspensionGate suspension,
     IClock clock,
     IEmailSender email,
     IOptions<EmailOptions> options)
@@ -34,7 +36,7 @@ internal sealed class EmailCreditsLow(
         var brandId = integrationEvent.BrandId;
         await session.SetTenantAsync(TenantScope.ForBrand(brandId), ct);
         var brand = await brands.GetProfileAsync(brandId, ct);
-        if (await ledger.GetBalanceAsync(brandId, ct) > 0 || string.IsNullOrWhiteSpace(brand?.Email))
+        if (await ledger.GetBalanceAsync(brandId, ct) > 0 || string.IsNullOrWhiteSpace(brand?.Email) || await suspension.IsSuspendedAsync(brandId, ct))
         {
             return;
         }
@@ -53,7 +55,7 @@ internal sealed class EmailCreditsLow(
         await session.SetTenantAsync(TenantScope.ForBrand(brandId), ct);
         var balance = Math.Max(0, await ledger.GetBalanceAsync(brandId, ct));
         var brand = await brands.GetProfileAsync(brandId, ct);
-        if (balance >= PlatformDefaults.LowCreditThreshold || string.IsNullOrWhiteSpace(brand?.Email))
+        if (balance >= PlatformDefaults.LowCreditThreshold || string.IsNullOrWhiteSpace(brand?.Email) || await suspension.IsSuspendedAsync(brandId, ct))
         {
             return;
         }

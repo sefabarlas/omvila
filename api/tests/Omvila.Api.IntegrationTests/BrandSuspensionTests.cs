@@ -43,7 +43,7 @@ public sealed partial class BrandSuspensionTests(PostgresFixture db) : IAsyncLif
     public async ValueTask InitializeAsync()
     {
         await ManageApi.ResetAsync(db);
-        _factory = new OmvilaApiFactory(db, new Dictionary<string, string?>(StringComparer.Ordinal) { ["Auth:AccessTokenMinutes"] = "14400" });
+        _factory = new OmvilaApiFactory(db, new Dictionary<string, string?>(StringComparer.Ordinal) { ["Auth:AccessTokenMinutes"] = "43200" });
         _api = new ManageApi(_factory, db);
         _owner = await _api.SignupAsync("+905324187705", "Kuaför Defne");
         var session = (await _api.GetAsync("/api/v1/manage/session", _owner)).Body;
@@ -281,7 +281,7 @@ public sealed partial class BrandSuspensionTests(PostgresFixture db) : IAsyncLif
         return (service.Body.GetProperty("id").GetString()!, customer.Body.GetProperty("id").GetString()!);
     }
 
-    private async Task<string> BookAsync((string Service, string Customer) booking, string startUtc)
+    private async Task<string> BookAsync((string Service, string Customer) booking, string startUtc, bool notify = false)
     {
         var created = await PostAsync("/api/v1/manage/appointments", new
         {
@@ -290,7 +290,7 @@ public sealed partial class BrandSuspensionTests(PostgresFixture db) : IAsyncLif
             channel = "Phone",
             startUtc,
             items = new[] { new { serviceId = booking.Service, staffId = _staff } },
-            notifyCustomer = false,
+            notifyCustomer = notify,
         });
         created.Status.ShouldBe(201, created.Body.ToString());
         return created.Body.GetProperty("appointment").GetProperty("id").GetString()!;

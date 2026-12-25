@@ -13,6 +13,7 @@ namespace Omvila.Modules.Tenancy.Contracts;
 /// <param name="Longitude">Boylam.</param>
 /// <param name="TimeZoneId">IANA saat dilimi.</param>
 /// <param name="PreAppointmentNote">"Randevu öncesi not" (rezervasyon sayfası ayarı).</param>
+/// <param name="IsSuspended">Marka askıda: müşteri saatini değiştiremez (T-189).</param>
 public sealed record PublicBranchCard(
     string BrandName,
     string BrandSlug,
@@ -25,4 +26,5 @@ public sealed record PublicBranchCard(
     decimal? Latitude,
     decimal? Longitude,
     string TimeZoneId,
-    string? PreAppointmentNote);
+    string? PreAppointmentNote,
+    bool IsSuspended);

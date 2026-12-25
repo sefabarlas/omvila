@@ -66,7 +66,8 @@ internal sealed class PublicBookingQueries(
          join p in db.BookingPageSettings.AsNoTracking() on brand.Id equals p.BrandId
          where b.BrandId == brandId && b.Id == branchId
          select new PublicBranchCard(
-             brand.Name, brand.Slug, brand.LogoUrl, b.Id, b.Name, b.AddressLine, b.District, b.Phone, b.Latitude, b.Longitude, b.TimeZoneId, p.PreAppointmentNote))
+             brand.Name, brand.Slug, brand.LogoUrl, b.Id, b.Name, b.AddressLine, b.District, b.Phone, b.Latitude, b.Longitude, b.TimeZoneId, p.PreAppointmentNote,
+             brand.Status == BrandStatus.Suspended))
         .SingleOrDefaultAsync(ct);
 
     public Uri AppointmentPageUrl(string accessCode)

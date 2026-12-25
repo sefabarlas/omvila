@@ -32,7 +32,8 @@ internal static class PublicAppointmentMapper
         var active = appointment.Status is AppointmentStatus.PendingApproval or AppointmentStatus.Confirmed;
         var confirmed = appointment.Status == AppointmentStatus.Confirmed;
         Instant? cancelDeadline = confirmed ? appointment.StartUtc - Duration.FromHours(settings.CancellationCutoffHours) : null;
-        Instant? rescheduleDeadline = confirmed ? appointment.StartUtc - Duration.FromHours(settings.RescheduleCutoffHours) : null;
+        // Kural: sözleşme canReschedule — askıda false ve son süre null: süre geçmedi, değişiklik kapalı (T-189).
+        Instant? rescheduleDeadline = confirmed && !card.IsSuspended ? appointment.StartUtc - Duration.FromHours(settings.RescheduleCutoffHours) : null;
         var total = new Money(appointment.TotalAmountMinor, currency);
         return new PublicAppointmentView(
             appointment.Id,
@@ -62,7 +63,7 @@ internal static class PublicAppointmentMapper
             DepositView.For(appointment, currency, DepositInstructionsView.For(appointment, currency, account)),
             active && (cancelDeadline is null || now <= cancelDeadline),
             cancelDeadline,
-            active && (rescheduleDeadline is null || now <= rescheduleDeadline),
+            active && !card.IsSuspended && (rescheduleDeadline is null || now <= rescheduleDeadline),
             rescheduleDeadline,
             card.PreAppointmentNote,
             appointment is { Status: AppointmentStatus.Cancelled, CancelledUtc: { } cancelledUtc, CancelledBy: { } by, CancellationReason: { } reason }
