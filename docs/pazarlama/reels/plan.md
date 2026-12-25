@@ -25,8 +25,8 @@ Amaç: Yakında sayfasının "Haber al" listesine yönlendirmek. Her videonun so
 | 11 | `urun-stok` | Raftaki ürünün kaçı kaldı; ürün kasaya yazılır, stoktan düşer, azalan ürün işaretlenir (Dilim 11). Yalnız salonda satış. Kapanış "Raftaki ürün de kayıtlı." (hazır; seslendirme ve altında efektler, 11 sn) | — |
 | 12 | `hediye-ceki` | Salonda hediye çeki satılır, müşteri kodla kullanır, tutar hesaptan düşer (Dilim 9). Para salonun kasasına girer; online satış yok. Kapanış "Hediyesi salonunuzdan." (hazır; seslendirme ve altında efektler, 13 sn; H-06 yüzünden tam ekran yerine kırpılmış ekran parçaları) | — |
 | — | hikâye anketleri | **Ertelendi (17 Aralık 2026):** takipçi az; anket ya boş kalır ya da birkaç yanıtla yanıltır. Takipçi sayısı anlamlı yanıt alınacak düzeye gelince açılır, açılıştan sonra da olabilir. Reels değil hikâye: "Haftada kaç müşteriniz gelmiyor?", "Randevuları nerede tutuyorsunuz?" O zamana kadar hikâyede yeni videolar ve "Haber al" bağlantısı paylaşılır. | — |
-| Lansman | `yayinda` | Logo animasyonu + "Artık yayında." + "14 gün ücretsiz deneyin · Kart bilgisi gerekmez · omvila.com.tr" (hazır, 11 sn; efektler ve 4. saniyeden başlayan kısa seslendirme: "Omvila artık yayında. On dört gün ücretsiz deneyin… kart bilgisi gerekmeden."; açılış günü paylaşılır); ardından § 2'nin kalanı | — |
-| Lansman (reklam) | `yayinda-uzun` | Reklam için 24,5 sn: dert (defter, cevapsız arama, "Yarına yer var mı?"), "Artık yayında.", online randevu, SMS hatırlatma, kapora, kasa/paket/prim, "14 gün ücretsiz deneyin · Kart bilgisi gerekmez". Ses kapalı izlenebilsin diye her cümle ekranda; başlık ilk karede hazır; önemli her şey 4:5 akış kırpmasında. Ekranlar diğer videolardan (hazır: seslendirme ve altında efektler, 24,5 sn; reklam metni § 5) | — |
+| Lansman | `yayinda` | Logo animasyonu + "Artık yayında." + "31 Ocak'a kadar kaydolun, 30 gün ücretsiz kullanın. · Kart bilgisi gerekmez · omvila.com.tr" (açılış kampanyası, 26 Aralık 2026 – 31 Ocak 2027) (hazır, 11 sn; efektler ve 4. saniyeden başlayan kısa seslendirme: "Omvila artık yayında. Otuz bir Ocak'a kadar kaydolun, otuz gün ücretsiz kullanın."; açılış günü paylaşılır); ardından § 2'nin kalanı | — |
+| Lansman (reklam) | `yayinda-uzun` | Reklam için 25,5 sn: dert (defter, cevapsız arama, "Yarına yer var mı?"), "Artık yayında.", online randevu, SMS hatırlatma, kapora, kasa/paket/prim, "31 Ocak'a kadar kaydolun, 30 gün ücretsiz kullanın. · Kart bilgisi gerekmez" (açılış kampanyası). Ses kapalı izlenebilsin diye her cümle ekranda; başlık ilk karede hazır; önemli her şey 4:5 akış kırpmasında. Ekranlar diğer videolardan (hazır: seslendirme ve altında efektler, 25,5 sn; reklam metni § 5) | — |
 | Tanıdık an 1 | `cumartesi` | "Cumartesi 10:00 için" mesaj, cevapsız arama, Instagram mesajı ve iki isimli defter kartı düşer, aynı saatin üstüne yığılır: "Saat bir, isteyen beş." → "Kime 'evet' dediniz?" Çözüm gösterilmez, OMVILA yalnız sondaki imzada (taslak, 12,5 sn: seslendirmesiz; ses ortam, olay sesleri ve yükselen ritimden oluşur; § 5 Tanıdık an) | — |
 | Tanıdık an 2 | `yoldayim` | 14:00 randevusu "Yoldayım, 5 dk" yazar; saat 14:12, 14:25, 14:38'e atlar, mesajlar gelir ("Az kaldı", "Park yeri arıyorum", "Geldim sayılır"). Sonra günün takvimi domino gibi kayar: "Bir gecikme, bütün gün kayar." Çözüm gösterilmez (taslak, 12,5 sn: seslendirmesiz; ortam, mesaj ve saat sesleri, her gecikmede yarım ton inen bas; § 5 Tanıdık an) | — |
 | Tanıdık an 3 | `gece-mesaj` | 23:40, salon kapalı: kilit ekranına SMS ve Instagram mesajları düşer ("Yarın yeriniz var mı?", "Fiyat ne?", "Kaçta açıyorsunuz?"): "Salon kapandı. Mesai bitmedi." Sabah 08:30'da aynı kişiler takvimde online randevuyla: "Bağlantınız gece de çalışır." Uygulama bildirimi gösterilmez (K4), fiyatın cevabı yok (taslak, 12,5 sn: seslendirmesiz; gece odası, titreşim, alçak akor; sabahta kuş ve aydınlık arpej; § 5 Tanıdık an) | — |
@@ -246,7 +246,7 @@ Gelmeyenden kapora istersiniz… havale doğrudan size.
 
 [cheerful] Kasa, paket, prim… hepsi telefonunuzda.
 
-[warm] Omvila. On dört gün ücretsiz deneyin… kart bilgisi gerekmez.
+[warm] Omvila. Otuz bir Ocak'a kadar kaydolun, otuz gün ücretsiz kullanın.
 ```
 
 ### Yeni lansman öncesi videolar (§ 0, 8–12)
@@ -603,7 +603,7 @@ Açılış 26 Aralık 2026 Cumartesi (A). Saat yazılmayan günlerde paylaşım 
 
 | Gün | İçerik | Aynı gün |
 |---|---|---|
-| A · 26 Aralık Cumartesi | `yayinda` | Reklam `yayinda-uzun` ile başlar. Profilde sabitlenir (`logo`un yanında; üç sabit hakkı var). Biyografi "Yakında · Haber al" yerine "14 gün ücretsiz deneyin" olur, bağlantı omvila.com.tr. Hikâyede video ve bağlantı çıkartması. |
+| A · 26 Aralık Cumartesi | `yayinda` | Reklam `yayinda-uzun` ile başlar. Profilde sabitlenir (`logo`un yanında; üç sabit hakkı var). Biyografi "Yakında · Haber al" yerine "31 Ocak'a kadar 30 gün ücretsiz" olur, bağlantı omvila.com.tr. Hikâyede video ve bağlantı çıkartması. |
 | 27 Aralık Pazar | `deneme` | Hikâyede video ve bağlantı çıkartması |
 | 28 Aralık Pazartesi | `bilgi-iptal` (yeni, kaydırmalı) | Hikâyede örnek iptal kuralı sayfası ve "Gönderiye bak" çıkartması |
 | 29 Aralık Salı | `kasa` | Hikâyede video |
@@ -753,7 +753,7 @@ Kalıp: dert, çözüm, "14 gün ücretsiz deneyin: omvila.com.tr" (bağlantı p
 ```
 OMVILA artık yayında. Online randevu, takvim, kapora, kasa ve müşterileriniz tek yerde.
 
-14 gün ücretsiz deneyin, kart bilgisi gerekmez: omvila.com.tr (bağlantı profilde).
+31 Ocak'a kadar kaydolun, 30 gün ücretsiz kullanın. Kart bilgisi gerekmez: omvila.com.tr (bağlantı profilde).
 
 #omvila #randevu #onlinerandevu #salonyönetimi #kuaför #berber #güzelliksalonu #spa
 ```
@@ -838,12 +838,12 @@ Meta reklamı (Instagram Reels ve akış), video `yayinda-uzun.mp4`, kapak `kapa
   ```
   Randevular defterde, mesajda, cevapsız aramalarda dağılmasın. OMVILA ile müşteriniz bağlantınızdan gece gündüz randevu alır, hatırlatma SMS'i kendiliğinden gider, gelmeyenden kapora istersiniz; havale doğrudan sizin hesabınıza. Kasa, paket ve prim de telefonunuzda.
 
-  14 gün ücretsiz deneyin, kart bilgisi gerekmez.
+  31 Ocak'a kadar kaydolun, 30 gün ücretsiz kullanın. Kart bilgisi gerekmez.
   ```
-- **Başlık:** `14 gün ücretsiz deneyin`
+- **Başlık:** `31 Ocak'a kadar 30 gün ücretsiz`
 - **Açıklama:** `Kart bilgisi gerekmez`
 - **Düğme:** Kaydol (Sign up)
-- **Kısa ana metin (yer darsa):** `Online randevu, hatırlatma, kapora ve kasa tek yerde. 14 gün ücretsiz, kart bilgisi gerekmez.`
+- **Kısa ana metin (yer darsa):** `Online randevu, hatırlatma, kapora ve kasa tek yerde. 31 Ocak'a kadar 30 gün ücretsiz, kart bilgisi gerekmez.`
 
 **Instagram açıklaması (reels olarak da paylaşılırsa)**
 
@@ -851,7 +851,7 @@ Reklamdan ayrı, hesapta reels olarak paylaşılırsa kullanılır. Kalıp açı
 ```
 Randevular hâlâ defterde, mesajda, cevapsız aramalarda mı? OMVILA ile müşteriniz bağlantınızdan gece gündüz randevu alır, hatırlatma SMS'i kendiliğinden gider. Gelmeyenden kapora istersiniz, havale doğrudan sizin hesabınıza. Kasa, paket ve prim de telefonunuzda.
 
-14 gün ücretsiz deneyin, kart bilgisi gerekmez: omvila.com.tr (bağlantı profilde).
+31 Ocak'a kadar kaydolun, 30 gün ücretsiz kullanın. Kart bilgisi gerekmez: omvila.com.tr (bağlantı profilde).
 
 #omvila #onlinerandevu #randevu #salonyönetimi #kuaför #berber #güzelliksalonu #spa
 
