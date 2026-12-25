@@ -131,7 +131,48 @@ const ownerStaff = async (page: Page) => {
   await staffServicesDemo(page);
 };
 
+/** Marka askıda (dilim-13): sahip notu görür, personel görmez. */
+const suspendedScreen = (role: 'Owner' | 'Staff') => async (page: Page) => {
+  await page.clock.setFixedTime(demoNow);
+  await sessionAs(page, (session) => ({
+    user: {
+      ...(session.user as object),
+      fullName: role === 'Owner' ? 'Alya Kaya' : 'Zeynep Aksoy',
+    },
+    brand: { ...(session.brand as object), name: 'Kuaför Alya', status: 'Suspended' },
+    membership: { role, branchIds: [], staffId: null },
+    suspension: {
+      suspendedUtc: '2026-11-20T11:10:00Z',
+      ...(role === 'Owner'
+        ? {
+            messageToBrand:
+              'Kaporası alınan randevuların verilmediğine dair şikâyetler aldık. Görüşmek için bize yazın.',
+          }
+        : {}),
+    },
+  }));
+};
+
 const screens: ScreenCase[] = [
+  {
+    path: '/',
+    name: 'HesapAskida',
+    heading: 'Hesabınız askıda',
+    setup: suspendedScreen('Owner'),
+  },
+  {
+    path: '/',
+    name: 'HesapAskida375',
+    heading: 'Hesabınız askıda',
+    setup: suspendedScreen('Owner'),
+    viewport: { width: 375, height: 812 },
+  },
+  {
+    path: '/takvim',
+    name: 'HesapAskidaPersonel',
+    heading: 'İşletme hesabı askıda',
+    setup: suspendedScreen('Staff'),
+  },
   // T-130: kayıt formu "Adınız soyadınız" alanıyla; tasarımdaki değerlerle (Kayit, KayitKoyu).
   {
     path: '/kayit',

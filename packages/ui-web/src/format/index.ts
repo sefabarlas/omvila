@@ -6,7 +6,7 @@ export { formatMoney, formatPrice, moneyInputValue, parseMoneyInput } from './mo
 export type { MoneyValue, PriceDisplay } from './money';
 export { formatPhone, maskPhone, parseMobilePhone } from './phone';
 export { withAblative, withGenitive } from './name-suffix';
-export { withTimeSuffix } from './suffix';
+export { withTimeSuffix, withYearSuffix } from './suffix';
 export type { TimeSuffix } from './suffix';
 export {
   initials,

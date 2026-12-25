@@ -1,12 +1,9 @@
 import emblemUrl from '@omvila/design-tokens/assets/logos/omvila-amblem-ters.svg';
 import { Sidebar } from '@omvila/ui-web/panel';
 import type { SidebarGroup } from '@omvila/ui-web/panel';
-import { useQueryClient } from '@tanstack/react-query';
 import { Outlet, useLocation, useNavigate } from '@tanstack/react-router';
 import { Menu, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { useApi } from './api-context';
-import { auth } from './auth';
 import { useTheme } from './theme';
 import { BranchContext } from './branch';
 import styles from './AppLayout.module.css';
@@ -14,6 +11,7 @@ import { menuIcons } from './menu-icons';
 import { activeMenuKey, isPersonalView, visibleMenu } from './menu';
 import { roleLabels } from './roles';
 import { useSession } from './session';
+import { useSignOut } from './sign-out';
 
 /**
  * Oturumlu panel düzeni: izinle süzülmüş kenar menü, abonelik şeridi, sayfa içeriği. 599 px ve altında kenar menü
@@ -22,22 +20,10 @@ import { useSession } from './session';
 export function AppLayout() {
   const { session, can } = useSession();
   const navigate = useNavigate();
-  const api = useApi();
-  const queryClient = useQueryClient();
   const theme = useTheme();
   const { pathname } = useLocation();
   const entries = visibleMenu(can);
-  // Çıkış: sunucu yenileme çerezini siler ve zinciri iptal eder; istek başarısız olsa da yerel oturum kapanır.
-  const signOut = async () => {
-    try {
-      await api.POST('/api/v1/manage/auth/logout');
-    } catch {
-      // Ağ hatasında da yerel oturum kapanır.
-    }
-    auth.setToken(null);
-    queryClient.clear();
-    await navigate({ to: '/giris' });
-  };
+  const signOut = useSignOut();
   const personal = isPersonalView(can);
   const groups: SidebarGroup[] = (
     [

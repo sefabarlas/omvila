@@ -5,7 +5,7 @@
 export type TimeSuffix = 'dative' | 'locative' | 'accusative' | 'ablative';
 
 const ones = ['', 'bir', 'iki', 'üç', 'dört', 'beş', 'altı', 'yedi', 'sekiz', 'dokuz'];
-const tens = ['', 'on', 'yirmi', 'otuz', 'kırk', 'elli'];
+const tens = ['', 'on', 'yirmi', 'otuz', 'kırk', 'elli', 'altmış', 'yetmiş', 'seksen', 'doksan'];
 const backVowels = 'aıou';
 const vowels = 'aeıioöuü';
 const voiceless = 'fstkçşhp';
@@ -51,6 +51,18 @@ function suffixFor(word: string, kind: TimeSuffix): string {
     case 'accusative':
       return `${buffer}${highVowel(lastVowel)}`;
   }
+}
+
+/** Yılla biten metne ek: "20 Kasım 2026" + ablative → "20 Kasım 2026'dan"; "2030" → "2030'dan". */
+export function withYearSuffix(text: string, kind: TimeSuffix): string {
+  const match = /(\d{4})$/.exec(text);
+  if (!match) {
+    throw new RangeError(`Metin yılla bitmeli: ${text}`);
+  }
+
+  const year = Number(match[1]);
+  const word = year % 100 !== 0 ? lastWord(year % 100) : year % 1000 !== 0 ? 'yüz' : 'bin';
+  return `${text}'${suffixFor(word, kind)}`;
 }
 
 /** "20:00" + dative → "20:00'ye"; "10:30" + accusative → "10:30'u"; "13:00" + locative → "13:00'te". */
