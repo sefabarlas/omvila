@@ -71,6 +71,7 @@ describe('derin bağlantı doğrulama dosyaları', () => {
       { '/': '/guzellik-merkezi', exclude: true },
       { '/': '/spa-masaj', exclude: true },
       { '/': '/diyetisyen', exclude: true },
+      { '/': '/rehber', exclude: true },
       { '/': '/fiyatlar', exclude: true },
       { '/': '/yasal', exclude: true },
       { '/': '/yakinda', exclude: true },

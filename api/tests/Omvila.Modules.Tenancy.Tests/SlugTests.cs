@@ -82,6 +82,7 @@ public sealed class SlugTests
     [InlineData("spa-masaj")]
     [InlineData("diyetisyen")]
     [InlineData("musteriler")]
+    [InlineData("rehber")]
     [InlineData("ekranlar")]
     [InlineData("imza")]
     [InlineData("profil")]

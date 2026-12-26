@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import type { BusinessType } from './business-types';
+import { guidePath } from './guides';
+import type { Guide } from './guides';
 import { noIndex, siteUrl } from './site';
 
 const closedRobots: Metadata['robots'] = { index: false, follow: false };
@@ -53,5 +55,13 @@ export function businessTypeMetadata(type: BusinessType) {
     title: type.metaTitle,
     description: type.metaDescription,
     path: `/${type.slug}/`,
+  });
+}
+
+export function guideMetadata(guide: Guide) {
+  return pageMetadata({
+    title: guide.metaTitle,
+    description: guide.metaDescription,
+    path: guidePath(guide),
   });
 }

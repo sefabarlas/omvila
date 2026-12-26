@@ -1,6 +1,6 @@
 # web/tanitim/: Tanıtım sitesi ajan kuralları
 
-Ana sayfa, Kapora, işletme türü sayfaları, Fiyatlar ve Yakında yayında (`/yakinda/`); masaüstü, mobil, açık ve koyu. Önce kök [AGENTS.md](../../AGENTS.md)'yi okuyun. Ekranlar: `design/ekranlar/tanitim-sitesi/`. Marka kuralları: [design/tasarim-sistemleri/marka/README.md](../../design/tasarim-sistemleri/marka/README.md).
+Ana sayfa, Kapora, işletme türü sayfaları, Rehber, Fiyatlar ve Yakında yayında (`/yakinda/`); masaüstü, mobil, açık ve koyu. Önce kök [AGENTS.md](../../AGENTS.md)'yi okuyun. Ekranlar: `design/ekranlar/tanitim-sitesi/`. Marka kuralları: [design/tasarim-sistemleri/marka/README.md](../../design/tasarim-sistemleri/marka/README.md).
 
 ## Yığın
 
@@ -12,15 +12,16 @@ Next.js statik üretim (`output: 'export'`, `trailingSlash`), CSS Modules + `@om
 content/pricing.json   # planlar, fiyatlar (kuruş), plan sınırları, kontör paketleri, deneme süresi, KDV notu: tek kaynak
 content/site.json      # sitede anılan varsayılan ayarlar (hatırlatma zamanları, bekleme teklifi süresi), telif yılı
 src/app/               # kök düzen (tema, hareket), not-found, robots.txt, sitemap.xml
-src/app/(site)/        # üst menü + alt bilgi düzeni: / (ana sayfa), /kapora/, işletme türleri (/kuafor/, /berber/, /guzellik-merkezi/, /spa-masaj/, /diyetisyen/), /fiyatlar/, /yasal/kvkk/, /yasal/kullanim-kosullari/, /yasal/hesap-silme/, /yasal/veri-isleme-eki/, /yasal/iletisim/ (ortak düzen: yasal/_belge/)
+src/app/(site)/        # üst menü + alt bilgi düzeni: / (ana sayfa), /kapora/, işletme türleri (/kuafor/, /berber/, /guzellik-merkezi/, /spa-masaj/, /diyetisyen/), /rehber/ ve yazıları, /fiyatlar/, /yasal/kvkk/, /yasal/kullanim-kosullari/, /yasal/hesap-silme/, /yasal/veri-isleme-eki/, /yasal/iletisim/ (ortak düzen: yasal/_belge/)
 content/kvkk.json      # KVKK aydınlatma metni (taslak ve gerekçe: docs/hukuk/aydinlatma-taslak.md)
 content/kullanim-kosullari.json # Kullanım koşulları (gerekçe: docs/hukuk/kullanim-kosullari-taslak.md)
 content/veri-isleme-eki.json # Veri işleme eki (kullanım koşullarının parçası; gerekçe: docs/hukuk/veri-isleme-eki-taslak.md)
 content/hesap-silme.json # Hesap silme (Google Play hesap silme bağlantısı, magaza-yayini.md § 8 R3)
 src/app/yakinda/       # Yakında yayında: menüsüz düzen, "Haber al" formu (publicCreateLaunchNotification, T-153)
 src/app/(site)/fiyatlar/ # BillingPlans (aylık/yıllık), Comparison (mobilde plan sekmeli), SmsEstimator (istemci bileşenleri)
-src/components/        # üst menü (yapışkan; 900 px altında menü butonu), alt bilgi, logo, ekran görüntüsü, Motion; ortak bölümler (sections.module.css, Faq, TrialCta)
+src/components/        # üst menü (yapışkan; 900 px altında menü butonu), alt bilgi, logo, ekran görüntüsü, Motion; ortak bölümler (sections.module.css, Faq, TrialCta); guide/ rehber yazısı düzeni
 src/lib/               # pricing.ts, site.ts (ortam adresleri), metadata.ts (SEO), motion.ts, api.ts (üretilmiş istemci)
+public/rehber/         # rehberden indirilen dosyalar (Excel randevu defteri; scripts/randevu-defteri.py üretir)
 scripts/serve.mjs      # out/'u yerelde sunar (Lighthouse); üretimde Caddy (Dockerfile, Caddyfile)
 ```
 
@@ -43,6 +44,7 @@ scripts/serve.mjs      # out/'u yerelde sunar (Lighthouse); üretimde Caddy (Doc
 - **Yapılandırılmış veri ve paylaşım görseli (T-186):** JSON-LD `src/lib/structured-data.ts`'ten (ana sayfa: kurum, site, yazılım ve plan fiyatları; Fiyatlar: SSS); yalnız sayfada görünen bilgi, puan ve yorum yok, hizmet sağlayıcının kimliği yazılmaz. Paylaşım görseli `public/ekranlar/paylasim.png`; açılış metni, logo veya takvim görüntüsü değişince `paylasim-gorseli` komutuyla yeniden üretilir.
 - **Kapora** (`/kapora/`, Kapora.png, T-187): kural seçenekleri (`DepositPolicy`), havale süreleri (`site.json` `transferWindowMinutesOptions`) ve işlem adları panelle aynı; panelde değişirse sayfa ve tuval de değişir. Yeni üst düzey yol eklenince `scripts/check_kok_yollari.py`'nin saydığı dosyalar aynı PR'da güncellenir.
 - **İşletme türleri** (T-187; Kuafor.png, Berber.png, GuzellikMerkezi.png, SpaMasaj.png, Diyetisyen.png): metin `src/lib/business-types.ts`, düzen `BusinessTypePage`. Örnek hizmetler ve süreleri kurulumdaki hazır listeden (`ServiceTemplates`); liste değişirse sayfa ve tuval de değişir. Sektör adı yalnız bu sayfalarda ve alt bilgide; ana sayfa daraltılmaz (T-117). Diyetisyen sayfasında kilo, ölçüm, beslenme planı gibi sağlık verisi sözü verilmez.
+- **Rehber** (`/rehber/`, T-190; Rehber.png, RehberMesaj.png, RehberDefter.png): yazının liste, başlık ve arama bilgisi `src/lib/guides.ts`, gövdesi kendi sayfasında, düzen `GuideArticle`. Metin değişince `updated` yükselir. Mevzuat anlatan bölüm resmî kaynaktan yazılır, kaynağı gösterilir ve hukukçu teyidinden önce yayına çıkmaz (H-09). Mesaj örnekleri en çok 150 karakterdir. Excel şablonu değişince yazıdaki sütun ve sayfa adları da değişir; şablona sağlık bilgisi yazılacak alan (not sütunu dahil) konmaz.
 - SEO: her sayfada başlık, açıklama, Open Graph, canonical; `lang="tr"`. `NEXT_PUBLIC_NOINDEX=true` (test ortamı) robots.txt'yi ve meta robots'u kapatır.
 
 ## Ortam (derlemede gömülür)

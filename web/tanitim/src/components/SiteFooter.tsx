@@ -26,6 +26,7 @@ export function SiteFooter() {
           <Link href="/#ozellikler">Özellikler</Link>
           <Link href="/kapora/">Kapora</Link>
           <Link href="/fiyatlar/">Fiyatlar</Link>
+          <Link href="/rehber/">Rehber</Link>
           <a href={signInUrl()}>Giriş yap</a>
         </nav>
         <nav aria-labelledby="footer-isletme-turleri" className={styles.column}>
