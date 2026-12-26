@@ -17,6 +17,7 @@ export const siteSegments = [
   'guzellik-merkezi',
   'spa-masaj',
   'diyetisyen',
+  'rehber',
   'fiyatlar',
   'yasal',
   'yakinda',

@@ -21,6 +21,7 @@ const types = {
   '.xml': 'application/xml',
   '.json': 'application/json',
   '.ico': 'image/x-icon',
+  '.xlsx': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
 };
 
 async function resolve(urlPath) {

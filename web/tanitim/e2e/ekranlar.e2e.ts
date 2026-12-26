@@ -16,6 +16,17 @@ const pages = [
   { name: 'SpaMasaj', path: '/spa-masaj/', heading: 'Spa ve masaj salonları için online randevu' },
   { name: 'Diyetisyen', path: '/diyetisyen/', heading: 'Diyetisyenler için online randevu' },
   { name: 'Fiyatlar', path: '/fiyatlar/', heading: 'İşletmenize göre plan' },
+  { name: 'Rehber', path: '/rehber/', heading: 'Randevuyla çalışanlar için rehber' },
+  {
+    name: 'RehberMesaj',
+    path: '/rehber/randevu-mesaji-ornekleri/',
+    heading: 'Randevu mesajı örnekleri: onay, hatırlatma, iptal',
+  },
+  {
+    name: 'RehberDefter',
+    path: '/rehber/randevu-defteri-excel/',
+    heading: 'Randevu defteri: Excel şablonu ve doğru kullanımı',
+  },
   { name: 'Yakinda', path: '/yakinda/', heading: 'Saatiniz boş kalmasın' },
   { name: 'Kvkk', path: '/yasal/kvkk/', heading: 'KVKK aydınlatma metni' },
   { name: 'KullanimKosullari', path: '/yasal/kullanim-kosullari/', heading: 'Kullanım koşulları' },

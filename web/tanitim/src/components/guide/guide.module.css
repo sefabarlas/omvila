@@ -1,0 +1,246 @@
+/* Rehber listesi ve yazıları (Rehber.png, RehberMesaj.png, RehberDefter.png ve mobil kopyaları). */
+.hub {
+  padding-top: var(--bosluk-12);
+}
+
+.hubTitle {
+  max-width: 900px;
+}
+
+.page {
+  padding-bottom: 0;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bosluk-2);
+  color: var(--metin-ikincil);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.title {
+  margin-top: var(--bosluk-3);
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 50px;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.lead {
+  margin-top: var(--bosluk-4);
+}
+
+.answer {
+  margin-top: var(--bosluk-6);
+  padding: var(--bosluk-6);
+  border-radius: var(--kose-xl);
+  background: var(--zemin-marka-yumusak);
+  font-size: 18px;
+  line-height: 28px;
+}
+
+.answer .answerLabel {
+  margin-bottom: var(--bosluk-1);
+  color: var(--metin-marka);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 23px;
+}
+
+.download {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bosluk-5);
+  margin-top: var(--bosluk-6);
+  padding: var(--bosluk-6);
+  border-radius: var(--kose-xl);
+  background: var(--zemin-ikincil);
+}
+
+.downloadTitle {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 26px;
+}
+
+.downloadNote {
+  font-size: 15px;
+  line-height: 23px;
+}
+
+.example {
+  margin-top: var(--bosluk-4);
+  padding: var(--bosluk-4) var(--bosluk-5);
+  border: 1px solid var(--cizgi);
+  border-radius: var(--kose-lg);
+  background: var(--zemin-yukseltilmis);
+}
+
+.exampleHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bosluk-3);
+}
+
+.exampleHead h3 {
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 24px;
+}
+
+.example p {
+  margin: var(--bosluk-2) 0 0;
+  font-size: 17px;
+}
+
+.copy {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--bosluk-2);
+  min-height: 44px;
+  padding-inline: var(--bosluk-3);
+  border: 0;
+  border-radius: var(--kose-md);
+  background: var(--zemin-ikincil);
+  color: var(--metin);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.copy:hover {
+  background: var(--cizgi);
+}
+
+/* Kopyalama sonucu ekran okuyucuya da söylenir. */
+.status {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.tableBox {
+  overflow-x: auto;
+  margin-top: var(--bosluk-5);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 23px;
+  text-align: left;
+}
+
+.table th,
+.table td {
+  padding: var(--bosluk-3) var(--bosluk-4) var(--bosluk-3) 0;
+  border-bottom: 1px solid var(--cizgi);
+  vertical-align: top;
+}
+
+.table thead th,
+.table thead td {
+  border-bottom-color: var(--cizgi-guclu);
+  font-weight: 800;
+}
+
+.table tbody th {
+  font-weight: 700;
+}
+
+.table tbody td {
+  color: var(--metin-ikincil);
+}
+
+.wide {
+  min-width: 560px;
+}
+
+.product {
+  margin-top: var(--bosluk-12);
+  padding: var(--bosluk-6);
+  border: 1px solid var(--cizgi);
+  border-radius: var(--kose-xl);
+  background: var(--zemin-yukseltilmis);
+}
+
+.product h2 {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 31px;
+  letter-spacing: -0.02em;
+}
+
+.product p {
+  margin-top: var(--bosluk-2);
+  line-height: 26px;
+}
+
+.productShot {
+  margin-top: var(--bosluk-5);
+}
+
+.productLink {
+  margin-top: var(--bosluk-5);
+}
+
+.faq {
+  padding-top: calc(var(--bosluk-16) + var(--bosluk-8));
+}
+
+.card {
+  height: 100%;
+  box-sizing: border-box;
+  color: inherit;
+  text-decoration: none;
+}
+
+.read {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bosluk-2);
+  margin-top: auto;
+  padding-top: var(--bosluk-2);
+  color: var(--metin-marka);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+@media (width < 900px) {
+  .title {
+    font-size: 32px;
+    line-height: 38px;
+  }
+
+  .answer,
+  .download,
+  .product {
+    padding: var(--bosluk-5);
+  }
+
+  .answer {
+    font-size: 17px;
+    line-height: 26px;
+  }
+
+  .product h2 {
+    font-size: 21px;
+    line-height: 28px;
+  }
+
+  .faq {
+    padding-top: var(--bosluk-16);
+  }
+}

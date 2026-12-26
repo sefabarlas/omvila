@@ -1,11 +1,11 @@
 import Link from 'next/link';
 import { Fragment } from 'react';
+import { Contents } from '@/components/Contents';
+import styles from '@/components/document.module.css';
 import ui from '@/components/ui.module.css';
 import { cx } from '@/lib/cx';
 import { versionText } from '@/lib/legal';
 import type { LegalBlock, LegalContent, LegalPart } from '@/lib/legal';
-import { Contents } from './Contents';
-import styles from './belge.module.css';
 
 type Fill = (text: string) => LegalPart[];
 
