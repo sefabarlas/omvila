@@ -450,6 +450,14 @@ Proje: `web/tanitim` · Klasör: `design/ekranlar/tanitim-sitesi/`
 | [SpaMasajMobil](ekranlar/tanitim-sitesi/SpaMasajMobil.png) | İşletme türü: Spa ve masaj (mobil) | — | — | ✓ |
 | [Diyetisyen](ekranlar/tanitim-sitesi/Diyetisyen.png) | İşletme türü: Diyetisyen (masaüstü) | — | — | ✓ |
 | [DiyetisyenMobil](ekranlar/tanitim-sitesi/DiyetisyenMobil.png) | İşletme türü: Diyetisyen (mobil) | — | — | ✓ |
+| [Rehber](ekranlar/tanitim-sitesi/Rehber.png) | Rehber: liste (masaüstü) | — | — | ✓ |
+| [RehberMobil](ekranlar/tanitim-sitesi/RehberMobil.png) | Rehber: liste (mobil) | — | — | ✓ |
+| [RehberMesaj](ekranlar/tanitim-sitesi/RehberMesaj.png) | Rehber: Randevu mesajı örnekleri (masaüstü) | — | — | ✓ |
+| [RehberMesajMobil](ekranlar/tanitim-sitesi/RehberMesajMobil.png) | Rehber: Randevu mesajı örnekleri (mobil) | — | — | ✓ |
+| [RehberKapora](ekranlar/tanitim-sitesi/RehberKapora.png) | Rehber: Kuaförde kapora (masaüstü) | — | — | ✓ |
+| [RehberKaporaMobil](ekranlar/tanitim-sitesi/RehberKaporaMobil.png) | Rehber: Kuaförde kapora (mobil) | — | — | ✓ |
+| [RehberDefter](ekranlar/tanitim-sitesi/RehberDefter.png) | Rehber: Randevu defteri ve Excel şablonu (masaüstü) | — | — | ✓ |
+| [RehberDefterMobil](ekranlar/tanitim-sitesi/RehberDefterMobil.png) | Rehber: Randevu defteri ve Excel şablonu (mobil) | — | — | ✓ |
 | [Yakinda](ekranlar/tanitim-sitesi/Yakinda.png) | Yakında yayında (masaüstü) | — | publicCreateLaunchNotification | ✓ |
 | [YakindaMobil](ekranlar/tanitim-sitesi/YakindaMobil.png) | Yakında yayında (mobil) | — | publicCreateLaunchNotification | ✓ |
 | [YakindaTamam](ekranlar/tanitim-sitesi/YakindaTamam.png) | Yakında yayında, kayıt alındı (masaüstü) | — | publicCreateLaunchNotification | ✓ |
