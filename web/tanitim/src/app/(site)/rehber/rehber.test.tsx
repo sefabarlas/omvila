@@ -4,6 +4,7 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import sitemap from '@/app/sitemap';
 import { guideList, guidePath } from '@/lib/guides';
+import DepositGuidePage from './kuafor-kapora-iadesi/page';
 import GuidesPage from './page';
 import BookPage from './randevu-defteri-excel/page';
 import MessagesPage, { metadata } from './randevu-mesaji-ornekleri/page';
@@ -73,6 +74,17 @@ describe('rehber', () => {
     expect(existsSync(path.join(process.cwd(), 'public', href))).toBe(true);
     const example = screen.getByRole('region', { name: 'Örnek randevu defteri' });
     expect(within(example).getAllByRole('row')).toHaveLength(5);
+  });
+
+  it('kapora yazısı resmî kaynakları ve hukuki notu gösterir; kartla ödeme anılmaz', () => {
+    const { container } = render(<DepositGuidePage />);
+    const sources = screen.getAllByRole('link', { name: /madde \d/ });
+    expect(sources).toHaveLength(2);
+    for (const link of sources) {
+      expect(link.getAttribute('href')).toMatch(/^https:\/\/www\.mevzuat\.gov\.tr\//);
+    }
+    expect(screen.getByText(/hukuki danışmanlık yerine geçmez/)).toBeTruthy();
+    expect(container.textContent).not.toMatch(/kredi kartı|kartla|WhatsApp/i);
   });
 
   it('yapılandırılmış veri sayfada görünen başlık ve tarihle aynı', () => {

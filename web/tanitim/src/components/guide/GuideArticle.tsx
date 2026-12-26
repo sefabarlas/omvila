@@ -40,6 +40,7 @@ export function GuideArticle({
   intro,
   content,
   product,
+  sources,
   questions,
 }: {
   guide: Guide;
@@ -47,6 +48,8 @@ export function GuideArticle({
   intro?: ReactNode;
   content: GuideSection[];
   product: GuideProduct;
+  /** Mevzuat anlatan yazıda resmî kaynaklar ve varsa hukuki not. */
+  sources?: { links: { href: string; label: string }[]; note?: string };
   questions: FaqItem[];
 }) {
   return (
@@ -94,6 +97,19 @@ export function GuideArticle({
               <ArrowRight size={18} aria-hidden />
             </Link>
           </aside>
+          {sources ? (
+            <footer className={styles.sources}>
+              <h2>Kaynaklar</h2>
+              {sources.links.map((source) => (
+                <p key={source.href}>
+                  <a href={source.href} rel="noopener">
+                    {source.label}
+                  </a>
+                </p>
+              ))}
+              {sources.note ? <p>{sources.note}</p> : null}
+            </footer>
+          ) : null}
         </article>
       </div>
       <Faq items={questions} className={styles.faq} />

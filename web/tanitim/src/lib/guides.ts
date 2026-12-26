@@ -1,4 +1,4 @@
-import { CalendarCheck, MessageSquare } from 'lucide-react';
+import { Banknote, CalendarCheck, MessageSquare } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
 /** Rehber yazısının liste, başlık ve arama bilgisi; gövdesi yazının kendi sayfasında (T-190). */
@@ -34,6 +34,22 @@ export const guides = {
     lead: 'Kuaför, berber, güzellik salonu, spa ve diyetisyenler için kopyalayıp kullanabileceğiniz mesajlar.',
     answer:
       'İyi bir randevu mesajında işletmenizin adı, tarih ve saat, hizmet ve değişiklik için ne yapılacağı yazar. Randevu alınınca onay, bir gün önce hatırlatma gönderin. Tek SMS’e sığması için 150 karakteri geçmeyin.',
+    published: '2026-12-26',
+    updated: '2026-12-26',
+  },
+  deposit: {
+    slug: 'kuafor-kapora-iadesi',
+    name: 'Kuaförde kapora',
+    icon: Banknote,
+    summary:
+      'Kaporayı kimden, nasıl isteyeceğiniz ve hangi durumda iade edeceğiniz; hazır kural metniyle.',
+    metaTitle: 'Kuaför kaporası iade edilir mi? Kapora kuralı örneği · OMVILA',
+    metaDescription:
+      'Kuaförde kapora hangi durumda iade edilir, kanun ne diyor, müşteriden nasıl istenir? Kopyalayabileceğiniz kapora kuralı ve mesaj örneğiyle.',
+    title: 'Kuaförde kapora: nasıl istenir, iade edilir mi?',
+    lead: 'Kapora boş kalan saati azaltır, belirsiz kalırsa tartışma çıkarır. Kuralı baştan yazmak ikisini de çözer.',
+    answer:
+      'Randevuyu salon iptal ederse kaporanın tamamı iade edilir. Müşteri vazgeçerse sonuç, baştan ne kararlaştırdığınıza bağlıdır. Kanuna göre kapora kendiliğinden “cayma parası” sayılmaz; iade etmeyeceğiniz durumları müşteri ödemeden önce yazılı bildirin.',
     published: '2026-12-26',
     updated: '2026-12-26',
   },
