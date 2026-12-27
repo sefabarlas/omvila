@@ -13,6 +13,7 @@ module.exports = {
         'http://localhost:3001/kuafor/',
         'http://localhost:3001/berber/',
         'http://localhost:3001/fiyatlar/',
+        'http://localhost:3001/rehber/randevu-mesaji-ornekleri/',
         'http://localhost:3001/yakinda/',
       ],
       numberOfRuns: 3,

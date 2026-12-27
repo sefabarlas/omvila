@@ -1,3 +1,5 @@
+import { guidePath } from './guides';
+import type { Guide } from './guides';
 import { pricing } from './pricing';
 import type { Plan, Pricing } from './pricing';
 import { site, siteUrl } from './site';
@@ -90,6 +92,47 @@ export function faqPage(items: { question: string; answer: string }[]) {
       name: item.question,
       acceptedAnswer: { '@type': 'Answer', text: item.answer },
     })),
+  };
+}
+
+/** Rehber yazısı: yazar ve yayıncı kurumdur; sayfada görünen başlık, özet ve tarih (RehberMesaj.png). */
+export function article(guide: Guide) {
+  const url = `${siteUrl()}${guidePath(guide)}`;
+  const publisher = {
+    '@type': 'Organization',
+    '@id': organizationId(),
+    name: 'OMVILA',
+    url: `${siteUrl()}/`,
+  };
+  return {
+    '@context': context,
+    '@type': 'Article',
+    headline: guide.title,
+    description: guide.lead,
+    url,
+    mainEntityOfPage: url,
+    inLanguage: 'tr',
+    datePublished: guide.published,
+    dateModified: guide.updated,
+    author: publisher,
+    publisher,
+  };
+}
+
+/** Sayfa yolu: Rehber / yazı. */
+export function guideBreadcrumb(guide: Guide) {
+  return {
+    '@context': context,
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Rehber', item: `${siteUrl()}/rehber/` },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: guide.name,
+        item: `${siteUrl()}${guidePath(guide)}`,
+      },
+    ],
   };
 }
 
