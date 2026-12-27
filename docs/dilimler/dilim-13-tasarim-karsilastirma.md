@@ -39,5 +39,9 @@ Bu kayıt, Dilim 13 ([dilim-13-marka-askiya-alma.md](dilim-13-marka-askiya-alma.
 Sistem işleri (seri, bekleme teklifi, personel push'u): `BrandSuspensionTests` (`Jobs_…`).
 
 ## Yapılmayanlar
+Dilim bu maddeler açıkken ürün sahibince kapatıldı (27 Aralık 2026).
+
+- Ürün sahibi demosu yapılmadı; askıya alma test sunucusunda ve canlıda elle denenmedi, otomatik testlerle doğrulandı.
+- OMVILA İşletme'deki "Hesabınız askıda" ekranı telefonlara yeni mağaza sürümüyle gelir.
 - E-postalar gerçek bir posta kutusunda (Gmail, Outlook) denenmedi.
 - Her istekte marka durumunu okumanın yükü ölçülmedi (dilim belgesi § Riskler; A3 yük testi).
