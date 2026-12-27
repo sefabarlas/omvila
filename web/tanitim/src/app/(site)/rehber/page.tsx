@@ -11,7 +11,7 @@ import { pageMetadata } from '@/lib/metadata';
 export const metadata = pageMetadata({
   title: 'Randevuyla çalışan işletmeler için rehber · OMVILA',
   description:
-    'Kopyalayabileceğiniz randevu mesajları, indirebileceğiniz Excel randevu defteri ve salonda işinize yarayacak kısa yazılar.',
+    'Kopyalayabileceğiniz randevu mesajları, indirebileceğiniz Excel randevu defteri, kapora kuralı ve salonda işinize yarayacak kısa yazılar.',
   path: '/rehber/',
 });
 
@@ -27,7 +27,8 @@ export default function GuidesPage() {
           Randevuyla çalışanlar için rehber
         </h1>
         <p className={cx(ui.lead, sections.sectionLead, sections.leadNarrow)} {...enter(2, true)}>
-          Mesaj metinleri ve şablonlar. Okuyun, kopyalayın, kendi işletmenize uyarlayın.
+          Mesaj metinleri, kapora kuralı ve şablonlar. Okuyun, kopyalayın, kendi işletmenize
+          uyarlayın.
         </p>
         <GuideCards guides={guideList} level={2} />
       </section>

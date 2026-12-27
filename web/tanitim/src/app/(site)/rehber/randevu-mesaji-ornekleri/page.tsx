@@ -1,9 +1,10 @@
+import Link from 'next/link';
 import type { FaqItem } from '@/components/Faq';
 import { GuideArticle } from '@/components/guide/GuideArticle';
 import type { GuideSection } from '@/components/guide/GuideArticle';
 import { GuideTable } from '@/components/guide/GuideTable';
 import { MessageExample } from '@/components/guide/MessageExample';
-import { guides } from '@/lib/guides';
+import { guidePath, guides } from '@/lib/guides';
 import { guideMetadata } from '@/lib/metadata';
 import { reminderText } from '@/lib/site';
 
@@ -86,7 +87,8 @@ const content: GuideSection[] = [
       <>
         <p>
           Tutarı ve son saati net yazın. IBAN’ı ve alıcı adını ayrı bir mesajda gönderirseniz
-          müşteri kopyalarken hata yapmaz.
+          müşteri kopyalarken hata yapmaz. Kuralı nasıl kuracağınızı{' '}
+          <Link href={guidePath(guides.deposit)}>kuaförde kapora yazısında</Link> anlattık.
         </p>
         <MessageExample
           title="Kapora beklerken"
@@ -121,6 +123,22 @@ const content: GuideSection[] = [
       </>
     ),
   },
+  {
+    id: 'izin',
+    title: 'Hatırlatma için müşteri izni gerekir mi',
+    body: (
+      <>
+        <p>
+          Randevu bilgisi veren mesaj reklam değildir. Yönetmelik, devam eden bir işleme ilişkin
+          bildirimlerde önceden onay aramaz; şartı, mesajda bir ürün veya hizmetin tanıtılmamasıdır.
+        </p>
+        <p>
+          Hatırlatmanın sonuna indirim veya kampanya eklerseniz mesaj ticari iletiye döner ve
+          müşterinin önceden onayı gerekir. İkisini ayrı tutun.
+        </p>
+      </>
+    ),
+  },
 ];
 
 const questions: FaqItem[] = [
@@ -136,7 +154,7 @@ const questions: FaqItem[] = [
   },
 ];
 
-/** RehberMesaj.png. "Hatırlatma için müşteri izni gerekir mi" bölümü hukukçu teyidini bekler (H-09). */
+/** RehberMesaj.png. Müşteri izni bölümünün dayanağı: H-09. */
 export default function MessageExamplesPage() {
   return (
     <GuideArticle
@@ -146,6 +164,14 @@ export default function MessageExamplesPage() {
         title: 'OMVILA bu mesajları sizin yerinize gönderir',
         text: `Randevu alınınca onay, ${reminderText()} önce hatırlatma, saat değişince ya da iptal olunca bilgi mesajı kendiliğinden gider. Müşteri mesajdaki bağlantıdan randevusunu değiştirir.`,
         link: { href: '/#ozellikler', label: 'Özellikleri görün' },
+      }}
+      sources={{
+        links: [
+          {
+            href: 'https://resmigazete.gov.tr/eskiler/2015/07/20150715-4.htm',
+            label: 'Ticari İletişim ve Ticari Elektronik İletiler Hakkında Yönetmelik, madde 6',
+          },
+        ],
       }}
       questions={questions}
     />

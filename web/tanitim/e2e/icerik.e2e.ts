@@ -40,6 +40,7 @@ for (const route of [
   '/fiyatlar/',
   '/rehber/',
   '/rehber/randevu-mesaji-ornekleri/',
+  '/rehber/kuafor-kapora-iadesi/',
   '/rehber/randevu-defteri-excel/',
 ]) {
   test(`${route}: yer tutucu, uydurma sayı, yorum veya logo yok (KK7)`, async ({ page }) => {

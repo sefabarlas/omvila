@@ -196,6 +196,27 @@
   margin-top: var(--bosluk-5);
 }
 
+.sources {
+  display: grid;
+  gap: var(--bosluk-2);
+  margin-top: var(--bosluk-10);
+  padding-top: var(--bosluk-5);
+  border-top: 1px solid var(--cizgi);
+  color: var(--metin-ikincil);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.sources h2 {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 22px;
+}
+
+.sources a {
+  color: inherit;
+}
+
 .faq {
   padding-top: calc(var(--bosluk-16) + var(--bosluk-8));
 }

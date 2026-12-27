@@ -23,6 +23,11 @@ const pages = [
     heading: 'Randevu mesajı örnekleri: onay, hatırlatma, iptal',
   },
   {
+    name: 'RehberKapora',
+    path: '/rehber/kuafor-kapora-iadesi/',
+    heading: 'Kuaförde kapora: nasıl istenir, iade edilir mi?',
+  },
+  {
     name: 'RehberDefter',
     path: '/rehber/randevu-defteri-excel/',
     heading: 'Randevu defteri: Excel şablonu ve doğru kullanımı',
