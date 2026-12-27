@@ -1,8 +1,8 @@
 # Canlı ortamın kenar sunucusu: otomatik HTTPS (Let's Encrypt), alan adına göre yönlendirme.
 # Test ortamının Caddyfile'ından (deploy/staging/Caddyfile) türetilmiştir; güvenlik başlıkları ve CSP aynıdır.
 # Farklar: SMS günlüğü ve basic auth yok; tanıtım sitesi ve rezervasyon sayfası çıplak alan adını paylaşır (www yönlenir),
-# tanıtım sitesi arama motorlarına açık; paneller ve API noindex; rezervasyon sayfası robots kararını kendisi verir (salon
-# keşfi yok, sayfalar noindex yazar).
+# tanıtım sitesi arama motorlarına açık; paneller ve API noindex; rezervasyon sayfası robots kararını kendisi verir
+# (salon sayfaları açık; kişiye özel bağlantılar noindex).
 # Anonim uçlara IP başına hız sınırı (A3 bulgu 14) ayrı adımdır: standart Caddy imajında yok, API'de eklenir.
 {
 	email {$ACME_EMAIL}
@@ -90,6 +90,9 @@
 	# SITE_YAKINDA=1 iken kökün /yakinda/'ya yeniden yazılması bu kurala takılmaz.
 	@yakindaSonra expression `{env.SITE_YAKINDA} != "1" && path('/yakinda', '/yakinda/*')`
 	redir @yakindaSonra / 301
+	# Mağaza incelemesinin demo işletmesi aramada çıkmaz (T-186 (6)); bağlantıyla açılmaya devam eder.
+	@demoSalon path /kuafor-defne /kuafor-defne/*
+	header @demoSalon X-Robots-Tag "noindex, nofollow"
 	import kok-yollari
 }
 
