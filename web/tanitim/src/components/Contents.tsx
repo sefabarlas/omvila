@@ -1,9 +1,9 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import styles from './belge.module.css';
+import styles from './document.module.css';
 
-/** "Bu sayfada": masaüstünde yapışkan bölüm listesi; okunan bölüm işaretlenir (Kvkk.png). Mobilde gizli. */
+/** "Bu sayfada": masaüstünde yapışkan bölüm listesi; okunan bölüm işaretlenir (Kvkk.png, RehberMesaj.png). Mobilde gizli. */
 export function Contents({ sections }: { sections: { id: string; title: string }[] }) {
   const [current, setCurrent] = useState(sections[0]?.id);
 

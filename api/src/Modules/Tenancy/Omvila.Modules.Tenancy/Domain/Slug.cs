@@ -24,6 +24,7 @@ internal sealed partial record Slug
         "gizlilik", "kosullar", "kvkk", "fiyatlar", "blog", "omvila",
         "yasal", "yakinda", "ekranlar", "imza",
         "kapora", "kuafor", "berber", "guzellik-merkezi", "spa-masaj", "diyetisyen", "musteriler",
+        "rehber",
         "acilis", "bildirim-izni", "paketler", "profil", "randevu-al", "bildirimler", "odemeler", "izinler",
         "hesap-sil", "hesap-silindi",
     };

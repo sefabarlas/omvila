@@ -38,6 +38,10 @@ for (const route of [
   '/spa-masaj/',
   '/diyetisyen/',
   '/fiyatlar/',
+  '/rehber/',
+  '/rehber/randevu-mesaji-ornekleri/',
+  '/rehber/kuafor-kapora-iadesi/',
+  '/rehber/randevu-defteri-excel/',
 ]) {
   test(`${route}: yer tutucu, uydurma sayı, yorum veya logo yok (KK7)`, async ({ page }) => {
     await page.goto(route);
