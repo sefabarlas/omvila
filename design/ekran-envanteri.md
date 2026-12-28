@@ -453,6 +453,18 @@ Proje: `web/tanitim` · Klasör: `design/ekranlar/tanitim-sitesi/`
 | [SpaMasajMobil](ekranlar/tanitim-sitesi/SpaMasajMobil.png) | İşletme türü: Spa ve masaj (mobil) | — | — | ✓ |
 | [Diyetisyen](ekranlar/tanitim-sitesi/Diyetisyen.png) | İşletme türü: Diyetisyen (masaüstü) | — | — | ✓ |
 | [DiyetisyenMobil](ekranlar/tanitim-sitesi/DiyetisyenMobil.png) | İşletme türü: Diyetisyen (mobil) | — | — | ✓ |
+| [DovmePiercing](ekranlar/tanitim-sitesi/DovmePiercing.png) | İşletme türü: Dövme ve piercing (masaüstü) | 14 | — | ✓ |
+| [DovmePiercingMobil](ekranlar/tanitim-sitesi/DovmePiercingMobil.png) | İşletme türü: Dövme ve piercing (mobil) | 14 | — | ✓ |
+| [PetKuaforu](ekranlar/tanitim-sitesi/PetKuaforu.png) | İşletme türü: Pet kuaförü (masaüstü) | 14 | — | ✓ |
+| [PetKuaforuMobil](ekranlar/tanitim-sitesi/PetKuaforuMobil.png) | İşletme türü: Pet kuaförü (mobil) | 14 | — | ✓ |
+| [KisiselAntrenor](ekranlar/tanitim-sitesi/KisiselAntrenor.png) | İşletme türü: Kişisel antrenör (masaüstü) | 14 | — | ✓ |
+| [KisiselAntrenorMobil](ekranlar/tanitim-sitesi/KisiselAntrenorMobil.png) | İşletme türü: Kişisel antrenör (mobil) | 14 | — | ✓ |
+| [OzelDers](ekranlar/tanitim-sitesi/OzelDers.png) | İşletme türü: Özel ders (masaüstü) | 14 | — | ✓ |
+| [OzelDersMobil](ekranlar/tanitim-sitesi/OzelDersMobil.png) | İşletme türü: Özel ders (mobil) | 14 | — | ✓ |
+| [FotografStudyosu](ekranlar/tanitim-sitesi/FotografStudyosu.png) | İşletme türü: Fotoğraf stüdyosu (masaüstü) | 14 | — | ✓ |
+| [FotografStudyosuMobil](ekranlar/tanitim-sitesi/FotografStudyosuMobil.png) | İşletme türü: Fotoğraf stüdyosu (mobil) | 14 | — | ✓ |
+| [Danismanlik](ekranlar/tanitim-sitesi/Danismanlik.png) | İşletme türü: Danışmanlık ve koçluk (masaüstü) | 14 | — | ✓ |
+| [DanismanlikMobil](ekranlar/tanitim-sitesi/DanismanlikMobil.png) | İşletme türü: Danışmanlık ve koçluk (mobil) | 14 | — | ✓ |
 | [Rehber](ekranlar/tanitim-sitesi/Rehber.png) | Rehber: liste (masaüstü) | — | — | ✓ |
 | [RehberMobil](ekranlar/tanitim-sitesi/RehberMobil.png) | Rehber: liste (mobil) | — | — | ✓ |
 | [RehberMesaj](ekranlar/tanitim-sitesi/RehberMesaj.png) | Rehber: Randevu mesajı örnekleri (masaüstü) | — | — | ✓ |

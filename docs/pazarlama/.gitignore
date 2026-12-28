@@ -1,0 +1,4 @@
+# Salon bilgisi (ad, telefon) içerir; yalnız Drive'da durur (AGENTS.md)
+*.xlsx
+*.csv
+.DS_Store
