@@ -95,6 +95,29 @@ public sealed class SmsTemplatesTests
         }
     }
 
+    // Kural: dilim-14 kabul kriteri 4, K1 (müşteri metninde "salon" geçmez; işletmenin adı değişkendir).
+    // DepositNotReceived ürün kararı bekler: yeni sözle tek SMS'e kırpmadan sığmıyor (T-191 (5)).
+    [Fact]
+    public void NoTemplate_CallsTheBusinessSalon()
+    {
+        foreach (var ((eventCode, variant), longest) in LongestValues)
+        {
+            if (string.Equals(eventCode, NotificationEvents.DepositNotReceived, StringComparison.Ordinal))
+            {
+                continue;
+            }
+
+            var values = new Dictionary<string, string>(longest, StringComparer.Ordinal);
+            if (values.ContainsKey("salon"))
+            {
+                values["salon"] = "Kuaför Defne";
+            }
+
+            SmsTemplates.Render(eventCode, values, variant).Replace("salon.omvila", string.Empty, StringComparison.Ordinal)
+                .ShouldNotContain("salon", Case.Insensitive, $"{eventCode} {variant}");
+        }
+    }
+
     [Fact]
     public void EveryTemplate_WithOverlongUserValues_IsTrimmedToSingleSms()
     {
@@ -123,9 +146,9 @@ public sealed class SmsTemplatesTests
             // Bağlantı (/r/, rezervasyon, /b/) korunur; kapora metinlerinde bağlantı yoksa tutar, salon iptalinin kapora ekinde
             // (T-83) kapora cümlesi, kapıda sırada "önünüzde 1 kişi" cümlesi korunur.
             var anchor = (eventCode, variant) == (NotificationEvents.AppointmentCancelledBySalon, SmsTemplates.DepositReceivedVariant)
-                ? "Kapora iadesi için salon sizinle iletişime geçecek."
+                ? "Kapora iadesi için işletme sizinle iletişime geçecek."
                 : string.Equals(eventCode, NotificationEvents.WalkInAlmostTurn, StringComparison.Ordinal)
-                ? "Sıranız yaklaştı, önünüzde 1 kişi var. Salona yakın olun."
+                ? "Sıranız yaklaştı, önünüzde 1 kişi var. İşletmeye yakın olun."
                 : values.GetValueOrDefault("bağlantı") ?? values.GetValueOrDefault("rezervasyon bağlantısı") ?? values.GetValueOrDefault("b bağlantısı") ?? values.GetValueOrDefault("kod") ?? values["tutar"];
             body.ShouldContain(anchor);
         }
@@ -213,13 +236,13 @@ public sealed class SmsTemplatesTests
     [Fact]
     public void WalkInAlmostTurn_RendersDocumentText_WithoutPlease() =>
         SmsTemplates.Render(NotificationEvents.WalkInAlmostTurn, Values(("salon", "Kuaför Defne")))
-            .ShouldBe("Kuaför Defne: Sıranız yaklaştı, önünüzde 1 kişi var. Salona yakın olun.");
+            .ShouldBe("Kuaför Defne: Sıranız yaklaştı, önünüzde 1 kişi var. İşletmeye yakın olun.");
 
     [Fact]
     public void Requested_RendersDocumentText() =>
         SmsTemplates.Render(NotificationEvents.AppointmentRequested, Values(
             ("salon", "Kuaför Defne"), ("tarih", "Cum 27 Kas"), ("saat", "14:30"), ("bağlantı", ManageLink)))
-            .ShouldBe("Kuaför Defne: Talebiniz alındı. Cum 27 Kas 14:30 için salon onaylayınca haber vereceğiz. omvila.com.tr/r/AbCdEfGh12");
+            .ShouldBe("Kuaför Defne: Talebiniz alındı. Cum 27 Kas 14:30 için işletme onaylayınca haber vereceğiz. omvila.com.tr/r/AbCdEfGh12");
 
     [Fact]
     public void Approved_RendersDocumentText_WithoutExclamation() =>
@@ -259,7 +282,7 @@ public sealed class SmsTemplatesTests
             ("salon", "Kuaför Defne"), ("tarih", LongDate), ("saat", LongTime), ("rezervasyon bağlantısı", "omvila.com.tr/" + new string('a', 60))),
             SmsTemplates.DepositReceivedVariant);
 
-        body.ShouldBe($"Kuaför Defne, {LongDate} {LongTime} randevunuzu iptal etti. Kapora iadesi için salon sizinle iletişime geçecek.");
+        body.ShouldBe($"Kuaför Defne, {LongDate} {LongTime} randevunuzu iptal etti. Kapora iadesi için işletme sizinle iletişime geçecek.");
     }
 
     // Kural: bildirimler.md appointment.cancelled_by_salon (kapora alınmışsa ek cümle)
@@ -268,7 +291,7 @@ public sealed class SmsTemplatesTests
         SmsTemplates.Render(NotificationEvents.AppointmentCancelledBySalon, Values(
             ("salon", "Kuaför Defne"), ("tarih", "Sal 25 Kas"), ("saat", "14:30"), ("rezervasyon bağlantısı", "omvila.com.tr/kuafor-defne")),
             SmsTemplates.DepositReceivedVariant)
-            .ShouldBe("Kuaför Defne, Sal 25 Kas 14:30 randevunuzu iptal etti. Kapora iadesi için salon sizinle iletişime geçecek. omvila.com.tr/kuafor-defne");
+            .ShouldBe("Kuaför Defne, Sal 25 Kas 14:30 randevunuzu iptal etti. Kapora iadesi için işletme sizinle iletişime geçecek. omvila.com.tr/kuafor-defne");
 
     [Fact]
     public void CancelledBySalon_DepositReceived_WithLongSalonName_KeepsSentenceAndLink_FitsSingleSms()
@@ -278,7 +301,7 @@ public sealed class SmsTemplatesTests
             SmsTemplates.DepositReceivedVariant);
 
         GsmLength.Units(body)!.Value.ShouldBeLessThanOrEqualTo(GsmLength.SingleSmsLimit);
-        body.ShouldEndWith($", {LongDate} {LongTime} randevunuzu iptal etti. Kapora iadesi için salon sizinle iletişime geçecek. {BookingLink}");
+        body.ShouldEndWith($", {LongDate} {LongTime} randevunuzu iptal etti. Kapora iadesi için işletme sizinle iletişime geçecek. {BookingLink}");
     }
 
     [Fact]

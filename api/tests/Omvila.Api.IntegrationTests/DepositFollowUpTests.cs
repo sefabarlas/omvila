@@ -302,7 +302,7 @@ public sealed class DepositFollowUpTests(PostgresFixture db) : IAsyncLifetime
         await DispatchAsync();
         (await _api.ScalarAsync<string>(
             $"SELECT body FROM infra.dev_sms_log WHERE phone_e164 = '{RiskyPhone}' AND body LIKE '%iptal etti%'"))
-            .ShouldBe("Kuaför Defne, Cum 27 Kas 14:30 randevunuzu iptal etti. Kapora iadesi için salon sizinle iletişime geçecek. omvila.com/kuafor-defne");
+            .ShouldBe("Kuaför Defne, Cum 27 Kas 14:30 randevunuzu iptal etti. Kapora iadesi için işletme sizinle iletişime geçecek. omvila.com/kuafor-defne");
 
         var refunded = await RefundAsync(id, cancelled.ETag, new { amount = new { amountMinor = 84000, currency = "TRY" } }, _token);
 

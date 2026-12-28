@@ -33,7 +33,7 @@ internal static partial class PushTemplates
     {
         [Key(NotificationEvents.AppointmentConfirmed, null)] = ("Randevunuz onaylandı", "{salon} · {tarih} {saat}. Görüşmek üzere."),
         [Key(NotificationEvents.AppointmentConfirmed, SmsTemplates.WithoutStaffVariant)] = ("Randevunuz onaylandı", "{salon} · {tarih} {saat}. Görüşmek üzere."),
-        [Key(NotificationEvents.AppointmentRequested, null)] = ("Talebiniz alındı", "Salon onaylayınca haber vereceğiz."),
+        [Key(NotificationEvents.AppointmentRequested, null)] = ("Talebiniz alındı", "İşletme onaylayınca haber vereceğiz."),
         [Key(NotificationEvents.AppointmentApproved, null)] = ("Randevunuz onaylandı", "{salon} · {tarih} {saat}. Görüşmek üzere."),
         [Key(NotificationEvents.AppointmentRescheduled, null)] = ("Randevu saatiniz değişti", "{salon} · {yeni tarih} {saat}. Ayrıntı için dokunun."),
         [Key(NotificationEvents.AppointmentCancelledBySalon, null)] = ("Randevunuz iptal edildi", "{salon}, {tarih} {saat} randevunuzu iptal etti."),
