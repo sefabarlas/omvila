@@ -54,7 +54,7 @@ Her ekranın açık ve koyu hâli vardır.
 - **"Yerinde" yalnız ödeme yeri içindir** ("Yerinde ödenecek", "350 ₺ yerinde"); paket "işletmede kullanılır".
 - **Açık:** randevu kartındaki "Salon onaylayınca haber vereceğiz" tasarım sistemi bileşeninin (`AppointmentTicket`) içindedir; ürün sahibi onayı ve ayrı PR ister.
 - **Açık:** Bildirim ve dağıtım tuvali (SMS, push, e-posta metinleri) hazırdır, henüz yayımlanmadı. Mağaza görselleri kapsam dışıdır.
-- **Onaylandı:** altı tanıtım sayfası (DovmePiercing, PetKuaforu, KisiselAntrenor, OzelDers, FotografStudyosu, Danismanlik; masaüstü ve mobil). Alt bilgide "İşletme türleri" iki sütuna çıkar; yayındaki sayfaların görüntüleri de güncellendi. Onay bekleyen dört Rehber yazısının (T-190) alt bilgisi kendi işinde güncellenir.
+- **Onaylandı:** altı tanıtım sayfası (DovmePiercing, PetKuaforu, KisiselAntrenor, OzelDers, FotografStudyosu, Danismanlik; masaüstü ve mobil). Alt bilgide "İşletme türleri" iki sütuna çıkar; yayındaki sayfaların görüntüleri de güncellendi. Son dört Rehber yazısının (T-190) alt bilgisi de güncellendi.
 - **Sayfalarda söz verilmeyenler:** grup dersi, evcil hayvan veya öğrenci kaydı, sağlık bilgisi, fotoğraf teslimi, görüntülü görüşme bağlantısı.
 
 ## Sözleşme ve veri
