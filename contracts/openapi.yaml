@@ -5021,6 +5021,7 @@ paths:
                 pastDueSince: null
                 readOnlyOn: null
                 readOnlySince: null
+                version: 'W/"8812"'
                 planSelected: true
                 planChangeable: true
                 hasOpenInvoice: false
@@ -13874,6 +13875,7 @@ components:
         status: { $ref: '#/components/schemas/SubscriptionStatus' }
         plan: { $ref: '#/components/schemas/PlanRef' }
         billingCycle: { $ref: '#/components/schemas/BillingCycle' }
+        version: { type: string, description: Kayıt sürümü; ETag ile aynı değer (manageSelectPlan If-Match). Sunucu her zaman döner, example: 'W/"8812"' }
         planSelected: { type: boolean, description: 'Plan seçildi mi (salon, platform ekibi veya eşleşen ödeme); false ise plan deneme planıdır ve fatura kesilmez (T-192). Sunucu her zaman döner' }
         planChangeable: { type: boolean, description: Salon planı şimdi seçebilir mi (ilk ödeme gelmedi ve bekleyen abonelik havalesi yok; T-192). Sunucu her zaman döner }
         hasOpenInvoice: { type: boolean, description: Geçerli dönemin ödenmemiş faturası var mı; varsa plan değişikliği sonraki faturadan uygulanır (T-192). Sunucu her zaman döner }

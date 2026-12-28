@@ -37,6 +37,8 @@ class SubscriptionDetail {
 
     required  this.billingCycle,
 
+     this.version,
+
      this.planSelected,
 
      this.planChangeable,
@@ -105,6 +107,19 @@ class SubscriptionDetail {
 
 
   final BillingCycle billingCycle;
+
+
+
+      /// Kayıt sürümü; ETag ile aynı değer (manageSelectPlan If-Match). Sunucu her zaman döner
+  @JsonKey(
+    
+    name: r'version',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? version;
 
 
 
@@ -328,6 +343,7 @@ class SubscriptionDetail {
       other.status == status &&
       other.plan == plan &&
       other.billingCycle == billingCycle &&
+      other.version == version &&
       other.planSelected == planSelected &&
       other.planChangeable == planChangeable &&
       other.hasOpenInvoice == hasOpenInvoice &&
@@ -350,6 +366,7 @@ class SubscriptionDetail {
         status.hashCode +
         plan.hashCode +
         billingCycle.hashCode +
+        version.hashCode +
         planSelected.hashCode +
         planChangeable.hashCode +
         hasOpenInvoice.hashCode +

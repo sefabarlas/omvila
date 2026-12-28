@@ -10517,6 +10517,11 @@ export interface components {
             status: components["schemas"]["SubscriptionStatus"];
             plan: components["schemas"]["PlanRef"];
             billingCycle: components["schemas"]["BillingCycle"];
+            /**
+             * @description Kayıt sürümü; ETag ile aynı değer (manageSelectPlan If-Match). Sunucu her zaman döner
+             * @example W/"8812"
+             */
+            version?: string;
             /** @description Plan seçildi mi (salon, platform ekibi veya eşleşen ödeme); false ise plan deneme planıdır ve fatura kesilmez (T-192). Sunucu her zaman döner */
             planSelected?: boolean;
             /** @description Salon planı şimdi seçebilir mi (ilk ödeme gelmedi ve bekleyen abonelik havalesi yok; T-192). Sunucu her zaman döner */
@@ -18725,6 +18730,7 @@ export interface operations {
                      *       "pastDueSince": null,
                      *       "readOnlyOn": null,
                      *       "readOnlySince": null,
+                     *       "version": "W/\"8812\"",
                      *       "planSelected": true,
                      *       "planChangeable": true,
                      *       "hasOpenInvoice": false,

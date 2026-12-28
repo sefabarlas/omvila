@@ -13,6 +13,8 @@ abstract class _$SubscriptionDetailCWProxy {
 
   SubscriptionDetail billingCycle(BillingCycle billingCycle);
 
+  SubscriptionDetail version(String? version);
+
   SubscriptionDetail planSelected(bool? planSelected);
 
   SubscriptionDetail planChangeable(bool? planChangeable);
@@ -57,6 +59,7 @@ abstract class _$SubscriptionDetailCWProxy {
     SubscriptionStatus status,
     PlanRef plan,
     BillingCycle billingCycle,
+    String? version,
     bool? planSelected,
     bool? planChangeable,
     bool? hasOpenInvoice,
@@ -92,6 +95,9 @@ class _$SubscriptionDetailCWProxyImpl implements _$SubscriptionDetailCWProxy {
   @override
   SubscriptionDetail billingCycle(BillingCycle billingCycle) =>
       call(billingCycle: billingCycle);
+
+  @override
+  SubscriptionDetail version(String? version) => call(version: version);
 
   @override
   SubscriptionDetail planSelected(bool? planSelected) =>
@@ -168,6 +174,7 @@ class _$SubscriptionDetailCWProxyImpl implements _$SubscriptionDetailCWProxy {
     Object? status = const $CopyWithPlaceholder(),
     Object? plan = const $CopyWithPlaceholder(),
     Object? billingCycle = const $CopyWithPlaceholder(),
+    Object? version = const $CopyWithPlaceholder(),
     Object? planSelected = const $CopyWithPlaceholder(),
     Object? planChangeable = const $CopyWithPlaceholder(),
     Object? hasOpenInvoice = const $CopyWithPlaceholder(),
@@ -199,6 +206,10 @@ class _$SubscriptionDetailCWProxyImpl implements _$SubscriptionDetailCWProxy {
           ? _value.billingCycle
           // ignore: cast_nullable_to_non_nullable
           : billingCycle as BillingCycle,
+      version: version == const $CopyWithPlaceholder()
+          ? _value.version
+          // ignore: cast_nullable_to_non_nullable
+          : version as String?,
       planSelected: planSelected == const $CopyWithPlaceholder()
           ? _value.planSelected
           // ignore: cast_nullable_to_non_nullable
@@ -328,6 +339,7 @@ SubscriptionDetail _$SubscriptionDetailFromJson(Map<String, dynamic> json) =>
             unknownValue: BillingCycle.unknownDefaultOpenApi,
           ),
         ),
+        version: $checkedConvert('version', (v) => v as String?),
         planSelected: $checkedConvert('planSelected', (v) => v as bool?),
         planChangeable: $checkedConvert('planChangeable', (v) => v as bool?),
         hasOpenInvoice: $checkedConvert('hasOpenInvoice', (v) => v as bool?),
@@ -410,6 +422,7 @@ Map<String, dynamic> _$SubscriptionDetailToJson(
   'status': _$SubscriptionStatusEnumMap[instance.status]!,
   'plan': instance.plan.toJson(),
   'billingCycle': _$BillingCycleEnumMap[instance.billingCycle]!,
+  'version': ?instance.version,
   'planSelected': ?instance.planSelected,
   'planChangeable': ?instance.planChangeable,
   'hasOpenInvoice': ?instance.hasOpenInvoice,
