@@ -679,7 +679,10 @@ Fiyat değerleri yer tutucudur (`[AYLIK FİYAT]`, `[FİYAT]`); kod sabit değer 
 `BrandId`, `PlanId`, `BillingCycle` (`Monthly`, `Yearly`), `Status` (bkz. durum makinesi), `TrialEndsOn?`, `CurrentPeriodStart`, `CurrentPeriodEnd`, `PastDueSince?`, `ReadOnlySince?`, `CancelAtPeriodEnd`, `CancelledUtc?`, `PaymentMethod` (`Card`, `BankTransfer`), `BranchCount`, `StaffCount`, `TransferCode` (`ABN-KD-1125` biçiminde sabit marka kodu), `CreditTransferCode` (`KNT-…` biçiminde sabit kontör havale kodu; kontör siparişi kaydı yoktur, paket havale bildiriminde seçilir, T-116), `PausedOn?` (marka askıya alınınca sürenin durduğu gün; yeniden açılınca tarihler aradaki gün kadar kayar ve alan boşalır, T-189).
 Kartla ödeme için kart bilgisi OMVILA'da tutulmaz; ödeme sağlayıcısının saklı kart referansı tutulur (sağlayıcı kararı açık soru).
 
+`PlanSelectedUtc?`: planın seçildiği an (salon `manageSelectPlan`, platform `adminChangePlan` veya eşleşen abonelik ödemesi; T-192). Boşken `PlanId` deneme planıdır ve fatura kesilmez.
+
 ### SubscriptionInvoice
+`PlanName?`, `BillingCycle?`: kesildiği andaki plan adı ve dönem türü (T-192; öncesinde kesilen faturada boş).
 `SubscriptionId`, `InvoiceNumber` (boşluksuz sıra: yıl başına kilitli sayaç satırı + yıl öneki, `OMV-2026-000184`; `SEQUENCE` boşluk bırakabildiği için kullanılmaz), `PeriodStart`, `PeriodEnd`, `AmountMinor`, `TaxMinor`, `Status` (`Issued`, `Paid`, `Failed`, `Void`), `PaidUtc?`, `PaidVia` (`Card`, `BankTransfer`), `PdfUrl?`. e-Fatura v1'de yoktur.
 
 ### PaymentNotice (Havale bildirimi)

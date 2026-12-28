@@ -154,6 +154,14 @@ Platform ekibi bir markanın kullanımını durdurabilir. Askıda salon paneli v
 
 Ürün sahibi hizmet verilen sektörleri genişletmeye karar verdi. İlk dalga müsaitlik motoru değişmeden çalışan altı türdür: dövme ve piercing, pet kuaförü, kişisel antrenör (birebir), özel ders, fotoğraf stüdyosu, danışmanlık ve koçluk. Müşterinin gördüğü metinlerde "salon" yerine "işletme", tutar satırında "Yerinde ödenecek" yazılır; panelin kalanı ve plan adları değişmez. 18 yaş altı için randevuyu veli kendi adı ve telefonuyla alır. Talep sınaması beklenmez. Sağlık meslekleri, veteriner ve avukat hukukçu görüşünü bekler (H-12, H-13). Faz E'nin diğer maddeleri (E2–E5) öneri olarak kalır.
 
+### Salon planını kendisi seçer (28 Aralık 2026; T-192)
+
+Her deneme Salon Plus ile açılıyordu ve planı yalnız platform ekibi değiştirebiliyordu; deneme bitince tek çalışan salona da Salon Plus faturası çıkardı. Ürün sahibinin kararları:
+
+- **Ne zaman:** salon sahibi planını denemede, ayrıca ilk ödeme gelene kadar gecikmede ve salt okunurda seçer ve değiştirir. Ödemeden sonra planı platform ekibi değiştirir.
+- **Dönem:** aylık veya yıllık seçilir.
+- **Seçmezse:** fatura kesilmez. Durum yine ilerler (gecikti, 7 gün sonra salt okunur); salon plan seçince fatura o planla kesilir. Kullanım koşullarındaki "plan seçmezseniz hesap kendiliğinden ücretli olmaz" sözü böyle tutulur, metin değişmez.
+
 ## v2'ye ertelenenler
 
 Sıra, faz ve durum [yol-haritasi.md](yol-haritasi.md) dosyasındadır; burada kararlar ve gerekçeleri durur.
