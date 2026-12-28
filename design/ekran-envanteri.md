@@ -114,6 +114,10 @@ Proje: `web/salon-panel` · Klasör: `design/ekranlar/salon-paneli/`
 | [Hizmetler](ekranlar/salon-paneli/Hizmetler.png) | Hizmet listesi | 1 | manageListServices, manageListServiceCategories | ✓ |
 | [HizmetlerBos](ekranlar/salon-paneli/HizmetlerBos.png) | Hizmet yok, hazır liste önerisi | 1 | manageListServiceTemplates | ✓ |
 | [HizmetEkle](ekranlar/salon-paneli/HizmetEkle.png) | Hizmet ekle (aşama, kapora, gelişmiş) | 1 | manageCreateService, manageUpdateService | ✓ |
+| [HizmetlerPasif](ekranlar/salon-paneli/HizmetlerPasif.png) | Hizmetler: pasif hizmetler, "Etkinleştir" (B8) | 1 | manageListServices, manageUpdateService | ✓ |
+| [HizmetDuzenle](ekranlar/salon-paneli/HizmetDuzenle.png) | Hizmeti düzenle: altta "Hizmeti pasifleştir" (B8) | 1 | manageGetService, manageUpdateService | ✓ |
+| [HizmetPasif](ekranlar/salon-paneli/HizmetPasif.png) | Hizmet: pasifleştir onayı (B8) | 1 | manageUpdateService | ✓ |
+| [HizmetPasifEngel](ekranlar/salon-paneli/HizmetPasifEngel.png) | Hizmet: pakette veya sadakat kartında kullanılıyor, pasifleştirilemez (B8) | 1 | manageUpdateService | ✓ |
 | [KategoriEkle](ekranlar/salon-paneli/KategoriEkle.png) | Kategori ekle | 1 | manageCreateServiceCategory | ✓ |
 | [Personel](ekranlar/salon-paneli/Personel.png) | Personel listesi + saatler + hizmetler + prim; seçili kartta fotoğraf yükle ve kaldır (T-160), Düzenle (#489); Google Takvim kartı yalnız takvim sağlayıcısı açıkken (T-181) | 1 | manageListStaff, manageGetStaff, manageUploadStaffPhoto, manageDeleteStaffPhoto | ✓ |
 | [PersonelHizmetBos](ekranlar/salon-paneli/PersonelHizmetBos.png) | Personel: verdiği hizmet yok | 1 | manageSetStaffServices | ✓ |
@@ -324,6 +328,10 @@ Proje: `mobile/isletme` · Klasör: `design/ekranlar/isletme-uygulamasi/`
 | [HizmetEkle](ekranlar/isletme-uygulamasi/HizmetEkle.png) | Hizmet ekle/düzenle: süre, fiyat, aşamalar, kapora, personel | 10 | manageCreateService, manageUpdateService, manageSetBranchServicePrice | ✓ |
 | [HizmetEkleAsama](ekranlar/isletme-uygulamasi/HizmetEkleAsama.png) | Hizmet ekle: aşamaya dokununca menü (Aşamayı düzenle, Aşamayı kaldır) | 10 | — | ✓ |
 | [HizmetEkleKapora](ekranlar/isletme-uygulamasi/HizmetEkleKapora.png) | Hizmet ekle: kapora seçimi (Genel ayara uy, Her zaman iste, İsteme) | 10 | — | ✓ |
+| [HizmetlerPasif](ekranlar/isletme-uygulamasi/HizmetlerPasif.png) | Hizmetler: pasif hizmetler, "Etkinleştir" (B8) | 10 | manageListServices, manageUpdateService | ✓ |
+| [HizmetDuzenle](ekranlar/isletme-uygulamasi/HizmetDuzenle.png) | Hizmeti düzenle: altta "Hizmeti pasifleştir" (B8) | 10 | manageGetService, manageUpdateService, manageSetBranchServicePrice | ✓ |
+| [HizmetPasif](ekranlar/isletme-uygulamasi/HizmetPasif.png) | Hizmet: pasifleştir onayı (B8) | 10 | manageUpdateService | ✓ |
+| [HizmetPasifEngel](ekranlar/isletme-uygulamasi/HizmetPasifEngel.png) | Hizmet: pakette veya sadakat kartında kullanılıyor, pasifleştirilemez (B8) | 10 | manageUpdateService | ✓ |
 | [AsamaEkle](ekranlar/isletme-uygulamasi/AsamaEkle.png) | Aşama ekle (alt sayfa): ad, süre, personel boşta | 10 | — | ✓ |
 | [KategoriEkle](ekranlar/isletme-uygulamasi/KategoriEkle.png) | Kategori ekle (alt sayfa) | 10 | manageCreateServiceCategory, manageUpdateServiceCategory | ✓ |
 | [Personel](ekranlar/isletme-uygulamasi/Personel.png) | Personel listesi | 10 | manageListStaff | ✓ |
