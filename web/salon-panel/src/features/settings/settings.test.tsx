@@ -98,6 +98,19 @@ describe('İşletme bilgileri', () => {
     });
   });
 
+  // Kural: dilim-14 kabul kriteri 1 (tür işletme bilgilerinden de değişir).
+  it('kategori yeni türe çevrilip kaydedilir', async () => {
+    const calls: Record<string, unknown[]> = {};
+    renderApp('/ayarlar/isletme', { calls });
+    await userEvent.selectOptions(
+      await screen.findByRole('combobox', { name: 'Kategori' }),
+      'Fotoğraf stüdyosu',
+    );
+    await save();
+    expect(await screen.findByText('Değişiklikler kaydedildi')).toBeTruthy();
+    expect(calls['/api/v1/manage/brand']?.[0]).toMatchObject({ industryCode: 'photography' });
+  });
+
   it('kısa ad ve hatalı e-posta gönderilmez', async () => {
     const calls: Record<string, unknown[]> = {};
     renderApp('/ayarlar/isletme', { calls });

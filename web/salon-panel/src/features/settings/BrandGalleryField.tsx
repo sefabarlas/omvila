@@ -128,7 +128,7 @@ export function BrandGalleryField({ brand, onConflict }: BrandGalleryFieldProps)
   return (
     <SettingsCard
       title="Galeri"
-      description={`Rezervasyon sayfasında salon kartında görünür. PNG veya JPG · en fazla 2 MB · en fazla ${String(galleryMaxPhotos)} fotoğraf · 4:3 kırpılır. Kişilerin yüzü görünen fotoğraflar için onaylarını alın.`}
+      description={`Rezervasyon sayfasında işletme kartında görünür. PNG veya JPG · en fazla 2 MB · en fazla ${String(galleryMaxPhotos)} fotoğraf · 4:3 kırpılır. Kişilerin yüzü görünen fotoğraflar için onaylarını alın.`}
       aside={aside}
     >
       {problem ? (
