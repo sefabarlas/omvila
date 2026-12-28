@@ -1,6 +1,6 @@
 # Dilim 14: Yeni işletme türleri, ilk dalga (E1)
 
-> Kapsam, PR planı ve K1–K3 ürün sahibince onaylandı (28 Aralık 2026). Kayıt ve müşteri ekranlarının tasarımı da onaylandı; tanıtım sayfaları da onaylandı. Bildirim metinleri ve randevu kartındaki cümle 29 Aralık 2026'da onaylandı. Hazır listelerin içeriği taslaktır ([T-191](../acik-sorular.md)).
+> Kapsam, PR planı ve K1–K3 ürün sahibince onaylandı (28 Aralık 2026). Kayıt ve müşteri ekranlarının tasarımı da onaylandı; tanıtım sayfaları da onaylandı. Bildirim metinleri, randevu kartındaki cümle ve hazır hizmet listeleri 29 Aralık 2026'da onaylandı. Kalan varsayımlar: [T-191](../acik-sorular.md).
 
 ## Amaç
 Randevuyla çalışan altı işletme türü daha OMVILA'ya kendi adıyla kaydolur, kendi hazır hizmet listesiyle başlar ve müşterisi "salon" sözüyle karşılaşmaz. Müsaitlik motoru değişmez: bir uzman, bir müşteri, işletmenin yerinde. Yol haritası: [Faz E](../urun/yol-haritasi.md).
