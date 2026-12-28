@@ -1,6 +1,6 @@
 # Dilim 14: Yeni işletme türleri, ilk dalga (E1)
 
-> Kapsam, PR planı ve K1–K3 ürün sahibince onaylandı (28 Aralık 2026). Kayıt ve müşteri ekranlarının tasarımı da onaylandı; tanıtım sayfaları da onaylandı. Bildirim metinleri ve randevu kartındaki cümle izin bekliyor. Hazır listelerin içeriği taslaktır ([T-191](../acik-sorular.md)).
+> Kapsam, PR planı ve K1–K3 ürün sahibince onaylandı (28 Aralık 2026). Kayıt ve müşteri ekranlarının tasarımı da onaylandı; tanıtım sayfaları da onaylandı. Bildirim metinleri ve randevu kartındaki cümle 29 Aralık 2026'da onaylandı. Hazır listelerin içeriği taslaktır ([T-191](../acik-sorular.md)).
 
 ## Amaç
 Randevuyla çalışan altı işletme türü daha OMVILA'ya kendi adıyla kaydolur, kendi hazır hizmet listesiyle başlar ve müşterisi "salon" sözüyle karşılaşmaz. Müsaitlik motoru değişmez: bir uzman, bir müşteri, işletmenin yerinde. Yol haritası: [Faz E](../urun/yol-haritasi.md).
@@ -52,8 +52,8 @@ Her ekranın açık ve koyu hâli vardır.
 - **On üç tür çip olarak kalır.** Yeni bileşen ya da ekran gerekmez; form kayar, alttaki buton sabit durur.
 - **Müşteriye "işletmeniz" denmez** (kendi işletmesi sanılır). "Salonunuzun bağlantısı" → "işletmenin bağlantısı", "Henüz bir salonunuz yok" → "Henüz bir işletme yok".
 - **"Yerinde" yalnız ödeme yeri içindir** ("Yerinde ödenecek", "350 ₺ yerinde"); paket "işletmede kullanılır".
-- **Açık:** randevu kartındaki "Salon onaylayınca haber vereceğiz" tasarım sistemi bileşeninin (`AppointmentTicket`) içindedir; ürün sahibi onayı ve ayrı PR ister.
-- **Açık:** Bildirim ve dağıtım tuvali (SMS, push, e-posta metinleri) hazırdır, henüz yayımlanmadı. Mağaza görselleri kapsam dışıdır.
+- **Onaylandı:** randevu kartındaki cümle "İşletme onaylayınca haber vereceğiz" olur; tasarım sistemi bileşeni (`AppointmentTicket`) ve onu gösteren görüntüler ayrı PR'dadır.
+- **Onaylandı:** SMS, push ve e-posta metinleri Bildirim ve dağıtım tuvalinde ve görüntülerde güncellendi. Mağaza görselleri kapsam dışıdır.
 - **Onaylandı:** altı tanıtım sayfası (DovmePiercing, PetKuaforu, KisiselAntrenor, OzelDers, FotografStudyosu, Danismanlik; masaüstü ve mobil). Alt bilgide "İşletme türleri" iki sütuna çıkar; yayındaki sayfaların görüntüleri de güncellendi. Onay bekleyen dört Rehber yazısının (T-190) alt bilgisi kendi işinde güncellenir.
 - **Sayfalarda söz verilmeyenler:** grup dersi, evcil hayvan veya öğrenci kaydı, sağlık bilgisi, fotoğraf teslimi, görüntülü görüşme bağlantısı.
 
