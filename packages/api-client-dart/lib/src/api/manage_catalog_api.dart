@@ -801,7 +801,7 @@ _responseData = rawData == null ? null : deserialize<BranchServicePrice, BranchS
   }
 
   /// Hizmeti güncelle
-  /// Fiyat değişikliği var olan randevuları etkilemez (fiyat randevuya kopyalanmıştır).
+  /// Fiyat değişikliği var olan randevuları etkilemez (fiyat randevuya kopyalanmıştır). &#x60;isActive: false&#x60; hizmeti pasifleştirir (B8): yeni randevuda ve rezervasyon sayfasında görünmez, var olan randevular yerinde kalır ve saatleri değiştirilebilir. Hizmet satıştaki bir pakette, müşterilerin kalan seanslarında veya açık sadakat kartının hediyesinde kullanılıyorsa 409 &#x60;service_in_use&#x60;; &#x60;meta&#x60;: &#x60;packageNames&#x60; (satıştaki paketler), &#x60;remainingSessions&#x60; ve &#x60;customerCount&#x60; (kalan seanslar), &#x60;isLoyaltyReward&#x60; (hediye hizmet), &#x60;unusedRewardCount&#x60; (kullanılmamış hediye hakları). &#x60;isActive: true&#x60; yeniden etkinleştirir; aynı adlı etkin hizmet varsa 400 &#x60;name: already_exists&#x60;. 
   ///
   /// Parameters:
   /// * [ifMatch] - GET yanıtındaki ETag değeri
