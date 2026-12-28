@@ -45,6 +45,12 @@ const industryLabels: Record<IndustryCode, string> = {
   nail: 'Tırnak',
   spa: 'Spa',
   dietitian: 'Diyetisyen',
+  tattoo: 'Dövme ve piercing',
+  pet_grooming: 'Pet kuaförü',
+  personal_training: 'Kişisel antrenör',
+  tutoring: 'Özel ders',
+  photography: 'Fotoğraf stüdyosu',
+  consulting: 'Danışmanlık ve koçluk',
   other: 'Diğer',
 };
 
