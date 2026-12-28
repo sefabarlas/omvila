@@ -4997,11 +4997,15 @@ paths:
         Fiyat ve OMVILA hesap bilgisi yapılandırmadan okunur (S-14): plan fiyatı tanımlı değilse amountDue null, OMVILA hesabı tanımlı değilse
         omvilaBankAccount null döner; istemci bu alanları boş gösterir, köşeli parantezli yer tutucu yazmaz. Boş sınır (includedBranchCount, staffLimit) sınırsız demektir.
         transferCode markanın sabit abonelik kodudur (ABN-…); her dönem aynıdır. Kartla ödeme (T-06) sözleşmede yoktur; kart alanı eklenince geriye uyumlu gelir.
+        planSelected false iken plan deneme planıdır (T-192): salon plan seçmeden fatura kesilmez; ekran plan adı yerine "Seçilmedi" gösterir ve havale bilgisinden
+        önce plan seçimini ister. planChangeable true iken salon planını manageSelectPlan ile seçer veya değiştirir (ETag o uca If-Match olarak gider).
         Salt okunur abonelikte de çağrılabilir. İzin: subscription.manage (yalnız Owner); diğer roller 403 forbidden.
       security: [ { manageBearer: [] } ]
       responses:
         '200':
           description: Abonelik
+          headers:
+            ETag: { $ref: '#/components/headers/ETag' }
           content:
             application/json:
               schema:
@@ -5017,14 +5021,115 @@ paths:
                 pastDueSince: null
                 readOnlyOn: null
                 readOnlySince: null
-                branches: { count: 2, included: 1, extra: 1 }
-                staff: { count: 5, limit: null }
+                planSelected: true
+                planChangeable: true
+                hasOpenInvoice: false
+                branches: { count: 1, included: 1, extra: 0 }
+                staff: { count: 5, limit: 10 }
                 amountDue: null
                 transferCode: ABN-KD-1125
                 omvilaBankAccount: null
                 pendingNotice: null
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
+
+  /api/v1/manage/subscription/plans:
+    get:
+      tags: [manage-subscription]
+      operationId: manageListPlans
+      summary: Seçilebilir planlar ("Plan seç")
+      description: |
+        PlanSec penceresi (T-192). Etkin planlar ve markanın şube sayısıyla hesaplanan tutarlar, plan büyüklüğüne göre küçükten büyüğe. Fiyat tanımlı değilse (S-14) fiyat ve tutar null
+        döner; o dönem seçilemez. staffLimitExceeded veya branchLimitExceeded true olan plan seçilemez; ekran nedenini yazar.
+        İzin: subscription.manage (yalnız Owner); diğer roller 403 forbidden.
+      security: [ { manageBearer: [] } ]
+      responses:
+        '200':
+          description: Planlar
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SubscriptionPlanList'
+              example:
+                items:
+                  - code: solo
+                    name: Tekil
+                    description: Tek başına çalışanlar
+                    monthlyPrice: { amountMinor: 54900, currency: TRY }
+                    yearlyPrice: { amountMinor: 549000, currency: TRY }
+                    monthlyTotal: { amountMinor: 65880, currency: TRY }
+                    yearlyTotal: { amountMinor: 658800, currency: TRY }
+                    staffLimit: 1
+                    includedBranchCount: 1
+                    extraBranchPrice: null
+                    staffLimitExceeded: true
+                    branchLimitExceeded: false
+                  - code: salon
+                    name: Salon
+                    description: Küçük ve orta işletmeler
+                    monthlyPrice: { amountMinor: 129000, currency: TRY }
+                    yearlyPrice: { amountMinor: 1290000, currency: TRY }
+                    monthlyTotal: { amountMinor: 154800, currency: TRY }
+                    yearlyTotal: { amountMinor: 1548000, currency: TRY }
+                    staffLimit: 10
+                    includedBranchCount: 1
+                    extraBranchPrice: null
+                    staffLimitExceeded: false
+                    branchLimitExceeded: false
+                  - code: salon_plus
+                    name: Salon Plus
+                    description: Çok şubeli işletmeler
+                    monthlyPrice: { amountMinor: 249000, currency: TRY }
+                    yearlyPrice: { amountMinor: 2490000, currency: TRY }
+                    monthlyTotal: { amountMinor: 298800, currency: TRY }
+                    yearlyTotal: { amountMinor: 2988000, currency: TRY }
+                    staffLimit: null
+                    includedBranchCount: 2
+                    extraBranchPrice: { amountMinor: 99000, currency: TRY }
+                    staffLimitExceeded: false
+                    branchLimitExceeded: false
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+
+  /api/v1/manage/subscription/plan:
+    post:
+      tags: [manage-subscription]
+      operationId: manageSelectPlan
+      summary: Plan seç ("Planı seç")
+      description: |
+        Salon planını ve fatura dönemini seçer veya değiştirir (T-192). Denemede, ayrıca ilk abonelik ödemesi gelene kadar PastDue ve ReadOnly durumlarında açıktır;
+        sonra 409 invalid_state_transition (planı platform ekibi değiştirir, adminChangePlan). Seçim hemen geçerlidir, durumu ve gecikme süresini değiştirmez.
+        Fatura deneme bitince seçilen planla kesilir; PastDue veya ReadOnly iken geçerli dönemin faturası yoksa hemen kesilir. Kesilmiş fatura değişmez, yeni plan
+        sonraki faturadan uygulanır. Etkin personel veya şube sayısı planın sınırını aşıyorsa 409 plan_limit_exceeded (meta.staffCount, meta.staffLimit, meta.branchCount,
+        meta.includedBranchCount); ek şube ücretli planda şube sınırı yerine ek şube ücreti uygulanır. Eşleştirme bekleyen abonelik havalesi varken
+        409 payment_notice_already_pending (meta.paymentNoticeId). Etkin olmayan plan 400 (errors.planCode = [invalid_format]); seçilen dönemin fiyatı tanımlı değilse
+        400 (errors.billingCycle = [invalid_format]). Denetime yazılır (Update, Subscription). İzin: subscription.manage (yalnız Owner); diğer roller 403 forbidden.
+      security: [ { manageBearer: [] } ]
+      parameters:
+        - $ref: '#/components/parameters/IfMatch'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubscriptionPlanSelection'
+            example:
+              planCode: salon
+              billingCycle: Monthly
+      responses:
+        '200':
+          description: Plan seçildi; güncel abonelik
+          headers:
+            ETag: { $ref: '#/components/headers/ETag' }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SubscriptionDetail'
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '412': { $ref: '#/components/responses/PreconditionFailed' }
 
   /api/v1/manage/subscription/invoices:
     get:
@@ -13769,6 +13874,9 @@ components:
         status: { $ref: '#/components/schemas/SubscriptionStatus' }
         plan: { $ref: '#/components/schemas/PlanRef' }
         billingCycle: { $ref: '#/components/schemas/BillingCycle' }
+        planSelected: { type: boolean, description: 'Plan seçildi mi (salon, platform ekibi veya eşleşen ödeme); false ise plan deneme planıdır ve fatura kesilmez (T-192). Sunucu her zaman döner' }
+        planChangeable: { type: boolean, description: Salon planı şimdi seçebilir mi (ilk ödeme gelmedi ve bekleyen abonelik havalesi yok; T-192). Sunucu her zaman döner }
+        hasOpenInvoice: { type: boolean, description: Geçerli dönemin ödenmemiş faturası var mı; varsa plan değişikliği sonraki faturadan uygulanır (T-192). Sunucu her zaman döner }
         paymentMethod:
           description: Son kullanılan ödeme yolu; henüz ödeme yoksa null
           oneOf:
@@ -13796,7 +13904,7 @@ components:
             count: { type: integer, minimum: 0, description: Etkin personel sayısı, example: 5 }
             limit: { type: [integer, 'null'], minimum: 0, description: Plan personel sınırı; null = sınırsız veya tanımlı değil }
         amountDue:
-          description: Bir dönemin tutarı (plan fiyatı + ek şube ücreti, KDV dahil); fiyat tanımlı değilse null ("Tutar")
+          description: Ödenecek tutar, KDV dahil ("Tutar"). Geçerli dönemin ödenmemiş faturası varsa onun toplamı, yoksa bir dönemin tutarı (plan fiyatı + ek şube ücreti); fiyat tanımlı değilse null
           oneOf:
             - $ref: '#/components/schemas/Money'
             - type: 'null'
@@ -13811,6 +13919,59 @@ components:
           oneOf:
             - $ref: '#/components/schemas/PaymentNoticeSummary'
             - type: 'null'
+    SubscriptionPlanOption:
+      type: object
+      description: Seçilebilir plan (PlanSec)
+      required: [code, name, description, monthlyPrice, yearlyPrice, monthlyTotal, yearlyTotal, staffLimit, includedBranchCount, extraBranchPrice, staffLimitExceeded, branchLimitExceeded]
+      properties:
+        code: { type: string, description: Plan kodu, example: salon }
+        name: { type: string, description: Plan adı, example: Salon }
+        description: { type: [string, 'null'], description: '"Küçük ve orta işletmeler"' }
+        monthlyPrice:
+          description: Aylık plan fiyatı, KDV hariç; tanımlı değilse null
+          oneOf:
+            - $ref: '#/components/schemas/Money'
+            - type: 'null'
+        yearlyPrice:
+          description: Yıllık plan fiyatı, KDV hariç; tanımlı değilse null
+          oneOf:
+            - $ref: '#/components/schemas/Money'
+            - type: 'null'
+        monthlyTotal:
+          description: Bir aylık dönemin ödenecek tutarı (ek şube ücreti ve KDV dahil); fiyat tanımlı değilse null
+          oneOf:
+            - $ref: '#/components/schemas/Money'
+            - type: 'null'
+        yearlyTotal:
+          description: Bir yıllık dönemin ödenecek tutarı (ek şube ücreti ve KDV dahil); fiyat tanımlı değilse null
+          oneOf:
+            - $ref: '#/components/schemas/Money'
+            - type: 'null'
+        staffLimit: { type: [integer, 'null'], minimum: 0, description: Personel sınırı; null = sınırsız }
+        includedBranchCount: { type: [integer, 'null'], minimum: 0, description: Dahil şube; null = sınırsız }
+        extraBranchPrice:
+          description: Ek şube ücreti (aylık, KDV hariç); null = ek şube yok
+          oneOf:
+            - $ref: '#/components/schemas/Money'
+            - type: 'null'
+        staffLimitExceeded: { type: boolean, description: Etkin personel sayısı bu planın sınırını aşıyor }
+        branchLimitExceeded: { type: boolean, description: Etkin şube sayısı bu planın sınırını aşıyor (ek şube ücretli planda hep false) }
+    SubscriptionPlanList:
+      type: object
+      description: Seçilebilir planlar
+      required: [items]
+      properties:
+        items:
+          type: array
+          description: Küçükten büyüğe
+          items: { $ref: '#/components/schemas/SubscriptionPlanOption' }
+    SubscriptionPlanSelection:
+      type: object
+      description: Plan seçimi
+      required: [planCode, billingCycle]
+      properties:
+        planCode: { type: string, description: Seçilen plan kodu, example: salon }
+        billingCycle: { $ref: '#/components/schemas/BillingCycle' }
     SubscriptionInvoiceStatus:
       type: string
       description: Fatura durumu (kesildi, ödendi, ödenemedi, iptal)

@@ -13,6 +13,12 @@ abstract class _$SubscriptionDetailCWProxy {
 
   SubscriptionDetail billingCycle(BillingCycle billingCycle);
 
+  SubscriptionDetail planSelected(bool? planSelected);
+
+  SubscriptionDetail planChangeable(bool? planChangeable);
+
+  SubscriptionDetail hasOpenInvoice(bool? hasOpenInvoice);
+
   SubscriptionDetail paymentMethod(SubscriptionPaymentMethod? paymentMethod);
 
   SubscriptionDetail trialEndsOn(DateTime? trialEndsOn);
@@ -51,6 +57,9 @@ abstract class _$SubscriptionDetailCWProxy {
     SubscriptionStatus status,
     PlanRef plan,
     BillingCycle billingCycle,
+    bool? planSelected,
+    bool? planChangeable,
+    bool? hasOpenInvoice,
     SubscriptionPaymentMethod? paymentMethod,
     DateTime? trialEndsOn,
     DateTime currentPeriodStart,
@@ -83,6 +92,18 @@ class _$SubscriptionDetailCWProxyImpl implements _$SubscriptionDetailCWProxy {
   @override
   SubscriptionDetail billingCycle(BillingCycle billingCycle) =>
       call(billingCycle: billingCycle);
+
+  @override
+  SubscriptionDetail planSelected(bool? planSelected) =>
+      call(planSelected: planSelected);
+
+  @override
+  SubscriptionDetail planChangeable(bool? planChangeable) =>
+      call(planChangeable: planChangeable);
+
+  @override
+  SubscriptionDetail hasOpenInvoice(bool? hasOpenInvoice) =>
+      call(hasOpenInvoice: hasOpenInvoice);
 
   @override
   SubscriptionDetail paymentMethod(SubscriptionPaymentMethod? paymentMethod) =>
@@ -147,6 +168,9 @@ class _$SubscriptionDetailCWProxyImpl implements _$SubscriptionDetailCWProxy {
     Object? status = const $CopyWithPlaceholder(),
     Object? plan = const $CopyWithPlaceholder(),
     Object? billingCycle = const $CopyWithPlaceholder(),
+    Object? planSelected = const $CopyWithPlaceholder(),
+    Object? planChangeable = const $CopyWithPlaceholder(),
+    Object? hasOpenInvoice = const $CopyWithPlaceholder(),
     Object? paymentMethod = const $CopyWithPlaceholder(),
     Object? trialEndsOn = const $CopyWithPlaceholder(),
     Object? currentPeriodStart = const $CopyWithPlaceholder(),
@@ -175,6 +199,18 @@ class _$SubscriptionDetailCWProxyImpl implements _$SubscriptionDetailCWProxy {
           ? _value.billingCycle
           // ignore: cast_nullable_to_non_nullable
           : billingCycle as BillingCycle,
+      planSelected: planSelected == const $CopyWithPlaceholder()
+          ? _value.planSelected
+          // ignore: cast_nullable_to_non_nullable
+          : planSelected as bool?,
+      planChangeable: planChangeable == const $CopyWithPlaceholder()
+          ? _value.planChangeable
+          // ignore: cast_nullable_to_non_nullable
+          : planChangeable as bool?,
+      hasOpenInvoice: hasOpenInvoice == const $CopyWithPlaceholder()
+          ? _value.hasOpenInvoice
+          // ignore: cast_nullable_to_non_nullable
+          : hasOpenInvoice as bool?,
       paymentMethod: paymentMethod == const $CopyWithPlaceholder()
           ? _value.paymentMethod
           // ignore: cast_nullable_to_non_nullable
@@ -292,6 +328,9 @@ SubscriptionDetail _$SubscriptionDetailFromJson(Map<String, dynamic> json) =>
             unknownValue: BillingCycle.unknownDefaultOpenApi,
           ),
         ),
+        planSelected: $checkedConvert('planSelected', (v) => v as bool?),
+        planChangeable: $checkedConvert('planChangeable', (v) => v as bool?),
+        hasOpenInvoice: $checkedConvert('hasOpenInvoice', (v) => v as bool?),
         paymentMethod: $checkedConvert(
           'paymentMethod',
           (v) => $enumDecodeNullable(
@@ -371,6 +410,9 @@ Map<String, dynamic> _$SubscriptionDetailToJson(
   'status': _$SubscriptionStatusEnumMap[instance.status]!,
   'plan': instance.plan.toJson(),
   'billingCycle': _$BillingCycleEnumMap[instance.billingCycle]!,
+  'planSelected': ?instance.planSelected,
+  'planChangeable': ?instance.planChangeable,
+  'hasOpenInvoice': ?instance.hasOpenInvoice,
   'paymentMethod': _$SubscriptionPaymentMethodEnumMap[instance.paymentMethod],
   'trialEndsOn': _$JsonConverterToJson<String, DateTime>(
     instance.trialEndsOn,
