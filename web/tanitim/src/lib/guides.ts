@@ -1,4 +1,11 @@
-import { Banknote, CalendarCheck, MessageSquare } from 'lucide-react';
+import {
+  Banknote,
+  CalendarCheck,
+  CalendarX2,
+  ClipboardList,
+  MessageSquare,
+  Tag,
+} from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
 /** Rehber yazısının liste, başlık ve arama bilgisi; gövdesi yazının kendi sayfasında (T-190). */
@@ -69,9 +76,62 @@ export const guides = {
     published: '2026-12-26',
     updated: '2026-12-26',
   },
+  sessions: {
+    slug: 'musteri-takip-formu',
+    name: 'Müşteri ve seans takip formu',
+    icon: ClipboardList,
+    summary:
+      'Paketli müşterinin kaç seansı kaldığını gösteren Excel şablonu ve imzalı seans formu.',
+    metaTitle: 'Müşteri ve seans takip formu: ücretsiz Excel şablonu · OMVILA',
+    metaDescription:
+      'Güzellik salonu, kuaför ve spa için ücretsiz müşteri ve seans takip formu. Kalan seansı ve ödemeyi hesaplayan Excel, imza yeri olan A4 çıktı.',
+    title: 'Müşteri ve seans takip formu: Excel ve çıktı',
+    lead: 'Güzellik salonu, kuaför ve spa için: kim hangi paketi aldı, kaç seans kullandı, ne kadar ödeme kaldı.',
+    answer:
+      'Seans takip formunda müşterinin adı, paketin adı, toplam seans, geçerlilik tarihi ve her seansın tarihi yazar. Kalan seansı elle silip yazmayın; yapılan seansları sayarak bulun. Hazır Excel şablonu bunu kendisi hesaplar.',
+    published: '2026-12-27',
+    updated: '2026-12-27',
+  },
+  prices: {
+    slug: 'kuafor-fiyat-listesi',
+    name: 'Kuaför ve berber fiyat listesi',
+    icon: Tag,
+    summary:
+      'A4 yazdırılan Excel fiyat listesi, hazır hizmet başlıkları ve tartışma çıkarmayan yazım.',
+    metaTitle: 'Kuaför ve berber fiyat listesi: ücretsiz şablon · OMVILA',
+    metaDescription:
+      'Kuaför, berber ve güzellik salonu için A4 yazdırılan ücretsiz Excel fiyat listesi şablonu. Hizmet adını net yazma ve fiyatı hesaplama örnekleriyle.',
+    title: 'Kuaför fiyat listesi: şablon ve doğru yazım',
+    lead: 'Kuaför, berber ve güzellik salonu için düzenlenebilir liste; hizmeti nasıl yazmalı, fiyatı neye göre belirlemeli.',
+    answer:
+      'İyi bir fiyat listesinde hizmetin adı, neyi kapsadığı, vergiler dâhil fiyatı ve fiyatın başladığı tarih yazar. Saç boyuna göre değişen işlemi tek satıra sıkıştırmayın, her boyu ayrı satır yapın. Hazır Excel şablonunu doldurup A4 yazdırabilirsiniz.',
+    published: '2026-12-27',
+    updated: '2026-12-27',
+  },
+  noShow: {
+    slug: 'randevuya-gelmeyen-musteri',
+    name: 'Randevuya gelmeyen müşteri',
+    icon: CalendarX2,
+    summary: 'Gelmeme oranınızı hesaplama, dört önlem ve gelmeyen müşteriye yazılacak mesajlar.',
+    metaTitle: 'Randevuya gelmeyen müşteri nasıl azaltılır? · OMVILA',
+    metaDescription:
+      'Salonda randevuya gelmeyen müşteriyi azaltmanın dört yolu: hatırlatma, haber vermeyi basit tutma, seçerek kapora ve bekleme listesi. Hazır mesajlarla.',
+    title: 'Randevuya gelmeyen müşteri nasıl azaltılır?',
+    lead: 'Boş kalan saat geri gelmez. Önce ne kadar kaybettiğinizi ölçün, sonra önlemleri sırayla deneyin.',
+    answer:
+      'Bir gün önce hatırlatma gönderin, iptal etmeyi tek mesajlık iş hâline getirin, sık gelmeyenden ve uzun işlemden kapora isteyin, boşalan saati bekleyen müşteriye teklif edin. Hangisinin işe yaradığını görmek için gelmeme oranınızı her ay yazın.',
+    published: '2026-12-27',
+    updated: '2026-12-27',
+  },
 } satisfies Record<string, Guide>;
 
 export const guideList: Guide[] = Object.values(guides);
+
+/** Yazı sonundaki "Diğer yazılar": listede sıradaki üç yazı, sondan başa döner. */
+export function nextGuides(guide: Guide): Guide[] {
+  const at = guideList.findIndex((other) => other.slug === guide.slug);
+  return [...guideList.slice(at + 1), ...guideList.slice(0, at)].slice(0, 3);
+}
 
 export function guidePath(guide: Guide): string {
   return `/rehber/${guide.slug}/`;

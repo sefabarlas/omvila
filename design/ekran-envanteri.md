@@ -458,6 +458,12 @@ Proje: `web/tanitim` · Klasör: `design/ekranlar/tanitim-sitesi/`
 | [RehberKaporaMobil](ekranlar/tanitim-sitesi/RehberKaporaMobil.png) | Rehber: Kuaförde kapora (mobil) | — | — | ✓ |
 | [RehberDefter](ekranlar/tanitim-sitesi/RehberDefter.png) | Rehber: Randevu defteri ve Excel şablonu (masaüstü) | — | — | ✓ |
 | [RehberDefterMobil](ekranlar/tanitim-sitesi/RehberDefterMobil.png) | Rehber: Randevu defteri ve Excel şablonu (mobil) | — | — | ✓ |
+| [RehberTakip](ekranlar/tanitim-sitesi/RehberTakip.png) | Rehber: Müşteri ve seans takip formu (masaüstü) | — | — | ✓ |
+| [RehberTakipMobil](ekranlar/tanitim-sitesi/RehberTakipMobil.png) | Rehber: Müşteri ve seans takip formu (mobil) | — | — | ✓ |
+| [RehberFiyat](ekranlar/tanitim-sitesi/RehberFiyat.png) | Rehber: Kuaför ve berber fiyat listesi (masaüstü) | — | — | ✓ |
+| [RehberFiyatMobil](ekranlar/tanitim-sitesi/RehberFiyatMobil.png) | Rehber: Kuaför ve berber fiyat listesi (mobil) | — | — | ✓ |
+| [RehberGelmeyen](ekranlar/tanitim-sitesi/RehberGelmeyen.png) | Rehber: Randevuya gelmeyen müşteri (masaüstü) | — | — | ✓ |
+| [RehberGelmeyenMobil](ekranlar/tanitim-sitesi/RehberGelmeyenMobil.png) | Rehber: Randevuya gelmeyen müşteri (mobil) | — | — | ✓ |
 | [Yakinda](ekranlar/tanitim-sitesi/Yakinda.png) | Yakında yayında (masaüstü) | — | publicCreateLaunchNotification | ✓ |
 | [YakindaMobil](ekranlar/tanitim-sitesi/YakindaMobil.png) | Yakında yayında (mobil) | — | publicCreateLaunchNotification | ✓ |
 | [YakindaTamam](ekranlar/tanitim-sitesi/YakindaTamam.png) | Yakında yayında, kayıt alındı (masaüstü) | — | publicCreateLaunchNotification | ✓ |

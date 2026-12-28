@@ -3,11 +3,14 @@ import path from 'node:path';
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import sitemap from '@/app/sitemap';
-import { guideList, guidePath } from '@/lib/guides';
+import { guideList, guidePath, guides, nextGuides } from '@/lib/guides';
 import DepositGuidePage from './kuafor-kapora-iadesi/page';
+import PriceListPage from './kuafor-fiyat-listesi/page';
+import SessionFormPage from './musteri-takip-formu/page';
 import GuidesPage from './page';
 import BookPage from './randevu-defteri-excel/page';
 import MessagesPage, { metadata } from './randevu-mesaji-ornekleri/page';
+import NoShowPage from './randevuya-gelmeyen-musteri/page';
 
 function jsonLd(container: HTMLElement): Record<string, unknown>[] {
   return [...container.querySelectorAll('script[type="application/ld+json"]')].map(
@@ -37,16 +40,31 @@ describe('rehber', () => {
     }
   });
 
-  it('mesaj örnekleri tek SMS’e sığar, WhatsApp anılmaz', () => {
-    const { container } = render(<MessagesPage />);
+  it('yazı sonunda sıradaki üç yazı görünür, sondan başa döner', () => {
+    expect(nextGuides(guides.messages).map((g) => g.slug)).toEqual(
+      guideList.slice(1, 4).map((g) => g.slug),
+    );
+    expect(nextGuides(guides.noShow).map((g) => g.slug)).toEqual(
+      guideList.slice(0, 3).map((g) => g.slug),
+    );
+  });
+
+  it.each([
+    ['mesaj örnekleri', MessagesPage, 11],
+    ['gelmeyen müşteri', NoShowPage, 4],
+  ])('%s: mesajlar tek SMS’e sığar, WhatsApp anılmaz', (_name, Page, count) => {
+    const { container } = render(<Page />);
     const buttons = screen.getAllByRole('button', { name: /metnini kopyala$/ });
-    expect(buttons).toHaveLength(11);
+    expect(buttons).toHaveLength(count);
     for (const button of buttons) {
       const text = button.parentElement?.nextElementSibling?.textContent ?? '';
       expect(text.length).toBeGreaterThan(0);
       expect(text.length, text).toBeLessThanOrEqual(150);
     }
     expect(container.textContent).not.toMatch(/WhatsApp|!/);
+  });
+
+  it('kanonik adres sayfanın kendi adresidir', () => {
     expect(metadata.alternates?.canonical).toMatch(/\/rehber\/randevu-mesaji-ornekleri\/$/);
   });
 
@@ -66,14 +84,18 @@ describe('rehber', () => {
     expect(await screen.findByRole('button', { name: 'Metni seçip kopyalayın' })).toBeTruthy();
   });
 
-  it('defter şablonu sitede durur ve üyeliksiz iner', () => {
-    render(<BookPage />);
+  it.each([
+    ['randevu defteri', BookPage, 'Örnek randevu defteri', 5],
+    ['seans takibi', SessionFormPage, 'Örnek paket takibi', 4],
+    ['fiyat listesi', PriceListPage, 'Belirsiz ve net hizmet adları', 6],
+  ])('%s şablonu sitede durur ve üyeliksiz iner', (_name, Page, table, rows) => {
+    render(<Page />);
     const link = screen.getByRole('link', { name: 'Şablonu indir' });
     const href = link.getAttribute('href') ?? '';
     expect(link.hasAttribute('download')).toBe(true);
     expect(existsSync(path.join(process.cwd(), 'public', href))).toBe(true);
-    const example = screen.getByRole('region', { name: 'Örnek randevu defteri' });
-    expect(within(example).getAllByRole('row')).toHaveLength(5);
+    const example = screen.getByRole('region', { name: table });
+    expect(within(example).getAllByRole('row')).toHaveLength(rows);
   });
 
   it('kapora yazısı resmî kaynakları ve hukuki notu gösterir; kartla ödeme anılmaz', () => {
