@@ -22,7 +22,7 @@ src/app/(site)/fiyatlar/ # BillingPlans (aylık/yıllık), Comparison (mobilde p
 src/components/        # üst menü (yapışkan; 900 px altında menü butonu), alt bilgi, logo, ekran görüntüsü, Motion; ortak bölümler (sections.module.css, Faq, TrialCta); guide/ rehber yazısı düzeni
 src/lib/               # pricing.ts, site.ts (ortam adresleri), metadata.ts (SEO), motion.ts, api.ts (üretilmiş istemci)
 public/rehber/         # rehberden indirilen dosyalar (Excel randevu defteri; scripts/randevu-defteri.py üretir)
-scripts/serve.mjs      # out/'u yerelde sunar (Lighthouse); üretimde Caddy (Dockerfile, Caddyfile)
+scripts/serve.mjs      # out/'u sunar (Lighthouse, CI'da Playwright); üretimde Caddy (Dockerfile, Caddyfile)
 ```
 
 ## Kurallar
@@ -65,7 +65,8 @@ pnpm --filter @omvila/tanitim dev          # http://localhost:3001
 pnpm --filter @omvila/tanitim build        # out/ statik çıktı
 pnpm --filter @omvila/tanitim test
 pnpm --filter @omvila/tanitim paylasim-gorseli   # Open Graph görseli (yerelde kurulu Chrome)
-pnpm --filter @omvila/tanitim e2e          # gezinme + ekran görüntüleri (e2e-results/ekranlar)
+pnpm --filter @omvila/tanitim e2e          # gezinme + ekran görüntüleri (e2e-results/ekranlar), next dev'e karşı
+pnpm --filter @omvila/tanitim e2e:derleme  # aynı testler üretim derlemesine karşı (CI böyle koşar; CSS sırası farklı olabilir)
 pnpm --filter @omvila/tanitim lighthouse   # önce build
 ```
 

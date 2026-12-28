@@ -2,7 +2,10 @@ import { defineConfig, devices } from '@playwright/test';
 
 // Tanıtım sitesi ekran görüntüleri ve gezinme (test-stratejisi.md). API yok; site statiktir.
 // Yerelde kurulu Chrome kullanılır (tarayıcı indirmeden); CI'da Playwright Chromium kurulur.
+// CI'da testler üretim derlemesine (out/) karşı koşar: CSS sırası `next dev`'den farklı olabilir. Yerelde hız için
+// `next dev`; derlemeye karşı koşmak için `pnpm e2e:derleme`.
 const ci = Boolean(process.env.CI);
+const againstBuild = ci || process.env.E2E_DERLEME === '1';
 const port = 3101;
 
 export default defineConfig({
@@ -23,11 +26,16 @@ export default defineConfig({
     trace: 'retain-on-failure',
   },
   webServer: {
-    command: `pnpm exec next dev --port ${String(port)}`,
+    command: againstBuild
+      ? 'pnpm build && pnpm start'
+      : `pnpm exec next dev --port ${String(port)}`,
     cwd: '..',
     port,
-    reuseExistingServer: !ci,
-    env: { NEXT_PUBLIC_PANEL_URL: 'https://salon.example.test' },
-    timeout: 120_000,
+    // Açık kalmış bir `next dev` derlemenin yerine geçmesin.
+    reuseExistingServer: !againstBuild,
+    env: { NEXT_PUBLIC_PANEL_URL: 'https://salon.example.test', PORT: String(port) },
+    // Derleme hatası günlükte görünsün.
+    stdout: againstBuild ? 'pipe' : 'ignore',
+    timeout: againstBuild ? 300_000 : 120_000,
   },
 });

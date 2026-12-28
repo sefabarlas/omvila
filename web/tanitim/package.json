@@ -13,7 +13,8 @@
     "lint": "eslint --max-warnings=0 src e2e scripts *.config.ts lighthouserc.cjs",
     "test": "vitest run",
     "lighthouse": "lhci autorun",
-    "e2e": "playwright test -c e2e/playwright.config.ts"
+    "e2e": "playwright test -c e2e/playwright.config.ts",
+    "e2e:derleme": "E2E_DERLEME=1 playwright test -c e2e/playwright.config.ts"
   },
   "dependencies": {
     "@omvila/api-client-ts": "workspace:*",
