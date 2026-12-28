@@ -57,7 +57,7 @@ void main() {
     });
   });
 
-  group('Hangi salon? (akış başlangıcı)', () {
+  group('Hangi işletme? (akış başlangıcı)', () {
     testWidgets('yükleniyor', (tester) async {
       await tester.pumpWidget(
         screenApp(
@@ -69,7 +69,7 @@ void main() {
       expect(find.byType(CircularProgressIndicator), findsOneWidget);
     });
 
-    testWidgets('salonlar ve paket rozeti', (tester) async {
+    testWidgets('işletmeler ve paket rozeti', (tester) async {
       await tester.pumpWidget(
         screenApp(
           const SalonSecimiEkrani(),
@@ -93,7 +93,7 @@ void main() {
         ),
       );
       await tester.pump();
-      expect(find.text('Hangi salon?'), findsOneWidget);
+      expect(find.text('Hangi işletme?'), findsOneWidget);
       expect(find.text('Kadıköy · son ziyaret 12 Kas'), findsOneWidget);
       expect(find.text('Fön paketi var'), findsOneWidget);
       expect(find.text('Spa Moda'), findsOneWidget);
@@ -102,7 +102,7 @@ void main() {
     testWidgets('boş', (tester) async {
       await tester.pumpWidget(screenApp(const SalonSecimiEkrani(), TestDeps()));
       await tester.pump();
-      expect(find.text('Henüz bir salonunuz yok'), findsOneWidget);
+      expect(find.text('Henüz bir işletme yok'), findsOneWidget);
       expect(find.text('Bağlantıyı yapıştır'), findsOneWidget);
     });
 
@@ -159,12 +159,12 @@ void main() {
       return screenAppWithRouter(router, TestDeps());
     }
 
-    testWidgets('salon QR kodu bağlantı adıyla döner', (tester) async {
+    testWidgets('işletme QR kodu bağlantı adıyla döner', (tester) async {
       await tester.pumpWidget(app());
       await tester.tap(find.text('aç'));
       await tester.pumpAndSettle();
       expect(
-        find.text('Salondaki QR kartı çerçeveye getirin.'),
+        find.text('İşletmedeki QR kartı çerçeveye getirin.'),
         findsOneWidget,
       );
       scan('https://omvila.com.tr/kuafor-defne');
@@ -172,13 +172,16 @@ void main() {
       expect(find.text('sonuc:kuafor-defne'), findsOneWidget);
     });
 
-    testWidgets('salon olmayan QR kodunda uyarı', (tester) async {
+    testWidgets('işletme olmayan QR kodunda uyarı', (tester) async {
       await tester.pumpWidget(app());
       await tester.tap(find.text('aç'));
       await tester.pumpAndSettle();
       scan('https://ornek.com/menu');
       await tester.pump();
-      expect(find.textContaining('bir salon bağlantısı değil'), findsOneWidget);
+      expect(
+        find.textContaining('bir işletme bağlantısı değil'),
+        findsOneWidget,
+      );
     });
   });
 
@@ -192,7 +195,7 @@ void main() {
       expect(find.text('Henüz paketiniz yok'), findsOneWidget);
       expect(
         find.text(
-          'Salonunuzdan bir seans paketi aldığınızda kalan seanslarınızı '
+          'Bir işletmeden seans paketi aldığınızda kalan seanslarınızı '
           've paketin bitiş gününü burada takip edersiniz.',
         ),
         findsOneWidget,

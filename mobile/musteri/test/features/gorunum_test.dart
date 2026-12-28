@@ -205,7 +205,7 @@ void main() {
     expect(bold.style?.fontWeight, FontWeight.w700);
   });
 
-  testWidgets('Durumlar #4: "Salonu ara" nötr dolgulu', (tester) async {
+  testWidgets('Durumlar #4: "İşletmeyi ara" nötr dolgulu', (tester) async {
     await tester.pumpWidget(
       screenApp(
         Scaffold(
@@ -216,7 +216,7 @@ void main() {
     );
     final button = tester.widget<ButtonStyleButton>(
       find.ancestor(
-        of: find.text('Salonu ara'),
+        of: find.text('İşletmeyi ara'),
         matching: find.byWidgetPredicate((w) => w is ButtonStyleButton),
       ),
     );
@@ -237,7 +237,7 @@ void main() {
       );
       await settle(tester);
       expect(tester.takeException(), isNull);
-      final amount = tester.getRect(find.textContaining('salonda'));
+      final amount = tester.getRect(find.textContaining('yerinde'));
       final action = tester.getRect(find.text('Takvime ekle'));
       if (scale < 1.2) {
         expect((amount.center.dy - action.center.dy).abs(), lessThan(4));

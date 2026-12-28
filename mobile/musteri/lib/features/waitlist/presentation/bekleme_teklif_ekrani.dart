@@ -219,7 +219,7 @@ class _BeklemeTeklifEkraniState extends ConsumerState<BeklemeTeklifEkrani> {
       body = const _Kapali(
         ikon: LucideIcons.userRoundX,
         baslik: 'Bekleme listesinden çıktınız',
-        aciklama: 'Bu salon için size bekleme listesi mesajı gelmeyecek.',
+        aciklama: 'Bu işletme için size bekleme listesi mesajı gelmeyecek.',
       );
       bottom = _Eylemler(birincil: ('Başka saat seç', () => _otherTime(offer)));
     } else if (offer.status == WaitlistOfferStatus.accepted) {
@@ -295,7 +295,7 @@ class _Teklif extends StatelessWidget {
     final minutes = o.items.fold<int>(0, (s, i) => s + i.durationMinutes);
     final deposit = o.depositAmount;
     final rows = [
-      ('Salon', o.brand.name),
+      ('İşletme', o.brand.name),
       ('Tarih', teklifZamani(o)),
       (
         'Hizmet',
@@ -305,7 +305,7 @@ class _Teklif extends StatelessWidget {
       if (staff.isNotEmpty) ('Kişi', staff.join(', ')),
       if (deposit != null)
         ('Kapora (havale ile)', formatMoney(deposit.amountMinor)),
-      ('Salonda ödenecek', formatMoney(o.amountDue.amountMinor)),
+      ('Yerinde ödenecek', formatMoney(o.amountDue.amountMinor)),
     ];
     final ink = r.metinTers;
     final name = o.customerFirstName;
@@ -414,7 +414,7 @@ class _Teklif extends StatelessWidget {
             if ((o.requiresApproval ?? false) && deposit != null)
               'Randevu kapora havalesinden sonra kesinleşir.'
             else if (o.requiresApproval ?? false)
-              'Randevu salon onayından sonra kesinleşir.',
+              'Randevu işletme onayından sonra kesinleşir.',
             _listeNotu,
           ].join(' '),
           style: OmvilaYazi.ikincil.copyWith(color: r.metinIkincil),
@@ -450,7 +450,7 @@ class _Doldu extends StatelessWidget {
       ),
       TeklifKapandi.withdrawn => (
         'Bu teklif geri alındı',
-        '$when saatini salon başka bir düzenleme için geri aldı.',
+        '$when saatini işletme başka bir düzenleme için geri aldı.',
       ),
     };
     return _Kapali(

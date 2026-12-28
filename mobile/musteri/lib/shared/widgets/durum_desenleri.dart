@@ -87,8 +87,8 @@ class BaglantiGecersizKarti extends StatelessWidget {
         baslik: randevu ? 'Bu randevu bulunamadı' : 'Bu bağlantı geçersiz',
         aciklama: randevu
             ? 'Bağlantının süresi dolmuş ya da randevu iptal edilmiş olabilir.'
-            : 'Bağlantı yanlış yazılmış ya da salon bağlantısını değiştirmiş '
-                  'olabilir. Güncel bağlantıyı salondan isteyebilirsiniz.',
+            : 'Bağlantı yanlış yazılmış ya da işletme bağlantısını değiştirmiş '
+                  'olabilir. Güncel bağlantıyı işletmeden isteyebilirsiniz.',
         eylemEtiketi: 'Randevularıma git',
         onEylem: onHome,
       ),
@@ -130,7 +130,7 @@ class DurumKutusu extends StatelessWidget {
   /// Ton.
   final DurumTonu ton;
 
-  /// Alt eylem ("Salonu ara").
+  /// Alt eylem ("İşletmeyi ara").
   final Widget? eylem;
 
   @override
@@ -214,7 +214,7 @@ bool isBookingDisabled(Object? error) =>
     error is ApiProblem && error.code == ErrorCode.bookingDisabled.value;
 
 /// "Kuaför Defne şu an online randevu almıyor." (Durumlar.png): şube telefonu
-/// biliniyorsa "Salonu ara".
+/// biliniyorsa "İşletmeyi ara".
 class OnlineRandevuKapaliKutusu extends StatelessWidget {
   /// Kutu.
   const new({required this.salonAdi, this.onAra, super.key});
@@ -222,7 +222,7 @@ class OnlineRandevuKapaliKutusu extends StatelessWidget {
   /// "Kuaför Defne".
   final String salonAdi;
 
-  /// "Salonu ara"; telefon yoksa null.
+  /// "İşletmeyi ara"; telefon yoksa null.
   final VoidCallback? onAra;
 
   @override
@@ -233,13 +233,13 @@ class OnlineRandevuKapaliKutusu extends StatelessWidget {
       ikon: LucideIcons.calendarOff,
       ton: DurumTonu.uyari,
       baslik: '$salonAdi şu an online randevu almıyor.',
-      aciklama: 'Randevu için salonu arayabilirsiniz.',
+      aciklama: 'Randevu için işletmeyi arayabilirsiniz.',
       eylem: call == null
           ? null
           : FilledButton.icon(
               onPressed: call,
               icon: const Icon(LucideIcons.phone, size: 18),
-              label: const Text('Salonu ara'),
+              label: const Text('İşletmeyi ara'),
               style: FilledButton.styleFrom(
                 // İkincil buton: nötr dolgu (T-115 (1)).
                 backgroundColor: r.zeminIkincil,

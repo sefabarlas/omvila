@@ -69,11 +69,11 @@ String hizmetAdlari(List<String> names) => switch (names.length) {
         '${names.last.toLowerCase()}',
 };
 
-/// Yöntem: "Havale", "Nakit", "Kartla, salonda" (salonun kendi POS'u;
+/// Yöntem: "Havale", "Nakit", "Kartla, yerinde" (salonun kendi POS'u;
 /// uygulamada kart formu yok).
 String yontemMetni(PaymentMethod method) => switch (method) {
   PaymentMethod.cash => 'Nakit',
-  PaymentMethod.card => 'Kartla, salonda',
+  PaymentMethod.card => 'Kartla, yerinde',
   PaymentMethod.transfer => 'Havale',
   PaymentMethod.packageRedemption => 'Paketten',
   PaymentMethod.loyaltyReward => 'Hediye',
@@ -100,8 +100,8 @@ class OdemelerimEkrani extends ConsumerWidget {
       baslik: 'Ödemelerim',
       aciklama: empty
           ? null
-          : "Uygulamadan ödeme alınmaz. Kaporalar salonun IBAN'ına "
-                'havaleyle, diğer ödemeler salonda yapılır; burada '
+          : "Uygulamadan ödeme alınmaz. Kaporalar işletmenin IBAN'ına "
+                'havaleyle, diğer ödemeler yerinde yapılır; burada '
                 'kayıtlarını görürsünüz.',
       onRefresh: () => ref.refresh(paymentsProvider.future),
       children: switch (list) {
@@ -110,7 +110,7 @@ class OdemelerimEkrani extends ConsumerWidget {
             ikon: LucideIcons.receipt,
             baslik: 'Ödeme kaydı yok',
             aciklama:
-                'Kaporalı bir randevu aldığınızda havale bilgisi ve salonun '
+                'Kaporalı bir randevu aldığınızda havale bilgisi ve işletmenin '
                 'onayı burada görünür. Uygulamadan ödeme alınmaz.',
           ),
         ],
@@ -267,13 +267,13 @@ class OdemeSatiri extends StatelessWidget {
     switch (p.status) {
       case MePaymentStatus.refunded || MePaymentStatus.partiallyRefunded:
         return EtiketCipi(
-          'Salon iade etti',
+          'İşletme iade etti',
           zemin: r.zeminIkincil,
           renk: r.metinIkincil,
         );
       case MePaymentStatus.awaitingConfirmation:
         return EtiketCipi(
-          'Salon onayı bekleniyor',
+          'İşletme onayı bekleniyor',
           zemin: r.durumKaporaZemin,
           renk: r.durumKaporaMetin,
         );

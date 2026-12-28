@@ -27,8 +27,8 @@ String? kalanSure(DateTime dueUtc, Clock clock) {
 }
 
 /// Kaporayı havale ile gönderin (YRHavale, Dilim 4): geri sayım, dört
-/// kopyalanabilir alan, "Havaleyi yaptım, salona bildir". Bildirimden sonra
-/// "Salon onayı bekleniyor" (S-03); "onaylandı" yalnız salon onaylayınca.
+/// kopyalanabilir alan, "Havaleyi yaptım, işletmeye bildir". Bildirimden sonra
+/// "İşletme onayı bekleniyor" (S-03); "onaylandı" yalnız salon onaylayınca.
 class HavaleEkrani extends ConsumerStatefulWidget {
   /// Ekran; [yeni] randevu az önce oluşturuldu.
   const new({required this.id, this.yeni = false, super.key});
@@ -80,7 +80,7 @@ class _HavaleEkraniState extends ConsumerState<HavaleEkrani> {
 
       tazele(ref, widget.id);
       messenger.showSnackBar(
-        const SnackBar(content: Text('Havaleniz salona bildirildi.')),
+        const SnackBar(content: Text('Havaleniz işletmeye bildirildi.')),
       );
       _done();
     } on ApiProblem catch (e) {
@@ -136,7 +136,7 @@ class _HavaleEkraniState extends ConsumerState<HavaleEkrani> {
                   children: [
                     if (!reported)
                       OmvilaButon(
-                        etiket: 'Havaleyi yaptım, salona bildir',
+                        etiket: 'Havaleyi yaptım, işletmeye bildir',
                         boyut: OmvilaButonBoyutu.lg,
                         tamGenislik: true,
                         yukleniyor: _sending,
@@ -224,13 +224,13 @@ class _HavaleEkraniState extends ConsumerState<HavaleEkrani> {
         EkranBasligi(
           ikincil: true,
           reported
-              ? 'Havaleniz salona bildirildi'
+              ? 'Havaleniz işletmeye bildirildi'
               : 'Kaporayı havale ile gönderin',
           aciklama: reported
-              ? 'Salon havaleyi görünce onaylar, size $mesaj gelir. Bu '
+              ? 'İşletme havaleyi görünce onaylar, size $mesaj gelir. Bu '
                     'arada bilgileri yeniden kopyalayabilirsiniz.'
               : 'Kendi bankanızdan aşağıdaki hesaba gönderin. Açıklamaya '
-                    'kodu yazmayı unutmayın; salon havalenizi bu kodla '
+                    'kodu yazmayı unutmayın; işletme havalenizi bu kodla '
                     'eşleştirir.',
         ),
         const SizedBox(height: OmvilaBosluk.bosluk4),
@@ -266,7 +266,7 @@ class _HavaleEkraniState extends ConsumerState<HavaleEkrani> {
         const SizedBox(height: OmvilaBosluk.bosluk4),
         BilgiKutusu(
           metin:
-              'Salon havaleyi görünce onaylar, size $mesaj gelir. Süre '
+              'İşletme havaleyi görünce onaylar, size $mesaj gelir. Süre '
               'içinde gelmezse randevu otomatik iptal olur ve saat '
               'başkasına açılır.',
         ),

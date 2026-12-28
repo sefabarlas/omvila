@@ -11,19 +11,19 @@ const Map<ErrorCode, String> errorMessages = {
   ErrorCode.unauthorized: 'Oturumunuz kapandı. Yeniden giriş yapın.',
   ErrorCode.tokenExpired: 'Oturumunuzun süresi doldu. Yeniden giriş yapın.',
   ErrorCode.forbidden: 'Bu sayfayı görme yetkiniz yok.',
-  ErrorCode.bookingDisabled: 'Online randevu kapalı. Salonu arayın.',
+  ErrorCode.bookingDisabled: 'Online randevu kapalı. İşletmeyi arayın.',
   ErrorCode.subscriptionReadOnly:
       'Aboneliğiniz salt okunur. Değişiklik yapmak için ödemeyi tamamlayın.',
   ErrorCode.brandSuspended:
       'Hesabınız askıda. Bilgi için işletme sahibi OMVILA ile iletişime '
       'geçebilir.',
-  ErrorCode.customerBlocked: 'Randevu için salonu arayın.',
+  ErrorCode.customerBlocked: 'Randevu için işletmeyi arayın.',
   ErrorCode.notFound: 'Aradığınız kayıt bulunamadı.',
   ErrorCode.accessCodeInvalid: 'Bu randevu bulunamadı.',
   ErrorCode.slotTaken: 'Bu saat az önce doldu. Başka bir saat seçin.',
   ErrorCode.invalidStateTransition:
       'Kayıt bu arada değişti. Sayfayı yenileyip tekrar deneyin.',
-  ErrorCode.cutoffPassed: 'Değişiklik süresi geçti. Salonu arayın.',
+  ErrorCode.cutoffPassed: 'Değişiklik süresi geçti. İşletmeyi arayın.',
   ErrorCode.holdExpired: 'Bu saatin süresi doldu.',
   ErrorCode.alreadyReviewed: 'Bu randevuyu zaten değerlendirdiniz.',
   ErrorCode.phoneAlreadyExists: 'Bu numara zaten kayıtlı.',

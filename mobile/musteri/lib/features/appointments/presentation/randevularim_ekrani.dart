@@ -204,10 +204,10 @@ class _RandevuKartiSatiri extends ConsumerWidget {
       sure: formatDuration(sureDakika(a.startUtc, a.endUtc)),
       durum: status,
       tutar: a.amountDue.amountMinor > 0
-          ? '${formatMoney(a.amountDue.amountMinor)} salonda'
+          ? '${formatMoney(a.amountDue.amountMinor)} yerinde'
           : null,
       not: status == RandevuDurumu.onayBekliyor
-          ? 'Salon onaylayınca haber vereceğiz'
+          ? 'İşletme onaylayınca haber vereceğiz'
           : null,
     );
   }
@@ -221,8 +221,8 @@ class IlkSalonKarti extends StatelessWidget {
     required this.onPaste,
     this.baslik = 'İlk randevunuzu alın',
     this.aciklama =
-        'Randevu almak için salonunuzun bağlantısını açın ya da '
-        'salondaki QR kodu okutun.',
+        'Randevu almak için işletmenin bağlantısını açın ya da '
+        'işletmedeki QR kodu okutun.',
     super.key,
   });
 
@@ -316,7 +316,7 @@ class NasilCalisir extends StatelessWidget {
   const new({super.key});
 
   static const _adimlar = [
-    ('Salonun bağlantısı', 'SMS, Instagram ya da masadaki QR kart.'),
+    ('İşletmenin bağlantısı', 'SMS, Instagram ya da masadaki QR kart.'),
     ('Saat seçin', 'Hizmet, kişi ve boş saat; telefonla onay.'),
     ('Hepsi burada', 'Randevular, hatırlatmalar ve paketler.'),
   ];
@@ -444,7 +444,7 @@ class YaklasanYok extends StatelessWidget {
                 const SizedBox(height: OmvilaBosluk.bosluk1),
                 Text(
                   last == null
-                      ? 'Salonunuzdan ilk randevunuzu alın.'
+                      ? 'Bir işletmeden ilk randevunuzu alın.'
                       : 'Son randevunuz ${bulunma(lastDate!)} '
                             '${bulunmaGecmis(last.brand.name)}.',
                   textAlign: TextAlign.center,

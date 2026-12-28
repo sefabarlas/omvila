@@ -244,7 +244,9 @@ void main() {
       expect(find.text('Bekleme listesine katılın'), findsOneWidget);
     });
 
-    testWidgets('online randevu kapalıysa "Salonu ara" kutusu', (tester) async {
+    testWidgets('online randevu kapalıysa "İşletmeyi ara" kutusu', (
+      tester,
+    ) async {
       await open(
         tester,
         deps(

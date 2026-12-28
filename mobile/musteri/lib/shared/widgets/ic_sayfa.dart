@@ -149,7 +149,7 @@ class GrupKarti extends StatelessWidget {
   }
 }
 
-/// Küçük durum çipi ("Az kaldı", "Bitti", "Salon onayı bekleniyor").
+/// Küçük durum çipi ("Az kaldı", "Bitti", "İşletme onayı bekleniyor").
 class EtiketCipi extends StatelessWidget {
   /// Çip.
   const new(this.metin, {required this.zemin, required this.renk, super.key});

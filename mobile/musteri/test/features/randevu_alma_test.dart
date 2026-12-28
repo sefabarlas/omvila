@@ -111,8 +111,8 @@ void main() {
     expect(s.durationMinutes, 75);
   });
 
-  group('Hangi salon? (YRSalon)', () {
-    testWidgets('salon seçilince akış başlar, hizmet adımı açılır', (
+  group('Hangi işletme? (YRSalon)', () {
+    testWidgets('işletme seçilince akış başlar, hizmet adımı açılır', (
       tester,
     ) async {
       await _pump(
@@ -130,7 +130,7 @@ void main() {
       expect(draft.branchName, 'Kadıköy');
     });
 
-    testWidgets('online randevu kapalı salon seçilemez', (tester) async {
+    testWidgets('online randevu kapalı işletme seçilemez', (tester) async {
       final closed = MeBrand(
         id: 'b',
         name: 'Spa Moda',
@@ -150,7 +150,7 @@ void main() {
         brands: FakeBrandsRepository(brands: [closed]),
       );
       expect(
-        find.text('Online randevu kapalı · Salonu arayın'),
+        find.text('Online randevu kapalı · İşletmeyi arayın'),
         findsOneWidget,
       );
       await tester.tap(find.text('Spa Moda'));
@@ -315,11 +315,11 @@ void main() {
         find.text('Saç ve renk uzmanı · son randevunuz onunla'),
         findsOneWidget,
       );
-      expect(find.text('Kurucu'), findsOneWidget, reason: 'başka salonun');
+      expect(find.text('Kurucu'), findsOneWidget, reason: 'başka işletmenin');
       expect(find.textContaining('son randevunuz'), findsOneWidget);
     });
 
-    testWidgets('Salonlarım okunamazsa ipucu yok, liste yine açılır', (
+    testWidgets('İşletmelerim okunamazsa ipucu yok, liste yine açılır', (
       tester,
     ) async {
       await _pump(
@@ -644,7 +644,7 @@ void main() {
       await tester.tap(find.text('Randevuyu oluştur'));
       await tester.pumpAndSettle();
       expect(
-        find.text('Online randevu kapalı. Salonu arayın.'),
+        find.text('Online randevu kapalı. İşletmeyi arayın.'),
         findsOneWidget,
       );
     });

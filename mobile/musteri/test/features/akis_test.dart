@@ -27,7 +27,7 @@ Future<void> _tap(WidgetTester tester, String text) async {
 
 void main() {
   testWidgets(
-    'yeni randevu: salon → hizmet → kişi → saat → onay → kapora → başarı',
+    'yeni randevu: işletme → hizmet → kişi → saat → onay → kapora → başarı',
     (tester) async {
       final appointments = FakeAppointmentsRepository(
         home: doluHome,
@@ -56,7 +56,7 @@ void main() {
       );
 
       await _tap(tester, 'Yeni randevu al');
-      expect(find.text('Hangi salon?'), findsOneWidget);
+      expect(find.text('Hangi işletme?'), findsOneWidget);
       await _tap(tester, 'Kuaför Defne');
       expect(find.text('Hizmet seçin'), findsOneWidget);
       await _tap(tester, 'Saç kesimi');
@@ -77,9 +77,9 @@ void main() {
         status: DisplayStatus.depositPending,
         deposit: kapora(DepositStatus.customerReported),
       );
-      await _tap(tester, 'Havaleyi yaptım, salona bildir');
+      await _tap(tester, 'Havaleyi yaptım, işletmeye bildir');
       expect(appointments.reported, ['yeni-1']);
-      expect(find.text('Havaleniz salona bildirildi'), findsOneWidget);
+      expect(find.text('Havaleniz işletmeye bildirildi'), findsOneWidget);
       expect(find.text('Randevunuz onaylandı'), findsNothing);
       await _tap(tester, 'Randevularıma dön');
       expect(find.text('Merhaba Merve'), findsOneWidget);

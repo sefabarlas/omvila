@@ -11,9 +11,9 @@ String iptalEdilecekBaslik(int count) =>
     '$count yaklaşan randevunuz iptal edilecek.';
 
 /// Uyarı kutusunun son cümlesi.
-const iptalEdilecekNot = 'Salonlara iptal bildirimi gider.';
+const iptalEdilecekNot = 'İşletmelere iptal bildirimi gider.';
 
-/// "Silinenler" ve "Salonlarda kalanlar" maddeleri: (başlık, açıklama).
+/// "Silinenler" ve "İşletmelerde kalanlar" maddeleri: (başlık, açıklama).
 const silinenler = [
   ('Profiliniz', 'Ad, telefon, doğum yılı ve izinleriniz.'),
   (
@@ -25,14 +25,14 @@ const silinenler = [
 /// Salonlarda adınız gizlenmiş olarak kalan kayıtlar.
 const kalanKayitlar = (
   'Geçmiş randevu ve ödeme kayıtları',
-  'Salonlar yasal yükümlülükleri için bu kayıtları adınız gizlenmiş olarak '
+  'İşletmeler yasal yükümlülükleri için bu kayıtları adınız gizlenmiş olarak '
       'saklayabilir.',
 );
 
 /// Kullanılabilir paketi olana.
 const kalanPaketler = (
   'Kalan paket seansları',
-  'Salondaki paketiniz kullanılamaz hale gelir. Önce salonla görüşmenizi '
+  'İşletmedeki paketiniz kullanılamaz hale gelir. Önce işletmeyle görüşmenizi '
       'öneririz.',
 );
 

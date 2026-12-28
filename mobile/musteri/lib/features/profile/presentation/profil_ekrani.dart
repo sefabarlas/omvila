@@ -14,7 +14,7 @@ import 'package:omvila_musteri/shared/widgets/durum_desenleri.dart';
 import 'package:omvila_musteri/shared/widgets/ic_sayfa.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
-/// Profil sekmesi (Profil): ad ve telefon, yatay "Salonlarım" (dokununca
+/// Profil sekmesi (Profil): ad ve telefon, yatay "İşletmelerim" (dokununca
 /// randevu alma), menü (Profil bilgilerim, Ödemelerim, İzinlerim, Tema, Yardım
 /// ve iletişim) ve "Çıkış yap".
 class ProfilEkrani extends ConsumerWidget {
@@ -119,7 +119,7 @@ class _Salonlarim extends ConsumerWidget {
         Semantics(
           header: true,
           child: Text(
-            'Salonlarım',
+            'İşletmelerim',
             style: OmvilaYazi.baslik3.copyWith(
               color: r.metin,
               fontWeight: FontWeight.w800,
@@ -138,8 +138,8 @@ class _Salonlarim extends ConsumerWidget {
                   horizontal: OmvilaBosluk.bosluk4,
                 ),
                 child: Text(
-                  'Kayıtlı salonunuz yok. Salonun bağlantısını açın ya da '
-                  'salondaki QR kodu okutun.',
+                  'Kayıtlı işletme yok. İşletmenin bağlantısını açın ya da '
+                  'işletmedeki QR kodu okutun.',
                   style: OmvilaYazi.ikincil.copyWith(color: r.metinIkincil),
                 ),
               ),
@@ -158,7 +158,7 @@ class _Salonlarim extends ConsumerWidget {
                   horizontal: OmvilaBosluk.bosluk4,
                 ),
                 child: Text(
-                  'Salonlarınız yüklenemedi.',
+                  'İşletmelerim yüklenemedi.',
                   style: OmvilaYazi.ikincil.copyWith(color: r.metinIkincil),
                 ),
               ),
@@ -169,7 +169,7 @@ class _Salonlarim extends ConsumerWidget {
         if (items.isNotEmpty) ...[
           const SizedBox(height: OmvilaBosluk.bosluk2),
           Text(
-            'Bir salona dokunun, tekrar randevu alın.',
+            'Bir işletmeye dokunun, tekrar randevu alın.',
             style: OmvilaYazi.ikincil.copyWith(color: r.metinIkincil),
           ),
         ],
@@ -270,7 +270,7 @@ class _Menu extends ConsumerWidget {
         MenuSatiri(
           ikon: LucideIcons.receipt,
           baslik: 'Ödemelerim',
-          altBaslik: 'Kapora ve salon ödemeleri',
+          altBaslik: 'Kapora ve işletme ödemeleri',
           onTap: () => context.push(Routes.odemeler),
         ),
         MenuSatiri(
@@ -500,9 +500,9 @@ class YardimSayfasi extends ConsumerWidget {
             const SizedBox(height: OmvilaBosluk.bosluk2),
             Text(
               'Randevu, kapora ve paketlerle ilgili sorularınız için '
-              'randevu aldığınız salonla görüşün; salonun telefonu randevu '
-              'ayrıntısında yer alır. Telefon numaranızı değiştirmek veya '
-              'uygulamayla ilgili bir sorun bildirmek için bize yazın.',
+              'randevu aldığınız işletmeyle görüşün; işletmenin '
+              'telefonu randevu ayrıntısında yer alır. Telefon numaranızı değiştirmek '
+              'veya uygulamayla ilgili bir sorun bildirmek için bize yazın.',
               style: OmvilaYazi.govde.copyWith(color: r.metinIkincil),
             ),
             const SizedBox(height: OmvilaBosluk.bosluk5),

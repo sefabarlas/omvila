@@ -67,7 +67,7 @@ class PaketlerEkrani extends ConsumerWidget {
         const SizedBox(height: OmvilaBosluk.bosluk3),
       ],
       const _BilgiKarti(
-        'Paketler salondan satın alınır. Bir seans kullandığınızda burada '
+        'Paketler işletmeden satın alınır. Bir seans kullandığınızda burada '
         'otomatik düşer.',
       ),
       if (finished.isNotEmpty) ...[
@@ -100,12 +100,12 @@ const _bosDurum = <Widget>[
     ikon: LucideIcons.package,
     baslik: 'Henüz paketiniz yok',
     aciklama:
-        'Salonunuzdan bir seans paketi aldığınızda kalan seanslarınızı '
+        'Bir işletmeden seans paketi aldığınızda kalan seanslarınızı '
         've paketin bitiş gününü burada takip edersiniz.',
   ),
   _BilgiKarti(
-    'Paketler uygulamadan satılmaz; salonda satın alınır ve hesabınıza '
-    'salon tarafından eklenir.',
+    'Paketler uygulamadan satılmaz; işletmede satın alınır ve hesabınıza '
+    'işletme tarafından eklenir.',
   ),
 ];
 
