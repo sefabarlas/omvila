@@ -172,6 +172,7 @@ jobs:
         env:
           NEXT_TELEMETRY_DISABLED: '1'
         run: pnpm --filter @omvila/rezervasyon e2e
+      # Üretim derlemesine karşı koşar; siteyi Playwright derler ve sunar (web/tanitim/e2e/playwright.config.ts).
       - name: Uçtan uca testler (tanıtım sitesi)
         if: env.RUN == 'true' && always()
         env:
