@@ -8,19 +8,16 @@ Formüllerin sonucu da yazılır: indirilen dosya Excel'in korumalı görünüm�
 açılır. Sağlık bilgisi yazılacak alan (not sütunu dahil) bilerek yoktur (ürün kuralı 4).
 """
 
-import re
 from datetime import date, datetime, time
-from pathlib import Path
-from zipfile import ZIP_DEFLATED, ZipFile
 
 import xlsxwriter
 
-OUT = Path(__file__).resolve().parent.parent / "public/rehber/omvila-randevu-defteri.xlsx"
+from sablon_ortak import CLASH, LINE, OUT_DIR, PETROL, PETROL_SOFT, mark_empty_results
+
+OUT = OUT_DIR / "omvila-randevu-defteri.xlsx"
 ROWS = 1500
 SERVICE_ROWS = 60
 STAFF_ROWS = 20
-# Marka renkleri (packages/design-tokens): Excel dosyası CSS değişkeni okuyamaz.
-PETROL, PETROL_SOFT, LINE, CLASH = "#0B3B37", "#EFF8F6", "#E9E9E4", "#F9D9CF"
 
 STATUSES = ["Onay bekliyor", "Onaylandı", "Geldi", "Tamamlandı", "Gelmedi", "İptal"]
 # Süreler kurulumdaki hazır listeden örnek; ücret boş, salon yazar.
@@ -46,17 +43,6 @@ HELP = [
     "6. Haftada bir dosyanın kopyasını alın ve dosyayı parolayla koruyun.",
     "Hastalık, alerji, hamilelik gibi sağlık bilgilerini bu dosyaya yazmayın.",
 ]
-
-
-def mark_empty_results() -> None:
-    """Boş formül sonucunu metin olarak işaretler; yoksa telefon önizlemesi "0" ve "00:00" yazar."""
-    with ZipFile(OUT) as source:
-        parts = [(info, source.read(info)) for info in source.infolist()]
-    with ZipFile(OUT, "w", ZIP_DEFLATED) as target:
-        for info, data in parts:
-            if info.filename.startswith("xl/worksheets/"):
-                data = re.sub(rb'(<c r="[A-Z]+\d+"(?: s="\d+")?)(><f>[^<]*</f><v></v>)', rb'\1 t="str"\2', data)
-            target.writestr(info, data, ZIP_DEFLATED)
 
 
 def main() -> None:
@@ -179,7 +165,7 @@ def main() -> None:
     guide.write(len(HELP) + 3, 0, "Bu şablonu OMVILA hazırladı. Güncel sürümü ve kullanım yazısı: omvila.com.tr/rehber/randevu-defteri-excel", note)
 
     book.close()
-    mark_empty_results()
+    mark_empty_results(OUT)
 
 
 if __name__ == "__main__":

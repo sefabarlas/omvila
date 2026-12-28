@@ -2,7 +2,7 @@ import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { cx } from '@/lib/cx';
-import { guideList } from '@/lib/guides';
+import { nextGuides } from '@/lib/guides';
 import type { Guide } from '@/lib/guides';
 import { versionText } from '@/lib/legal';
 import { article, guideBreadcrumb } from '@/lib/structured-data';
@@ -115,7 +115,7 @@ export function GuideArticle({
       <Faq items={questions} className={styles.faq} />
       <section className={cx(ui.container, sections.section)}>
         <h2 className={sections.title}>Diğer yazılar</h2>
-        <GuideCards guides={guideList.filter((other) => other.slug !== guide.slug)} level={3} />
+        <GuideCards guides={nextGuides(guide)} level={3} />
       </section>
       <TrialCta />
     </>

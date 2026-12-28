@@ -1,12 +1,10 @@
-import { Download } from 'lucide-react';
 import type { FaqItem } from '@/components/Faq';
 import { GuideArticle } from '@/components/guide/GuideArticle';
 import type { GuideSection } from '@/components/guide/GuideArticle';
+import { GuideDownload } from '@/components/guide/GuideDownload';
 import styles from '@/components/guide/guide.module.css';
 import { GuideTable } from '@/components/guide/GuideTable';
 import { Screenshot } from '@/components/Screenshot';
-import ui from '@/components/ui.module.css';
-import { cx } from '@/lib/cx';
 import { guides } from '@/lib/guides';
 import { guideMetadata } from '@/lib/metadata';
 
@@ -131,18 +129,7 @@ export default function AppointmentBookPage() {
   return (
     <GuideArticle
       guide={guide}
-      intro={
-        <div className={styles.download}>
-          <div>
-            <p className={styles.downloadTitle}>Randevu defteri şablonu 2027</p>
-            <p className={styles.downloadNote}>Excel dosyası (.xlsx) · Üyelik gerekmez</p>
-          </div>
-          <a href={templateFile} download className={cx(ui.button, ui.large, ui.primary)}>
-            <Download size={18} aria-hidden />
-            Şablonu indir
-          </a>
-        </div>
-      }
+      intro={<GuideDownload title="Randevu defteri şablonu 2027" file={templateFile} />}
       content={content}
       product={{
         title: 'Defterinizdeki müşterileri OMVILA’ya taşıyın',
