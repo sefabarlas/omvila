@@ -36,6 +36,28 @@ public sealed class ServiceTemplateTests(PostgresFixture db) : IAsyncLifetime
         (await _api.GetAsync("/api/v1/manage/industries/kuafor/service-templates", _token)).Status.ShouldBe(404);
     }
 
+    // Kural: dilim-14 kabul kriteri 2; içerik docs/urun/hazir-hizmet-listeleri.md ile birebir (ürün sahibi onayı 29.12.2026).
+    [Fact]
+    public async Task NewIndustryLists_MatchApprovedDocument()
+    {
+        var document = await File.ReadAllTextAsync(Path.Combine(RepoRoot(), "docs", "urun", "hazir-hizmet-listeleri.md"), TestContext.Current.CancellationToken);
+
+        foreach (var code in new[] { "tattoo", "pet_grooming", "personal_training", "tutoring", "photography", "consulting" })
+        {
+            var section = document.Split($"(`{code}`)", 2)[1].Split("\n## ", 2)[0];
+            var expected = section.Split('\n').Where(line => line.StartsWith("| ", StringComparison.Ordinal)).Skip(1)
+                .Select(line => string.Join('|', line.Trim('|', ' ').Split('|', StringSplitOptions.TrimEntries))).ToList();
+
+            var list = await _api.GetAsync($"/api/v1/manage/industries/{code}/service-templates", _token);
+
+            list.Status.ShouldBe(200, code);
+            expected.ShouldNotBeEmpty();
+            list.Body.GetProperty("items").EnumerateArray()
+                .Select(t => $"{t.GetProperty("categoryName").GetString()}|{t.GetProperty("name").GetString()}|{t.GetProperty("defaultDurationMinutes").GetInt32()}")
+                .ShouldBe(expected, code);
+        }
+    }
+
     [Fact]
     public async Task SixTemplates_CreateCategoriesAndServices_AssignedToOwner()
     {
@@ -88,4 +110,15 @@ public sealed class ServiceTemplateTests(PostgresFixture db) : IAsyncLifetime
     private Task<ManageApi.Response> PostAsync(object body) =>
         _api.SendAsync(HttpMethod.Post, "/api/v1/manage/services/from-templates", body, _token,
             new Dictionary<string, string>(StringComparer.Ordinal) { ["Idempotency-Key"] = $"0193a8f0-0000-7000-8000-{++_requests:D12}" });
+
+    private static string RepoRoot()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "contracts", "openapi.yaml")))
+        {
+            dir = dir.Parent;
+        }
+
+        return dir?.FullName ?? throw new InvalidOperationException("Depo kökü bulunamadı.");
+    }
 }
