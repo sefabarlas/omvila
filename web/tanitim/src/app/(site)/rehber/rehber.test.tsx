@@ -109,6 +109,16 @@ describe('rehber', () => {
     expect(container.textContent).not.toMatch(/kredi kartı|kartla|WhatsApp/i);
   });
 
+  it('fiyat listesi yazısı resmî kaynakları ve hukuki notu gösterir', () => {
+    render(<PriceListPage />);
+    const sources = screen.getAllByRole('link', { name: /Resmî Gazete/ });
+    expect(sources).toHaveLength(2);
+    for (const link of sources) {
+      expect(link.getAttribute('href')).toMatch(/^https:\/\/www\.resmigazete\.gov\.tr\//);
+    }
+    expect(screen.getByText(/hukuki danışmanlık yerine geçmez/)).toBeTruthy();
+  });
+
   it('yapılandırılmış veri sayfada görünen başlık ve tarihle aynı', () => {
     const { container } = render(<BookPage />);
     const data = jsonLd(container);

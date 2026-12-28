@@ -127,6 +127,30 @@ const content: GuideSection[] = [
       </ul>
     ),
   },
+  {
+    // Fiyat Etiketi Yönetmeliği md. 5 ve 8; anlamı değişirse hukukçuya yeniden sorulur (H-10).
+    id: 'asmak',
+    title: 'Fiyat listesi asmak zorunlu mu',
+    body: (
+      <>
+        <p>
+          Evet. Fiyat Etiketi Yönetmeliği hizmet veren işyerlerini de kapsar. Liste, işyerinde
+          müşterinin görüp okuyabileceği yerde durmalıdır. Kapı önüne ve masalara liste koyma kuralı
+          ise yeme içme işletmeleri içindir.
+        </p>
+        <p>Yönetmeliğe göre hizmet listesinde üç bilgi bulunur:</p>
+        <ul>
+          <li>Hizmetin ayırıcı özelliği</li>
+          <li>Tüm vergiler dâhil fiyatı</li>
+          <li>Bu fiyatın uygulanmaya başladığı tarih</li>
+        </ul>
+        <p>
+          Listedeki fiyatın dışında başka bir ad altında ücret alıyorsanız onu da listeye yazmanız
+          gerekir.
+        </p>
+      </>
+    ),
+  },
 ];
 
 const questions: FaqItem[] = [
@@ -146,7 +170,7 @@ const questions: FaqItem[] = [
   },
 ];
 
-/** RehberFiyat.png. "Fiyat listesi asmak zorunlu mu" bölümü hukukçu teyidini bekler (H-10). */
+/** RehberFiyat.png. */
 export default function PriceListPage() {
   return (
     <GuideArticle
@@ -162,6 +186,19 @@ export default function PriceListPage() {
         title: 'Fiyat listeniz randevu sayfanızda da dursun',
         text: 'Hizmeti, süresini ve fiyatını OMVILA’ya bir kez girersiniz. Müşteri randevu alırken aynı fiyatı görür, takvim süreyi kendisi ayırır. Fiyatı değiştirdiğinizde sayfa da değişir.',
         link: { href: '/#ozellikler', label: 'Özellikleri görün' },
+      }}
+      sources={{
+        links: [
+          {
+            href: 'https://www.resmigazete.gov.tr/eskiler/2014/06/20140628-2.htm',
+            label: 'Fiyat Etiketi Yönetmeliği, madde 5 (Resmî Gazete, 28.06.2014)',
+          },
+          {
+            href: 'https://www.resmigazete.gov.tr/eskiler/2025/10/20251011-6.htm',
+            label: 'Yönetmelik değişikliği, madde 8 (Resmî Gazete, 11.10.2025)',
+          },
+        ],
+        note: 'Bu yazı genel bilgi verir, hukuki danışmanlık yerine geçmez.',
       }}
       questions={questions}
     />
