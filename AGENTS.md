@@ -31,6 +31,7 @@ Tam liste ve ses-tonu: [`docs/urun/urun-kurallari.md`](docs/urun/urun-kurallari.
 | `packages/omvila_ui/` | Flutter ortak widget'lar ve tema | [packages/omvila_ui/AGENTS.md](packages/omvila_ui/AGENTS.md) |
 | `design/` | Tasarım ekran görüntüleri ve tasarım sistemleri (salt okunur referans) | [design/README.md](design/README.md) |
 | `docs/` | Ürün, alan modeli, mimari, standartlar, dilimler | aşağıda |
+| `docs/pazarlama/` | Reels, gönderi, sunum ve satış metni kaynakları; bitmiş dosyalar ve salon bilgisi Drive'da | [docs/pazarlama/AGENTS.md](docs/pazarlama/AGENTS.md) |
 
 ## 3. Hangi belgeyi ne zaman okursunuz
 | Durum | Okuyun |
