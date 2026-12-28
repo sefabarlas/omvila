@@ -194,6 +194,24 @@ public sealed class SignupTests(PostgresFixture db) : IAsyncLifetime
         owner.GetProperty("fullName").GetString().ShouldBe("Çağrı Öztürk-Şahin");
     }
 
+    // Kural: dilim-14 kabul kriteri 1 (kayıtta altı yeni türden biri seçilir, marka o türle oluşur).
+    [Theory]
+    [InlineData("tattoo")]
+    [InlineData("pet_grooming")]
+    [InlineData("personal_training")]
+    [InlineData("tutoring")]
+    [InlineData("photography")]
+    [InlineData("consulting")]
+    public async Task Signup_WithNewIndustry_CreatesBrandOfThatIndustry(string industryCode)
+    {
+        using var client = Client("web");
+
+        var result = await SignupAsync(client, Body(await SignupTokenAsync(client), industryCode: industryCode));
+
+        result.Status.ShouldBe(201);
+        (await ScalarAsync<string>("SELECT industry_code FROM tenancy.brands")).ShouldBe(industryCode);
+    }
+
     // Kural: T-130 (3). Üyeliği olmayan var olan kullanıcı (ör. platform kullanıcısı, T-128) kayıt olursa yazdığı ad
     // görünen adı olur.
     [Fact]
@@ -241,15 +259,16 @@ public sealed class SignupTests(PostgresFixture db) : IAsyncLifetime
         (await SignupAsync(client, Body(await SignupTokenAsync(client)), idempotencyKey: null)).Status.ShouldBe(400);
     }
 
-    private static object Body(string token, string businessName = "Kuaför Defne", string? ownerFullName = "Defne Kaya") => new
-    {
-        signupToken = token,
-        businessName,
-        industryCode = "hair_salon",
-        ownerFullName,
-        acceptedTerms = true,
-        privacyNoticeVersion = "2026-11-01",
-    };
+    private static object Body(string token, string businessName = "Kuaför Defne", string? ownerFullName = "Defne Kaya",
+        string industryCode = "hair_salon") => new
+        {
+            signupToken = token,
+            businessName,
+            industryCode,
+            ownerFullName,
+            acceptedTerms = true,
+            privacyNoticeVersion = "2026-11-01",
+        };
 
     private HttpClient Client(string clientType)
     {

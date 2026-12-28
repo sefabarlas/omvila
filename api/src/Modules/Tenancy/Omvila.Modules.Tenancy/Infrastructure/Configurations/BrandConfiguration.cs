@@ -12,7 +12,9 @@ internal sealed class BrandConfiguration : IEntityTypeConfiguration<Brand>
         {
             table.HasCheckConstraint("ck_brands_status", "status IN ('Onboarding', 'Active', 'Suspended', 'Archived')");
             table.HasCheckConstraint(
-                "ck_brands_industry_code", "industry_code IN ('barber', 'hair_salon', 'beauty', 'spa', 'nail', 'dietitian', 'other')");
+                "ck_brands_industry_code",
+                "industry_code IN ('barber', 'hair_salon', 'beauty', 'spa', 'nail', 'dietitian', 'tattoo', 'pet_grooming', "
+                + "'personal_training', 'tutoring', 'photography', 'consulting', 'other')");
             table.HasCheckConstraint("ck_brands_slug", "slug ~ '^[a-z0-9-]{3,60}$'");
         });
         builder.HasKey(x => x.Id);

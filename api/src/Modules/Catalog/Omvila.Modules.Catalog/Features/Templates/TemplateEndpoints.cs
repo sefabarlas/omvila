@@ -23,10 +23,6 @@ namespace Omvila.Modules.Catalog.Features.Templates;
 /// </summary>
 internal static class TemplateEndpoints
 {
-    // Sözleşme IndustryCode.
-    private static readonly HashSet<string> IndustryCodes =
-        new(["barber", "hair_salon", "beauty", "spa", "nail", "dietitian", "other"], StringComparer.Ordinal);
-
     // TemplatePlanner ile aynı karşılaştırma: kategori adı Türkçe kurallarla büyük/küçük harf duyarsız.
     private static readonly StringComparer TurkishIgnoreCase = StringComparer.Create(System.Globalization.CultureInfo.GetCultureInfo("tr-TR"), ignoreCase: true);
 
@@ -41,7 +37,7 @@ internal static class TemplateEndpoints
 
     private static async Task<IResult> ListAsync(string industryCode, CatalogDbContext db, CancellationToken ct)
     {
-        if (!IndustryCodes.Contains(industryCode))
+        if (!IndustryNames.Codes.Contains(industryCode))
         {
             return Error.NotFound().ToProblem();
         }

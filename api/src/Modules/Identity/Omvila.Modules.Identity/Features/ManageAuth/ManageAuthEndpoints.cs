@@ -10,6 +10,7 @@ using Omvila.Infrastructure.Http;
 using Omvila.Infrastructure.Security;
 using Omvila.Modules.Identity.Domain;
 using Omvila.Modules.Identity.Security;
+using Omvila.Modules.Tenancy.Contracts;
 using Omvila.SharedKernel;
 
 namespace Omvila.Modules.Identity.Features.ManageAuth;
@@ -157,7 +158,7 @@ internal static partial class ManageAuthEndpoints
         {
             errors["industryCode"] = ["required"];
         }
-        else if (!IndustryCodes.Contains(body.IndustryCode))
+        else if (!IndustryNames.Codes.Contains(body.IndustryCode))
         {
             errors["industryCode"] = ["invalid_format"];
         }
@@ -243,10 +244,6 @@ internal static partial class ManageAuthEndpoints
         RefreshTokenCookie.Manage.Append(response, token);
         return null;
     }
-
-    // Sözleşme IndustryCode.
-    private static readonly HashSet<string> IndustryCodes =
-        new(["barber", "hair_salon", "beauty", "spa", "nail", "dietitian", "other"], StringComparer.Ordinal);
 
     [GeneratedRegex(@"^\d{6}$", RegexOptions.CultureInvariant, matchTimeoutMilliseconds: 100)]
     private static partial Regex SixDigits();
