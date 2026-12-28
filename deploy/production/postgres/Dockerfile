@@ -1,7 +1,7 @@
 # Canlı PostgreSQL: resmî imaj + WAL-G (sürekli WAL arşivi ve günlük tam yedek; docs/mimari/canli-ortam.md § 5).
 # Hem taban imaj hem WAL-G ikilisi sabit: imaj özetle, ikili yayımlanan sha256 ile doğrulanır.
 # WAL-G yükseltmesi: sürümü ve özeti (…tar.gz.sha256 dosyasından) birlikte değiştirin; sonra yedek ve geri yükleme denenir.
-FROM postgres:17.12@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9
+FROM postgres:17.12@sha256:00bac32e99d4924150fa2a55aa5ae7ef0cea493b04f9484af55219ca20152a57
 
 # Taban imajda kök sertifikalar yok; WAL-G nesne deposuna HTTPS ile bağlanır ve sertifikayı doğrulamalıdır.
 RUN apt-get update \
