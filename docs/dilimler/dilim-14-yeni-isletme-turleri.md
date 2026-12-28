@@ -47,6 +47,15 @@ Tasarım önce güncellenir ([tasarim-akisi.md](../standartlar/tasarim-akisi.md)
 
 Her ekranın açık ve koyu hâli vardır.
 
+### Tasarım durumu (28 Aralık 2026, onay bekliyor)
+- **Güncellendi:** salon paneli (Kayit, AyarlarIsletme), OMVILA İşletme (Kayit, IsletmeBilgileri), rezervasyon sayfası ve müşteri uygulaması; açık ve koyu.
+- **On üç tür çip olarak kalır.** Yeni bileşen ya da ekran gerekmez; form kayar, alttaki buton sabit durur.
+- **Müşteriye "işletmeniz" denmez** (kendi işletmesi sanılır). "Salonunuzun bağlantısı" → "işletmenin bağlantısı", "Henüz bir salonunuz yok" → "Henüz bir işletme yok".
+- **"Yerinde" yalnız ödeme yeri içindir** ("Yerinde ödenecek", "350 ₺ yerinde"); paket "işletmede kullanılır".
+- **Açık:** randevu kartındaki "Salon onaylayınca haber vereceğiz" tasarım sistemi bileşeninin (`AppointmentTicket`) içindedir; ürün sahibi onayı ve ayrı PR ister.
+- **Açık:** Bildirim ve dağıtım tuvali (SMS, push, e-posta metinleri) hazırdır, henüz yayımlanmadı. Mağaza görselleri kapsam dışıdır.
+- **Açık:** altı tanıtım sayfası.
+
 ## Sözleşme ve veri
 - Yeni uç yok. `IndustryCode`'a altı değer eklenir.
 - `tenancy.brands` tablosundaki `ck_brands_industry_code` kısıtı genişler; kayıt değişmez, veri silinmez.
