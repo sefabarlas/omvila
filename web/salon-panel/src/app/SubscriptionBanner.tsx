@@ -28,6 +28,8 @@ interface SubscriptionBannerProps {
   canPay: boolean;
   /** Ayarlar → Abonelik ve fatura: deneme şeridi her gün görünür, ödeme sayfasına giden buton yoktur. */
   onSubscriptionPage?: boolean;
+  /** Abonelik sayfasında: salon planını henüz seçmedi (T-192). */
+  planMissing?: boolean;
 }
 
 /**
@@ -41,6 +43,7 @@ export function SubscriptionBanner({
   manages,
   canPay,
   onSubscriptionPage = false,
+  planMissing = false,
 }: SubscriptionBannerProps) {
   const clock = useClock();
   const { channels } = useSession();
@@ -81,7 +84,7 @@ export function SubscriptionBanner({
           }
         >
           {onSubscriptionPage
-            ? 'Havale ile ödeyin; ödeme eşleşince abonelik deneme bitince kesintisiz devam eder. Ödeme yapılmazsa hatırlatma süresi başlar, sonra panel salt okunur olur ve online randevu kapanır.'
+            ? `${planMissing ? 'Planınızı seçip havale' : 'Havale'} ile ödeyin; ödeme eşleşince abonelik deneme bitince kesintisiz devam eder. Ödeme yapılmazsa hatırlatma süresi başlar, sonra panel salt okunur olur ve online randevu kapanır.`
             : null}
         </Banner>
       );

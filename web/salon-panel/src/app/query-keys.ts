@@ -102,6 +102,7 @@ export const queryKeys = {
   /** OMVILA aboneliği (manageGetSubscription); önek ['subscription'] faturaları da kapsar. */
   subscription: () => ['subscription'] as const,
   invoices: () => ['subscription', 'invoices'] as const,
+  subscriptionPlans: () => ['subscription', 'plans'] as const,
   /** Ürünler (C3; şube stoğu); önek ['products'] liste, ayrıntı ve sayım sorgularını kapsar. */
   products: (branchId: string, filter: string, q: string) =>
     ['products', 'list', branchId, filter, q] as const,

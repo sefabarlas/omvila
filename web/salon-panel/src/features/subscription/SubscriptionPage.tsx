@@ -15,15 +15,24 @@ import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import { FileText, ReceiptText, Upload } from 'lucide-react';
 import { useState } from 'react';
 import { useApi } from '@/app/api-context';
-import { defaultTimeZone } from '@/app/config';
+import { defaultTimeZone, supportEmail } from '@/app/config';
 import { SubscriptionBanner } from '@/app/SubscriptionBanner';
 import { downloadFile } from '@/shared/download';
 import settingsStyles from '@/features/settings/Settings.module.css';
 import { SettingsLayout } from '@/features/settings/SettingsLayout';
-import { fetchInvoicePdf, invoicesQuery, subscriptionQuery } from './api';
+import { fetchInvoicePdf, invoicesQuery, subscriptionPlansQuery, subscriptionQuery } from './api';
 import type { SubscriptionDetail, SubscriptionInvoice } from './api';
-import { branchDetail, invoicePeriod, invoiceStatus, planDetail, staffDetail } from './labels';
+import {
+  branchDetail,
+  cycle,
+  invoicePeriod,
+  invoiceStatus,
+  planDetail,
+  planMissing,
+  staffDetail,
+} from './labels';
 import { NotifyTransferModal } from './NotifyTransferForm';
+import { PlanSelectModal } from './PlanSelectModal';
 import styles from './Subscription.module.css';
 import { TransferDetails } from './TransferDetails';
 
@@ -48,15 +57,23 @@ export function SubscriptionPage() {
           actions={<Button onClick={() => void query.refetch()}>Tekrar dene</Button>}
         />
       ) : (
-        <SubscriptionContent detail={query.data} />
+        <SubscriptionContent detail={query.data} onRefresh={() => void query.refetch()} />
       )}
     </SettingsLayout>
   );
 }
 
-function SubscriptionContent({ detail }: { detail: SubscriptionDetail }) {
+function SubscriptionContent({
+  detail,
+  onRefresh,
+}: {
+  detail: SubscriptionDetail;
+  onRefresh: () => void;
+}) {
   const [notifying, setNotifying] = useState(false);
-  const staffSub = staffDetail(detail.staff);
+  const missing = planMissing(detail);
+  // Plan seçilmediyse deneme planının sınırları salonun sınırı gibi yazılmaz (T-192).
+  const staffSub = missing ? 'etkin personel' : staffDetail(detail.staff);
   const pending = detail.pendingNotice;
 
   return (
@@ -67,13 +84,19 @@ function SubscriptionContent({ detail }: { detail: SubscriptionDetail }) {
         manages
         canPay
         onSubscriptionPage
+        planMissing={missing}
       />
       <div className={styles.cards}>
-        <BentoBlock label="Plan" value={detail.plan.name} sub={planDetail(detail)} tone="marka" />
+        <BentoBlock
+          label="Plan"
+          value={missing ? 'Seçilmedi' : detail.plan.name}
+          sub={planDetail(detail)}
+          tone="marka"
+        />
         <BentoBlock
           label="Şube"
           value={String(detail.branches.count)}
-          sub={branchDetail(detail.branches)}
+          sub={missing ? 'etkin şube' : branchDetail(detail.branches)}
         />
         <BentoBlock
           label="Personel"
@@ -81,6 +104,7 @@ function SubscriptionContent({ detail }: { detail: SubscriptionDetail }) {
           {...(staffSub ? { sub: staffSub } : {})}
         />
       </div>
+      <PlanCard detail={detail} onRefresh={onRefresh} />
       <InvoicesCard />
       <section className={settingsStyles.card} aria-labelledby="havale-ile-ode">
         <div className={settingsStyles.cardHead}>
@@ -88,17 +112,23 @@ function SubscriptionContent({ detail }: { detail: SubscriptionDetail }) {
             Havale / EFT ile öde
           </h2>
         </div>
-        <TransferDetails
-          account={detail.omvilaBankAccount}
-          transferCode={detail.transferCode}
-          amount={detail.amountDue}
-        />
+        {missing && !pending ? (
+          <p className={settingsStyles.cardText}>
+            Önce planınızı seçin; ödeyeceğiniz tutar ve havale bilgisi burada görünür.
+          </p>
+        ) : (
+          <TransferDetails
+            account={detail.omvilaBankAccount}
+            transferCode={detail.transferCode}
+            amount={detail.amountDue}
+          />
+        )}
         {pending ? (
           <p className={styles.pending} role="status">
             <Badge tone="bilgi">Eşleştirme bekliyor</Badge>
             {`Havale ${formatDate(toBranchDate(new Date(pending.notifiedUtc), defaultTimeZone), 'dayMonth')} tarihinde bildirildi; ekibimiz banka hareketiyle eşleştirince aboneliğiniz etkinleşir.`}
           </p>
-        ) : detail.omvilaBankAccount ? (
+        ) : !missing && detail.omvilaBankAccount ? (
           <>
             <p className={settingsStyles.cardText}>
               Açıklamaya kodu yazmayı unutmayın. Gönderdiyseniz bildirin; ekibimiz banka hareketiyle
@@ -124,6 +154,82 @@ function SubscriptionContent({ detail }: { detail: SubscriptionDetail }) {
         }}
       />
     </>
+  );
+}
+
+/**
+ * Plan kartı (AyarlarAbonelikPlanYok, AyarlarAbonelikPlanSecili, AyarlarAbonelik; T-192): ilk ödemeye kadar salon planını
+ * seçer veya değiştirir; sonrasında değişikliği OMVILA ekibi yapar. Sunucu planChangeable vermiyorsa kart görünmez.
+ */
+function PlanCard({ detail, onRefresh }: { detail: SubscriptionDetail; onRefresh: () => void }) {
+  const api = useApi();
+  const [selecting, setSelecting] = useState(false);
+  const missing = planMissing(detail);
+  const plans = useQuery({
+    ...subscriptionPlansQuery(api),
+    enabled: detail.planChangeable === true && !missing,
+  });
+  if (detail.planChangeable === undefined || detail.status === 'Cancelled') {
+    return null;
+  }
+
+  const waiting = detail.pendingNotice !== null;
+  const plan = plans.data?.items.find((item) => item.code === detail.plan.code);
+  const price = detail.billingCycle === 'Yearly' ? plan?.yearlyPrice : plan?.monthlyPrice;
+  const priceText = price
+    ? `${detail.billingCycle === 'Yearly' ? 'Yılda' : 'Ayda'} ${formatMoney(price)} + KDV. `
+    : '';
+  const invoiceText = detail.hasOpenInvoice
+    ? 'Kesilmiş faturanız değişmez; yeni plan sonraki faturadan uygulanır. '
+    : '';
+  const text = missing
+    ? detail.status === 'Trialing'
+      ? 'Plan seçmezseniz fatura kesilmez; deneme bitince hatırlatma süresi başlar, sonra panel salt okunur olur ve online randevu kapanır.'
+      : 'Henüz fatura kesilmedi. Planınızı seçince faturanız kesilir; havale ile ödeyebilirsiniz.'
+    : waiting
+      ? 'Havaleniz eşleştirilirken plan değiştirilemez.'
+      : detail.planChangeable
+        ? `${priceText}${invoiceText}İlk ödemenize kadar planınızı değiştirebilirsiniz.`
+        : 'Plan değişikliğini OMVILA ekibi yapar.';
+
+  return (
+    <section className={settingsStyles.card} aria-labelledby="plan-karti">
+      <div className={styles.planCard}>
+        <div className={styles.planCardText}>
+          <h2 id="plan-karti" className={settingsStyles.cardTitle}>
+            {missing ? 'Plan seçin' : 'Planınız'}
+          </h2>
+          {missing ? null : (
+            <p className={styles.planCardName}>
+              {`${detail.plan.name} · ${cycle[detail.billingCycle]}`}
+            </p>
+          )}
+          <p className={settingsStyles.cardText}>{text}</p>
+        </div>
+        {detail.planChangeable ? (
+          <Button
+            variant={missing ? 'primary' : 'secondary'}
+            onClick={() => {
+              setSelecting(true);
+            }}
+          >
+            {missing ? 'Plan seç' : 'Planı değiştir'}
+          </Button>
+        ) : waiting ? null : (
+          <a className={styles.contact} href={`mailto:${supportEmail}`}>
+            OMVILA&apos;ya yaz
+          </a>
+        )}
+      </div>
+      <PlanSelectModal
+        open={selecting}
+        detail={detail}
+        onClose={() => {
+          setSelecting(false);
+        }}
+        onRefresh={onRefresh}
+      />
+    </section>
   );
 }
 
