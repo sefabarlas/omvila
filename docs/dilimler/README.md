@@ -17,6 +17,7 @@ Her dilim, uçtan uca çalışan ve gösterilebilen bir parçadır: sözleşme +
 | 11 | [Ürün satışı ve stok (C3)](dilim-11-urun-satisi-stok.md) | api, salon-panel | Uygulandı ([karşılaştırma kaydı](dilim-11-tasarim-karsilastirma.md)); tasarım ve varsayımlar (T-175) onaylandı (12 Aralık 2026); tamamlandı, ürün sahibi demosu yapıldı (19 Aralık 2026, test sunucusu) |
 | 12 | [Platform panelinde marka takibi](dilim-12-marka-takibi.md) | api, platform-panel | Uygulandı ([karşılaştırma kaydı](dilim-12-tasarim-karsilastirma.md)); tasarım ürün sahibince onaylandı (24 Aralık 2026); ürün sahibi demosu bekliyor, canlıya dağıtım 26 Aralık 2026'dan sonra |
 | 13 | [Markayı askıya alma](dilim-13-marka-askiya-alma.md) | api, platform-panel, salon-panel, isletme | Uygulandı ([karşılaştırma kaydı](dilim-13-tasarim-karsilastirma.md)); kapsam, kararlar ve tasarımlar onaylandı (24 Aralık 2026, T-189); canlıda (26 Aralık 2026); tamamlandı (ürün sahibi kapattı, 27 Aralık 2026; demo yapılmadı) |
+| 14 | [Yeni işletme türleri, ilk dalga (E1)](dilim-14-yeni-isletme-turleri.md) | contracts, api, salon-panel, isletme, rezervasyon, musteri, tanitim | Başladı: kapsam ve kararlar onaylandı (28 Aralık 2026); tasarım bekliyor |
 
 ## Bir dilime başlarken (ajan)
 1. Dilim belgesini, ilgili ekranları (`design/ekran-envanteri.md`) ve açık soruları okuyun.
