@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>OMVILA · Satış görüşmesi kâğıdı</title>
+<!-- İç kullanım: salona verilmez. Kaynak: web/tanitim content/pricing.json ve site.json (fiyat, süre), salon-sunumu/sunum.html (sözler).
+     1 Şubat 2027'de kampanya biter (T-188): "30 gün, 400 SMS" → "14 gün, 200 SMS", son tarih cümlesi kalkar.
+     PDF: docs/pazarlama/satis-gorusmesi/pdf-uret.sh -->
+<link rel="stylesheet" href="../../../packages/design-tokens/dist/fonts.css">
+<link rel="stylesheet" href="../../../packages/design-tokens/dist/marka.css">
+<style>
+  @page { size: 210mm 297mm; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: var(--yazi-aile-sans); color: var(--metin); background: var(--zemin); font-size: 12.5px; line-height: 18px; }
+  .sayfa { width: 210mm; height: 297mm; overflow: hidden; padding: 11mm 14mm 9mm; display: flex; flex-direction: column; gap: 4.2mm; }
+  header { display: flex; justify-content: space-between; align-items: center; }
+  header img { height: 26px; }
+  header span, footer { color: var(--metin-ikincil); font-size: 11px; }
+  h1 { font-size: 25px; line-height: 30px; letter-spacing: -0.02em; }
+  h2 { font-size: 15px; line-height: 20px; margin-bottom: 6px; color: var(--metin-marka); }
+  .soru { background: var(--zemin-marka); color: var(--metin-ters); border-radius: var(--kose-lg); padding: 13px 18px; }
+  .soru b { display: block; font-size: 18px; line-height: 25px; }
+  .soru p { margin-top: 4px; }
+  ol { list-style: none; display: grid; gap: 5px; }
+  ol li { display: grid; grid-template-columns: 64px 1fr; gap: 10px; }
+  ol span { font-weight: 700; color: var(--metin-marka); }
+  dl { display: grid; grid-template-columns: 46mm 1fr; border-bottom: 1px solid var(--cizgi); }
+  dt, dd { padding: 6px 0; border-top: 1px solid var(--cizgi); }
+  dt { font-weight: 700; padding-right: 10px; }
+  .iki { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .kutu { background: var(--zemin-ikincil); border-radius: var(--kose-lg); padding: 11px 15px; }
+  ul { padding-left: 15px; }
+  footer { margin-top: auto; }
+</style>
+</head>
+<body>
+<main class="sayfa">
+  <header><img src="../../../packages/design-tokens/assets/logos/omvila-logo-yatay.svg" alt="OMVILA"><span>İç kullanım · salona verilmez</span></header>
+  <h1>Satış görüşmesi: 10 dakika, tek kâğıt</h1>
+
+  <section class="soru">
+    <b>“Geçen hafta kaç müşteriniz gelmedi?”</b>
+    <p>Önce bunu sorun, cevabı bekleyin. Sonra: “Bir işlem ortalama kaç lira?” İkisini çarpıp söyleyin. Görüşmenin geri kalanı bu rakamın üstüne kurulur. Kayıp azsa zorlamayın; “Randevuyu gece kim yazıyor?” diye sorun.</p>
+  </section>
+
+  <section>
+    <h2>5 dakikalık demo</h2>
+    <ol>
+      <li><span>Önceden</span><div>Deneme hesabınızda uydurma isimlerle üç personel, birkaç randevu ve dolu bir gün hazır olsun. O günün bekleme listesine kendi numaranızı yazın. Gerçek müşteri bilgisi göstermeyin.</div></li>
+      <li><span>1. dk</span><div><strong>Müşteri gözü.</strong> Salon sahibi kendi telefonuyla QR kodunuzu okutsun, hizmet ve saat seçsin. Uygulama indirmediğini kendisi görür.</div></li>
+      <li><span>2. dk</span><div><strong>SMS.</strong> Doğrulama kodu ve randevu mesajı kendi telefonuna gelsin. “Bir gün ve iki saat önce de hatırlatma gider.”</div></li>
+      <li><span>3. dk</span><div><strong>Takvim.</strong> Az önceki randevuyu takvimde gösterin, sürükleyip başka saate taşıyın.</div></li>
+      <li><span>4. dk</span><div><strong>Kapora.</strong> “Yalnız daha önce gelmeyenlerden” ayarını açın. Para doğrudan salonun IBAN’ına gelir, OMVILA komisyon almaz.</div></li>
+      <li><span>5. dk</span><div><strong>Boşalan saat.</strong> Bir randevuyu iptal edin, bekleme listesindeki numaranıza gelen teklifi gösterin. Burada durun ve soru bekleyin.</div></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>İtirazlar ve cevaplar</h2>
+    <dl>
+      <dt>“Defter bana yetiyor.”</dt><dd>“Defter yazar ama hatırlatmaz. Gelmeyen müşteriyi defter aramaz.” Defteri bırakmasını istemeyin: iki hafta yan yana kullansın.</dd>
+      <dt>“Müşterim kullanmaz.”</dt><dd>“Müşterinizin bir şey öğrenmesi gerekmez: bağlantıya basar, saat seçer. Telefonla arayanı siz yazarsınız, hatırlatma ona da gider.”</dd>
+      <dt>“Pahalı.”</dt><dd>Baştaki rakama dönün: “Ayda kaç boş saat bu parayı çıkarır?” Tek çalışana 549 ₺, 10 personele kadar 1.290 ₺ (aylık, KDV hariç). SMS ayrıdır: ayda 300 randevu yaklaşık 900 SMS, 1.000’lik paket 349 ₺ + KDV.</dd>
+      <dt>“Müşteriden kapora isteyemem.”</dt><dd>“İstemek zorunda değilsiniz, kapalı da kalır. Ya da yalnız daha önce gelmeyenden istersiniz.”</dd>
+      <dt>“Müşterilerimi başkasına gösterir misiniz?”</dt><dd>“Hayır. OMVILA’da salon arama yoktur, müşteriye başka işletme önerilmez. Listenizi dışa aktarabilirsiniz.”</dd>
+      <dt>“Şimdi vaktim yok.”</dt><dd>“Telefon numaranızla kaydı birlikte açalım, hizmetleri akşam eklersiniz.” Olmazsa gün ve saat alın.</dd>
+    </dl>
+  </section>
+
+  <section class="iki">
+    <div class="kutu">
+      <h2>Kapanış</h2>
+      <p>“31 Ocak’a kadar kaydolana 30 gün ücretsiz, 400 SMS hediye. Kart istemiyoruz. Şimdi açalım mı?”</p>
+      <p style="margin-top:5px">Yanından ayrılmadan: kayıt açıldı, bağlantı Instagram profiline kondu. Üç gün sonra arayın: “İlk online randevu geldi mi?”</p>
+    </div>
+    <div class="kutu">
+      <h2>Söz vermeyin</h2>
+      <ul>
+        <li>WhatsApp’tan mesaj: bugün SMS gider, tarih vermeyin.</li>
+        <li>Müşteriden kartla ödeme: yok, kapora havaledir.</li>
+        <li>“Verileriniz hiç silinmez”: ödenmeyen hesap sonunda kapanır.</li>
+        <li>“Gelmeyen müşteri biter” ya da yüzde ile azalma.</li>
+      </ul>
+    </div>
+  </section>
+  <footer>Fiyatlar 28 Aralık 2026 itibarıyla omvila.com.tr/fiyatlar ile aynıdır. Yıllık ödemede 10 ay ödenir.</footer>
+</main>
+</body>
+</html>
