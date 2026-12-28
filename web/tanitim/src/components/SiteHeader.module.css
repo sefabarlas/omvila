@@ -118,8 +118,9 @@
     min-height: 76px;
   }
 
+  /* Çift seçici: ortak .button (ui.module.css) da display verir ve derlemede sonra gelebilir. */
   .nav,
-  .signIn {
+  .actions .signIn {
     display: none;
   }
 
