@@ -56,7 +56,7 @@ describe('iptal metni', () => {
     };
     expect(isRequestCancellation(cancellation)).toBe(false);
     expect(cancellationText('Kuaför Defne', cancellation)).toBe(
-      'İptal salona bildirildi. Yeni randevu için salon sayfasını açabilirsiniz.',
+      'İptal işletmeye bildirildi. Yeni randevu için işletme sayfasını açabilirsiniz.',
     );
   });
 });

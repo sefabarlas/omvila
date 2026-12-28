@@ -451,7 +451,7 @@ export function BookingFlow({ brand, initialSearch, clock = systemClock }: Booki
     if (catalog.services.length === 0) {
       return (
         <p className={styles.empty} role="status">
-          Bu şubede online alınabilen hizmet yok. Randevu için salonu arayabilirsiniz.
+          Bu şubede online alınabilen hizmet yok. Randevu için işletmeyi arayabilirsiniz.
         </p>
       );
     }

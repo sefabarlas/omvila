@@ -205,7 +205,7 @@ export function DetailsStep({
       </div>
       {waitlist ? null : (
         <TextField
-          label="Salona notunuz (isteğe bağlı)"
+          label="İşletmeye notunuz (isteğe bağlı)"
           name="note"
           placeholder="Saçım omuz hizasında"
           maxLength={500}

@@ -111,7 +111,7 @@ async function requestAppointment(page: Page) {
 async function openPendingLink(page: Page) {
   await page.goto(`/r/${accessCode}`);
   await expect(page.getByText('Randevunuz · Onay bekliyor')).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Salon onayı bekleniyor' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'İşletme onayı bekleniyor' })).toBeVisible();
   await expect(page.getByText('Kuaför Defne en geç 2 saat içinde yanıtlar.')).toBeVisible();
 }
 
@@ -137,7 +137,7 @@ test.describe('Kritik akış 3: onaylı salonda talep → salonun kararı → m�
     salon.decide('approved');
     await page.reload();
     await expect(page.getByText('Randevunuz · Onaylandı')).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Salon onayı bekleniyor' })).toHaveCount(0);
+    await expect(page.getByRole('heading', { name: 'İşletme onayı bekleniyor' })).toHaveCount(0);
     await expect(page.getByRole('heading', { name: 'Plan değişti mi?' })).toBeVisible();
     expect(errors).toEqual([]);
   });

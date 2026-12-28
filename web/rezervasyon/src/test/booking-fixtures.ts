@@ -230,7 +230,7 @@ export const depositDueUtc = '2026-11-24T08:58:00Z';
 
 /**
  * Kapora istenmiş randevu (KK2): `Awaiting` / `CustomerReported` kapora bekler (PendingApproval, DepositPending);
- * `Received` onaylı ve "Salonda ödenecek" kapora kadar düşük; `Refunded` salon iade etti olarak işaretledi.
+ * `Received` onaylı ve "Yerinde ödenecek" kapora kadar düşük; `Refunded` salon iade etti olarak işaretledi.
  * Hesap kurgusaldır.
  */
 export function depositFixture(
