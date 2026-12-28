@@ -15,8 +15,8 @@ export function TrialCta() {
             <TrialText /> deneyin
           </h2>
           <p className={styles.ctaText}>
-            Kart gerekmez. <TrialGift /> Deneme bitince planınızı seçersiniz; seçmezseniz
-            verileriniz silinmez.
+            Kart gerekmez. <TrialGift /> Deneme bitince planınızı seçersiniz. Verilerinizi dışa
+            aktarabilirsiniz.
           </p>
         </div>
         <div className={styles.ctaActions}>

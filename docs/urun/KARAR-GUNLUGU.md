@@ -150,6 +150,10 @@ Hukukçu yokken ürün sahibi ve ajan birlikte verdi; mevzuat ve Meta'nın yayı
 
 Platform ekibi bir markanın kullanımını durdurabilir. Askıda salon paneli ve OMVILA İşletme tamamen kapanır; sahip yalnız verisini dışa aktarır, kapatma talebi gönderir veya hesabını siler. Salona ayrı bir not gösterilir, iç neden denetim kaydında kalır. Abonelik süresi durur. Onaylı randevular ve hatırlatmaları sürer; askıda saati geçen randevu otomatik "Gelmedi" olmaz, Onaylandı kalır; marka açılınca salon gelen müşteriyi "Geldi" ile işaretleyip tamamlar, "Gelmedi" seçemez (K4, aynı gün daraltıldı). Üst süre yoktur.
 
+### Yeni işletme türleri (28 Aralık 2026; E1, [Dilim 14](../dilimler/dilim-14-yeni-isletme-turleri.md))
+
+Ürün sahibi hizmet verilen sektörleri genişletmeye karar verdi. İlk dalga müsaitlik motoru değişmeden çalışan altı türdür: dövme ve piercing, pet kuaförü, kişisel antrenör (birebir), özel ders, fotoğraf stüdyosu, danışmanlık ve koçluk. Müşterinin gördüğü metinlerde "salon" yerine "işletme", tutar satırında "Yerinde ödenecek" yazılır; panelin kalanı ve plan adları değişmez. 18 yaş altı için randevuyu veli kendi adı ve telefonuyla alır. Talep sınaması beklenmez. Sağlık meslekleri, veteriner ve avukat hukukçu görüşünü bekler (H-12, H-13). Faz E'nin diğer maddeleri (E2–E5) öneri olarak kalır.
+
 ## v2'ye ertelenenler
 
 Sıra, faz ve durum [yol-haritasi.md](yol-haritasi.md) dosyasındadır; burada kararlar ve gerekçeleri durur.
