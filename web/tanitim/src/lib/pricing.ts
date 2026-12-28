@@ -137,7 +137,8 @@ export function trialEndAnswer(data: Pricing = pricing): string {
   const method = data.cardPaymentEnabled ? 'kartla ya da havaleyle' : 'havaleyle';
   return (
     `Plan seçip ${method} ödersiniz. Ödeme yapılmazsa ${String(data.pastDueGraceDays)} gün hatırlatma yapılır, ` +
-    'sonra panel salt okunur olur. Verileriniz silinmez; ödeme yapınca her şey kaldığı yerden açılır.'
+    `sonra panel ${String(site.readOnlyToCancelledDays)} gün salt okunur olur. Bu sürede öderseniz her şey kaldığı yerden açılır; ` +
+    'ödemezseniz abonelik iptal edilir. Müşteri listenizi bu sürede de dışa aktarabilirsiniz.'
   );
 }
 
