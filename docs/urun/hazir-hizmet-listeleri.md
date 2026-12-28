@@ -4,6 +4,8 @@ Kayıt sonrası "Hazır listeden başla" (HizmetlerBos) ekranının içeriği. L
 
 **Durum: taslak.** Ad, kategori ve süreler ürün onayı bekler (acik-sorular.md T-31). Değişiklik bu belgede ve aynı içerikli yeni bir migration ile yapılır; var olan salonların hizmetleri etkilenmez.
 
+**Dilim 14 (28 Aralık 2026):** altı yeni türün listesi (`tattoo`, `pet_grooming`, `personal_training`, `tutoring`, `photography`, `consulting`; 48 hizmet) taslaktır, ürün onayı bekler (T-191). Danışmanlık listesine sağlık ve psikoloji hizmeti yazılmaz (ürün kuralı 4, H-12).
+
 Süre: varsayılan dakika; salon seçerken değiştirebilir. Fiyat şablonda yoktur.
 
 ## Kuaför (`hair_salon`) · 18 hizmet
@@ -105,6 +107,84 @@ Süre: varsayılan dakika; salon seçerken değiştirebilir. Fiyat şablonda yok
 | Ölçüm | Vücut analizi | 15 |
 | Program | Sporcu beslenmesi görüşmesi | 45 |
 | Program | Çocuk beslenmesi görüşmesi | 45 |
+
+## Dövme ve piercing (`tattoo`) · 9 hizmet
+
+| Kategori | Hizmet | Süre (dk) |
+|---|---|---|
+| Dövme | Küçük dövme | 60 |
+| Dövme | Orta boy dövme | 180 |
+| Dövme | Tam gün seans | 420 |
+| Dövme | Rötuş | 60 |
+| Dövme | Kapatma dövmesi | 240 |
+| Görüşme | Tasarım görüşmesi | 30 |
+| Piercing | Kulak piercing | 30 |
+| Piercing | Burun piercing | 30 |
+| Piercing | Takı değişimi | 15 |
+
+## Pet kuaförü (`pet_grooming`) · 8 hizmet
+
+| Kategori | Hizmet | Süre (dk) |
+|---|---|---|
+| Köpek | Küçük ırk tıraş ve banyo | 90 |
+| Köpek | Orta ırk tıraş ve banyo | 120 |
+| Köpek | Büyük ırk tıraş ve banyo | 180 |
+| Köpek | Banyo ve fön | 60 |
+| Kedi | Kedi tıraşı | 60 |
+| Kedi | Kedi banyosu | 60 |
+| Bakım | Tüy açma ve tarama | 45 |
+| Bakım | Tırnak kesimi | 15 |
+
+## Kişisel antrenör (`personal_training`) · 7 hizmet
+
+| Kategori | Hizmet | Süre (dk) |
+|---|---|---|
+| Birebir | Tanışma ve hedef görüşmesi | 30 |
+| Birebir | Kişisel antrenman | 60 |
+| Birebir | Birebir reformer pilates | 50 |
+| Birebir | Birebir mat pilates | 50 |
+| Birebir | Birebir yoga | 60 |
+| Birebir | Online antrenman | 45 |
+| Program | Antrenman programı görüşmesi | 45 |
+
+## Özel ders (`tutoring`) · 9 hizmet
+
+| Kategori | Hizmet | Süre (dk) |
+|---|---|---|
+| Okul dersleri | Matematik dersi | 60 |
+| Okul dersleri | Fen dersi | 60 |
+| Okul dersleri | Sınav hazırlık dersi | 90 |
+| Dil | İngilizce dersi | 60 |
+| Dil | Konuşma pratiği | 45 |
+| Müzik | Piyano dersi | 45 |
+| Müzik | Gitar dersi | 45 |
+| Müzik | Şan dersi | 45 |
+| Görüşme | Seviye belirleme | 30 |
+
+## Fotoğraf stüdyosu (`photography`) · 9 hizmet
+
+| Kategori | Hizmet | Süre (dk) |
+|---|---|---|
+| Stüdyo çekimi | Portre çekimi | 60 |
+| Stüdyo çekimi | Vesikalık ve biyometrik | 15 |
+| Stüdyo çekimi | Aile çekimi | 90 |
+| Stüdyo çekimi | Yenidoğan çekimi | 180 |
+| Stüdyo çekimi | Hamile çekimi | 90 |
+| Stüdyo çekimi | Çift çekimi | 60 |
+| Stüdyo çekimi | Ürün çekimi | 120 |
+| Görüşme | Çekim öncesi görüşme | 30 |
+| Görüşme | Fotoğraf seçimi | 45 |
+
+## Danışmanlık ve koçluk (`consulting`) · 6 hizmet
+
+| Kategori | Hizmet | Süre (dk) |
+|---|---|---|
+| Görüşme | Tanışma görüşmesi | 30 |
+| Görüşme | Danışmanlık görüşmesi | 60 |
+| Görüşme | Online görüşme | 45 |
+| Koçluk | Kariyer koçluğu | 60 |
+| Koçluk | Yaşam koçluğu | 60 |
+| Koçluk | Öğrenci koçluğu | 45 |
 
 ## Diğer (`other`) · 4 hizmet
 
