@@ -4,7 +4,7 @@ Kayıt sonrası "Hazır listeden başla" (HizmetlerBos) ekranının içeriği. L
 
 **Durum: taslak.** Ad, kategori ve süreler ürün onayı bekler (acik-sorular.md T-31). Değişiklik bu belgede ve aynı içerikli yeni bir migration ile yapılır; var olan salonların hizmetleri etkilenmez.
 
-**Dilim 14 (28 Aralık 2026):** altı yeni türün listesi (`tattoo`, `pet_grooming`, `personal_training`, `tutoring`, `photography`, `consulting`; 47 hizmet) taslaktır, ürün onayı bekler (T-191). Danışmanlık listesine sağlık ve psikoloji hizmeti, fotoğraf listesine "Hamile çekimi" yazılmaz: randevu sağlık bilgisi gösterir (ürün kuralı 4, H-12).
+**Dilim 14 (28 Aralık 2026):** altı yeni türün listesi (`tattoo`, `pet_grooming`, `personal_training`, `tutoring`, `photography`, `consulting`; 48 hizmet) taslaktır, ürün onayı bekler (T-191). Danışmanlık listesine sağlık ve psikoloji hizmeti yazılmaz (ürün kuralı 4, H-12).
 
 Süre: varsayılan dakika; salon seçerken değiştirebilir. Fiyat şablonda yoktur.
 
@@ -161,7 +161,7 @@ Süre: varsayılan dakika; salon seçerken değiştirebilir. Fiyat şablonda yok
 | Müzik | Şan dersi | 45 |
 | Görüşme | Seviye belirleme | 30 |
 
-## Fotoğraf stüdyosu (`photography`) · 8 hizmet
+## Fotoğraf stüdyosu (`photography`) · 9 hizmet
 
 | Kategori | Hizmet | Süre (dk) |
 |---|---|---|
@@ -169,6 +169,7 @@ Süre: varsayılan dakika; salon seçerken değiştirebilir. Fiyat şablonda yok
 | Stüdyo çekimi | Vesikalık ve biyometrik | 15 |
 | Stüdyo çekimi | Aile çekimi | 90 |
 | Stüdyo çekimi | Yenidoğan çekimi | 180 |
+| Stüdyo çekimi | Hamile çekimi | 90 |
 | Stüdyo çekimi | Çift çekimi | 60 |
 | Stüdyo çekimi | Ürün çekimi | 120 |
 | Görüşme | Çekim öncesi görüşme | 30 |
