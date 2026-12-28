@@ -33,11 +33,13 @@ export function SiteFooter() {
           <h2 id="footer-isletme-turleri" className={styles.heading}>
             İşletme türleri
           </h2>
-          {businessTypeList.map((type) => (
-            <Link key={type.slug} href={`/${type.slug}/`}>
-              {type.name}
-            </Link>
-          ))}
+          <div className={styles.types}>
+            {businessTypeList.map((type) => (
+              <Link key={type.slug} href={`/${type.slug}/`}>
+                {type.name}
+              </Link>
+            ))}
+          </div>
         </nav>
         <nav aria-labelledby="footer-yasal" className={styles.column}>
           <h2 id="footer-yasal" className={styles.heading}>

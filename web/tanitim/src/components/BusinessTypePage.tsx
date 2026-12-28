@@ -68,7 +68,7 @@ function DepositSection() {
   );
 }
 
-/** İşletme türü sayfası (Kuafor.png, Berber.png, GuzellikMerkezi.png, SpaMasaj.png, Diyetisyen.png). */
+/** İşletme türü sayfası (Kuafor.png, Berber.png, GuzellikMerkezi.png, SpaMasaj.png, Diyetisyen.png; Dilim 14'ün altı sayfası). */
 export function BusinessTypePage({ type }: { type: BusinessType }) {
   return (
     <>
