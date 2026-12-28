@@ -78,3 +78,32 @@ Kapsam notları dilim belgesine dönüşürken kabul kriteri olur. Her biri önc
 | D6 | WhatsApp bildirimleri | — | Faz A'ya alındı (A10, 12 Ara 2026) |
 
 Şirket tescilinden bağımsız ama v1'in kapanışı için gereken: dilim demoları ve açık soru onayları ([dilimler/README.md](../dilimler/README.md)), hukukçu incelemesi (H-01…H-05).
+
+## Faz E: Yeni sektörler
+
+Amaç: randevuyla çalışan başka işletme türlerine açılmak. Bugünkü altyapı "bir uzman, bir müşteri, işletmenin yerinde" düzenine uyar; bu düzene uyan türler önce gelir. Değerlendirme 28 Aralık 2026'da yapıldı. Sıra ürüne uygunluğa göredir: sektörlerin işletme sayısı ve talebi ölçülmedi. **Sıra önerisi:** E1 → E2 → E3; E4 ve E5 talep görülürse.
+
+| # | İş | Neden | Bağımlılık | Büyüklük | Durum |
+|---|---|---|---|---|---|
+| E1 | **Yeni işletme türleri, ilk dalga:** dövme ve piercing; pet kuaförü; kişisel antrenör, birebir pilates ve yoga; özel ders; fotoğraf stüdyosu, danışmanlık ve koçluk | Müsaitlik motoru değişmeden çalışır; kapora, seans paketi ve tekrarlayan randevu hazır | Tasarım (kayıt ekranı, tanıtım sayfaları, nötr metinler); sözleşme (`IndustryCode`) | O | Öneri |
+| E2 | **Grup dersi ve kontenjan:** bir uzmana aynı saatte birden çok müşteri | Reformer pilates, yoga, dans, dövüş sanatları, atölye, yüzme. Bugün çakışma engeli bir uzmana aynı saatte tek randevu yazar | Müsaitlik motorunun çekirdeği ve çakışma kısıtı; önce ayrı tasarım belgesi ve test listesi | B | Öneri |
+| E3 | **Oda ve cihaz takvimi** (T-14, T-48) | Oto yıkama, lastik ve servis, cihazlı epilasyon, solaryum, kayıt stüdyosu; mevcut spa ve güzellik salonları da kullanır. Kural motorda uygulandı ve test edildi; tablo, uç ve ekran yok | Tasarım, sözleşme; oto için plaka alanı (kişisel veri) | O–B | Öneri |
+| E4 | Uzmansız kiralama | Tenis, padel, halı saha, toplantı odası | E3 | O | Öneri |
+| E5 | Müşterinin adresinde hizmet: adres ve yol süresi | Evde bakım, temizlik, tamir, gezici kuaför | Adres yeni kişisel veridir (guvenlik-kvkk.md); yol süresi motorda yok | B | Öneri |
+
+### Kapsam notları (öneri)
+
+- **E1 İlk dalga.** Her tür için `IndustryCode`, hazır hizmet listesi ([hazir-hizmet-listeleri.md](hazir-hizmet-listeleri.md)) ve tanıtım sayfası eklenir. Müşterinin gördüğü "Salonda ödenecek", "Salonu ara" gibi metinler işletme türünden bağımsız yazılır. Mağazadaki eski uygulama sürümlerinin yeni kodlarla bozulmadığı denetlenir. Özel derste 18 yaş altı için veli bilgisi kuralı gerekir. Kaş-kirpik, makyaj, kalıcı makyaj ve ayak bakımı güzellik kapsamındadır; hazır liste ve tanıtım sayfası yeter.
+- **E1 Talep sınaması.** Kod yazılmadan önce iki tür (öneri: dövme ve pet kuaförü) reklamda denenebilir; bu işletmeler bugün "Diğer" ile kaydolur.
+
+### Hukuk görüşünü bekleyen türler
+
+| Tür | Engel | Soru |
+|---|---|---|
+| Diş, doktor, fizyoterapi, psikolog, medikal estetik | Sağlık yazılımı kaydı; randevunun sağlık verisi sayılması (ürün kuralı 4) | H-12 |
+| Veteriner | Meslekte reklam yasağı; teknik olarak E1'e uygun | H-13 |
+| Avukat | Site içeriği ve yönlendirme bağlantısı sınırları | H-13 |
+
+### Kapsam dışı (öneri)
+
+Restoran ve otel (masa ve gece mantığı ayrı üründür); hastane, noter ve araç muayene (kendi merkezi sistemleri var); fal ve benzeri (yasal risk).
