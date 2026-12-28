@@ -42,6 +42,9 @@ for (const route of [
   '/rehber/randevu-mesaji-ornekleri/',
   '/rehber/kuafor-kapora-iadesi/',
   '/rehber/randevu-defteri-excel/',
+  '/rehber/musteri-takip-formu/',
+  '/rehber/kuafor-fiyat-listesi/',
+  '/rehber/randevuya-gelmeyen-musteri/',
 ]) {
   test(`${route}: yer tutucu, uydurma sayı, yorum veya logo yok (KK7)`, async ({ page }) => {
     await page.goto(route);

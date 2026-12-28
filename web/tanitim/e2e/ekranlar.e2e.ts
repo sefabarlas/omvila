@@ -32,6 +32,21 @@ const pages = [
     path: '/rehber/randevu-defteri-excel/',
     heading: 'Randevu defteri: Excel şablonu ve doğru kullanımı',
   },
+  {
+    name: 'RehberTakip',
+    path: '/rehber/musteri-takip-formu/',
+    heading: 'Müşteri ve seans takip formu: Excel ve çıktı',
+  },
+  {
+    name: 'RehberFiyat',
+    path: '/rehber/kuafor-fiyat-listesi/',
+    heading: 'Kuaför fiyat listesi: şablon ve doğru yazım',
+  },
+  {
+    name: 'RehberGelmeyen',
+    path: '/rehber/randevuya-gelmeyen-musteri/',
+    heading: 'Randevuya gelmeyen müşteri nasıl azaltılır?',
+  },
   { name: 'Yakinda', path: '/yakinda/', heading: 'Saatiniz boş kalmasın' },
   { name: 'Kvkk', path: '/yasal/kvkk/', heading: 'KVKK aydınlatma metni' },
   { name: 'KullanimKosullari', path: '/yasal/kullanim-kosullari/', heading: 'Kullanım koşulları' },
