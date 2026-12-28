@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <title>OMVILA · Salonlar için tanıtım</title>
 <!-- Kaynak: web/tanitim (metin), content/pricing.json ve site.json (fiyat, süre), design-tokens (renk, yazı).
+     Deneme teklifi açılış kampanyasıdır (31 Ocak 2027'ye kadar kayıt: 30 gün, 400 SMS; T-188). 1 Şubat 2027'de
+     11. sayfa standart denemeye döner: pricing.json trialDays (14) ve trialCredits (200), son tarih cümlesi kalkar.
      PDF: docs/pazarlama/salon-sunumu/pdf-uret.sh -->
 <link rel="stylesheet" href="../../../packages/design-tokens/dist/fonts.css">
 <link rel="stylesheet" href="../../../packages/design-tokens/dist/marka.css">
@@ -156,10 +158,10 @@
     <div>
       <p class="ust-etiket">Online randevu</p>
       <h2>Müşteriniz üye olmadan randevu alır</h2>
-      <p class="giris">Size özel bir bağlantınız ve QR kartınız olur. Instagram’a, Google’a, vitrine koyarsınız. Müşteri telefona çıkmadan, gece de randevu alır.</p>
+      <p class="giris">Size özel bir bağlantınız ve QR kartınız olur. Instagram’a, vitrine, sitenize koyarsınız. Sayfanızda logonuz, salon fotoğraflarınız ve ekibiniz görünür.</p>
       <ol class="adimlar">
         <li><div><h3>Bağlantınızı açar</h3><p class="metin2">Uygulama indirmez, şifre oluşturmaz.</p></div></li>
-        <li><div><h3>Hizmeti, personeli ve saati seçer</h3><p class="metin2">Yalnız gerçekten boş saatler görünür; iki randevu aynı saate düşmez.</p></div></li>
+        <li><div><h3>Hizmeti, personeli ve saati seçer</h3><p class="metin2">Gece de randevu alır. Yalnız boş saatler görünür; iki randevu aynı saate düşmez.</p></div></li>
         <li><div><h3>Telefonunu SMS koduyla doğrular</h3><p class="metin2">Talep isterseniz doğrudan onaylanır, isterseniz sizin onayınızı bekler.</p></div></li>
         <li><div><h3>Onay ve hatırlatma SMS’i gelir</h3><p class="metin2">Değişiklik bağlantısı mesajın içindedir.</p></div></li>
       </ol>
@@ -180,7 +182,7 @@
       <h2>Kapora doğrudan sizin hesabınıza geçer</h2>
       <p class="giris">OMVILA ödemeye aracılık etmez, komisyon almaz. Kapora tamamen size kalır.</p>
       <ol class="adimlar">
-        <li><div><h3>Müşteri tutarı ve IBAN’ınızı görür</h3><p class="metin2">Kimden isteyeceğinizi seçersiniz: hiç kimseden, yalnız daha önce gelmeyenlerden ya da herkesten.</p></div></li>
+        <li><div><h3>Müşteri tutarı ve IBAN’ınızı görür</h3><p class="metin2">Kimden isteyeceğinizi seçersiniz: hiç kimseden, yalnız daha önce gelmeyenlerden ya da herkesten. Telefonla gelen randevuya da isteyebilirsiniz.</p></div></li>
         <li><div><h3>Açıklama koduyla havale eder</h3><p class="metin2">Her randevunun kendi kodu vardır; hesabınızda bu koda bakarak eşleştirirsiniz.</p></div></li>
         <li><div><h3>Siz “Kapora geldi” dersiniz</h3><p class="metin2">Randevu onaylanır, müşteriye SMS gider. İsterseniz kaporasız da onaylarsınız.</p></div></li>
         <li><div><h3>Süresinde gelmezse randevu iptal olur</h3><p class="metin2">Saat kendiliğinden boşalır ve bekleme listesine teklif edilir.</p></div></li>
@@ -207,14 +209,35 @@
         <li><svg><use href="#i-check"/></svg><span>Teklif SMS’le gider; saat 15 dakika o müşteri için tutulur.</span></li>
         <li><svg><use href="#i-check"/></svg><span>Müşteri almazsa sıradakine geçer. Siz telefonla tek tek aramazsınız.</span></li>
         <li><svg><use href="#i-check"/></svg><span>Gün içinde gelen müşteriler için kapıda sıra: kimin beklediğini ve tahmini süreyi görürsünüz.</span></li>
-        <li><svg><use href="#i-check"/></svg><span>Hatırlatmalar randevudan 1 gün ve 2 saat önce gider; uygulaması olan müşteriye bildirim olarak.</span></li>
+        <li><svg><use href="#i-check"/></svg><span>Hatırlatma zamanlarını siz seçersiniz. Gece saatine denk gelen hatırlatma sabah 08:00’de gider.</span></li>
       </ul>
     </div>
   </div>
   <div class="alt-bilgi"><img src="../../../packages/design-tokens/assets/logos/omvila-logo-yatay.svg" alt="OMVILA"><span class="rakam">5</span></div>
 </section>
 
-<!-- 6. Salon yönetimi -->
+<!-- 6. Düzenli müşteri -->
+<section class="sayfa">
+  <div class="izgara" style="grid-template-columns: 0.8fr 1.2fr; align-items:center; margin-top:0">
+    <div>
+      <p class="ust-etiket">Düzenli müşteri</p>
+      <h2>Müşteriniz geri gelsin</h2>
+      <p class="giris">Kimin ne sıklıkla geldiğini OMVILA hesaplar, arası açılanı size gösterir.</p>
+      <ul class="noktalar">
+        <li><svg><use href="#i-phone"/></svg><span><strong>Tekrar zamanı:</strong> olağan aralığını geçiren müşteriler listelenir. Siz arar, “Arandı” diye işaretlersiniz.</span></li>
+        <li><svg><use href="#i-calcheck"/></svg><span><strong>Tekrarlayan randevu:</strong> “4 haftada bir” gelen müşteriyi bir kez yazarsınız, sonrakiler takvime eklenir.</span></li>
+        <li><svg><use href="#i-check"/></svg><span><strong>Sadakat kartı:</strong> tamamlanan randevuya damga eklenir, hedefe ulaşan müşteri hediye hizmet kazanır. Hedefi ve hediyeyi siz seçersiniz.</span></li>
+        <li><svg><use href="#i-banknote"/></svg><span><strong>Hediye çeki:</strong> salonda satarsınız, müşteri ödemede kodla kullanır.</span></li>
+      </ul>
+    </div>
+    <div class="gorsel">
+      <div class="tarayici"><div class="tarayici-ust"><i></i><i></i><i></i><span>salon.omvila.com.tr</span></div><div style="overflow:hidden; aspect-ratio:1440/640"><img src="../../../design/ekranlar/salon-paneli/MusterilerTekrar.png" alt="Salon panelinde tekrar zamanı gelen müşteriler"></div></div>
+    </div>
+  </div>
+  <div class="alt-bilgi"><img src="../../../packages/design-tokens/assets/logos/omvila-logo-yatay.svg" alt="OMVILA"><span class="rakam">6</span></div>
+</section>
+
+<!-- 7. Salon yönetimi -->
 <section class="sayfa">
   <div class="izgara" style="grid-template-columns: 0.8fr 1.2fr; align-items:center; margin-top:0">
     <div>
@@ -222,11 +245,11 @@
       <h2>Gününüz tek ekranda</h2>
       <p class="giris">Takvimden kasaya, işletmenin her işi aynı yerde.</p>
       <ul class="noktalar">
-        <li><svg><use href="#i-check"/></svg><span><strong>Takvim:</strong> personel sütunlarıyla gün ve hafta görünümü, sürükleyip taşıma.</span></li>
+        <li><svg><use href="#i-check"/></svg><span><strong>Takvim:</strong> gün ve hafta görünümü, sürükleyip taşıma, özel gün ve tatil saatleri. Gelmeyen randevu kendiliğinden işaretlenir.</span></li>
         <li><svg><use href="#i-check"/></svg><span><strong>Kasa:</strong> randevuyu tamamlayıp ödemeyi kaydedin, günü kapatın.</span></li>
         <li><svg><use href="#i-check"/></svg><span><strong>Paketler:</strong> seans paketi satın, kalan seansı müşteri kartında görün.</span></li>
         <li><svg><use href="#i-check"/></svg><span><strong>Raporlar ve prim:</strong> ciro, doluluk ve personel primi kendiliğinden hesaplanır.</span></li>
-        <li><svg><use href="#i-check"/></svg><span><strong>Değerlendirmeler:</strong> müşteri randevudan sonra puan verir, siz yanıtlarsınız.</span></li>
+        <li><svg><use href="#i-check"/></svg><span><strong>Ürün ve stok:</strong> ürünü salonda satın, stoktan kendiliğinden düşsün.</span></li>
         <li><svg><use href="#i-check"/></svg><span><strong>Roller:</strong> sahip, şube yöneticisi, personel; herkes yalnız kendi işini görür.</span></li>
       </ul>
     </div>
@@ -234,10 +257,10 @@
       <div class="tarayici"><div class="tarayici-ust"><i></i><i></i><i></i><span>salon.omvila.com.tr</span></div><div class="kesit"><img src="../../../design/ekranlar/salon-paneli/GenelBakis.png" alt="Salon panelinde Genel bakış"></div></div>
     </div>
   </div>
-  <div class="alt-bilgi"><img src="../../../packages/design-tokens/assets/logos/omvila-logo-yatay.svg" alt="OMVILA"><span class="rakam">6</span></div>
+  <div class="alt-bilgi"><img src="../../../packages/design-tokens/assets/logos/omvila-logo-yatay.svg" alt="OMVILA"><span class="rakam">7</span></div>
 </section>
 
-<!-- 7. Mobil -->
+<!-- 8. Mobil -->
 <section class="sayfa">
   <div class="izgara iki" style="margin-top:0">
     <div>
@@ -246,7 +269,7 @@
       <p class="giris"><strong style="color:var(--metin)">OMVILA İşletme</strong> sizin ve ekibinizin uygulamasıdır. Sıradaki randevuyu, onay bekleyen talepleri ve ayın primini salonda değilken de görürsünüz.</p>
       <ul class="noktalar">
         <li><svg><use href="#i-check"/></svg><span>Yeni talep geldiğinde bildirim alır, tek dokunuşla onaylarsınız.</span></li>
-        <li><svg><use href="#i-check"/></svg><span>Müşteri kartı, ödeme alma ve kapora onayı telefondan.</span></li>
+        <li><svg><use href="#i-check"/></svg><span>Kayıt, kurulum, müşteri kartı, ödeme alma ve kapora onayı telefondan. Salonda bilgisayar gerekmez.</span></li>
         <li><svg><use href="#i-check"/></svg><span>Müşterileriniz isterse <strong>OMVILA</strong> uygulamasıyla randevularını ve paketlerini bir arada takip eder. Uygulama zorunlu değildir.</span></li>
       </ul>
     </div>
@@ -255,10 +278,10 @@
       <div class="cihaz" style="margin-top:24mm"><img src="../../../design/ekranlar/musteri-uygulamasi/Main.png" alt="OMVILA müşteri uygulaması" style="height:132mm"></div>
     </div>
   </div>
-  <div class="alt-bilgi"><img src="../../../packages/design-tokens/assets/logos/omvila-logo-yatay.svg" alt="OMVILA"><span class="rakam">7</span></div>
+  <div class="alt-bilgi"><img src="../../../packages/design-tokens/assets/logos/omvila-logo-yatay.svg" alt="OMVILA"><span class="rakam">8</span></div>
 </section>
 
-<!-- 8. Veri -->
+<!-- 9. Veri -->
 <section class="sayfa">
   <div class="izgara" style="grid-template-columns:1.25fr 0.75fr; align-items:center; margin-top:0">
     <div class="gorsel">
@@ -276,14 +299,14 @@
       </ul>
     </div>
   </div>
-  <div class="alt-bilgi"><img src="../../../packages/design-tokens/assets/logos/omvila-logo-yatay.svg" alt="OMVILA"><span class="rakam">8</span></div>
+  <div class="alt-bilgi"><img src="../../../packages/design-tokens/assets/logos/omvila-logo-yatay.svg" alt="OMVILA"><span class="rakam">9</span></div>
 </section>
 
-<!-- 9. Fiyatlar (content/pricing.json) -->
+<!-- 10. Fiyatlar (content/pricing.json) -->
 <section class="sayfa" style="justify-content:center">
   <p class="ust-etiket">Fiyatlar</p>
   <h2 style="max-width:none">İşletmenize uyan planı seçin</h2>
-  <p class="giris">Fiyatlar KDV hariç, aylıktır. Yıllık ödemede 10 ay ödersiniz, 2 ay hediye.</p>
+  <p class="giris" style="max-width:none">Fiyatlar KDV hariç, aylıktır. Yıllık ödemede 10 ay ödersiniz, 2 ay hediye. Özellikler bütün planlarda aynıdır.</p>
   <div class="izgara uc" style="margin-top:20px; flex:none">
     <div class="kart">
       <h3 style="font-size:20px">Tekil</h3>
@@ -320,20 +343,25 @@
       </ul>
     </div>
   </div>
-  <div style="margin-top:20px; padding-top:16px; border-top:1px solid var(--cizgi)">
+  <div style="margin-top:20px; padding-top:16px; border-top:1px solid var(--cizgi); display:grid; grid-template-columns:1.3fr 1fr; gap:28px; align-items:center">
     <div>
       <h3 style="font-size:15px">SMS kontörü</h3>
-      <p class="metin2">Onay ve hatırlatma SMS’leri kontörle gider; kontör paketlerinin fiyatı yakında açıklanacak. Uygulamayı kullanan müşteriye bildirim ücretsizdir.</p>
+      <p class="metin2">Onay ve hatırlatma SMS’leri kontörle gider, gönderdiğiniz kadar ödersiniz. Giriş ve doğrulama kodları kontörünüzden düşmez. Uygulamayı kullanan müşteriye bildirim ücretsizdir.</p>
+    </div>
+    <div class="rakam" style="display:grid; grid-template-columns:repeat(3,1fr); gap:16px">
+      <div><p class="metin2">1.000 SMS</p><p style="font-size:18px; font-weight:700">349 ₺</p></div>
+      <div><p class="metin2">5.000 SMS</p><p style="font-size:18px; font-weight:700">1.490 ₺</p></div>
+      <div><p class="metin2">20.000 SMS</p><p style="font-size:18px; font-weight:700">4.990 ₺</p></div>
     </div>
   </div>
-  <div class="alt-bilgi"><img src="../../../packages/design-tokens/assets/logos/omvila-logo-yatay.svg" alt="OMVILA"><span class="rakam">9</span></div>
+  <div class="alt-bilgi"><img src="../../../packages/design-tokens/assets/logos/omvila-logo-yatay.svg" alt="OMVILA"><span class="rakam">10</span></div>
 </section>
 
-<!-- 10. Başlangıç -->
+<!-- 11. Başlangıç -->
 <section class="sayfa koyu">
   <p class="ust-etiket">Nasıl başlarsınız</p>
-  <h2 style="max-width:none">14 gün ücretsiz deneyin</h2>
-  <p class="giris">Kart gerekmez. Denemede 200 SMS kontörü hediye. Deneme bitince planınızı seçersiniz; seçmezseniz verileriniz silinmez.</p>
+  <h2 style="max-width:none">31 Ocak’a kadar kaydolun, 30 gün ücretsiz kullanın</h2>
+  <p class="giris">Kart gerekmez. Denemede 400 SMS kontörü hediye. Deneme bitince planınızı seçersiniz. Müşteri listenizi istediğiniz an dışa aktarırsınız.</p>
   <div class="izgara uc" style="flex:none; margin-top:30px">
     <div class="kart" style="background:var(--petrol-800); border-color:var(--petrol-700); color:var(--metin-ters)">
       <div class="ikon" style="background:var(--petrol-700); color:var(--petrol-100)"><svg><use href="#i-key"/></svg></div>
