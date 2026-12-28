@@ -85,6 +85,28 @@ public sealed class BillingIntegrationTests(PostgresFixture db) : IAsyncLifetime
             .ShouldBe(1);
     }
 
+    // Kural: T-192 — fatura kesildikten sonra plan değişse de ödenen dönem faturanınkidir.
+    [Fact]
+    public async Task Match_PlanChangedAfterInvoice_PaysIssuedInvoiceForItsPeriod()
+    {
+        var brandId = await NewBrandAsync("Kuaför Defne");
+        await ExecuteAsync($"""
+            UPDATE platform.subscriptions SET status = 'PastDue', past_due_since = '2026-12-09', current_period_start = '2026-12-09', current_period_end = '2027-01-08',
+              plan_selected_utc = now(), billing_cycle = 'Yearly' WHERE brand_id = '{brandId}';
+            INSERT INTO platform.subscription_invoices (id, brand_id, subscription_id, invoice_number, plan_name, billing_cycle, period_start, period_end, amount_minor, tax_minor, currency, status, issued_utc, due_on)
+            SELECT gen_random_uuid(), brand_id, id, 'OMV-2026-000001', 'Salon', 'Monthly', '2026-12-09', '2027-01-08', 129000, 0, 'TRY', 'Issued', now(), '2026-12-09'
+            FROM platform.subscriptions WHERE brand_id = '{brandId}';
+            """);
+        var noticeId = await NotifyAsync(brandId, credits: false);
+
+        (await InScopeAsync(null, sp => sp.GetRequiredService<IPaymentNoticeSettlement>().MatchAsync(noticeId, BankTransaction, Admin, Ct))).IsSuccess.ShouldBeTrue();
+
+        (await ScalarAsync<string>($"SELECT status || ':' || current_period_end || ':' || billing_cycle FROM platform.subscriptions WHERE brand_id = '{brandId}'"))
+            .ShouldBe("Active:2027-01-08:Yearly");
+        (await ScalarAsync<string>($"SELECT string_agg(status || ':' || amount_minor, ',') FROM platform.subscription_invoices WHERE brand_id = '{brandId}'"))
+            .ShouldBe("Paid:129000");
+    }
+
     [Fact]
     public async Task Match_ReadOnly_Reactivates_AndAlreadyMatchedIsConflict()
     {

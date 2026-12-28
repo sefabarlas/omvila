@@ -12,5 +12,6 @@ namespace Omvila.Modules.Platform.Contracts;
 /// <param name="ReadOnlyOn">Salt okunura geçeceği gün.</param>
 /// <param name="PeriodStart">Ödenmeyen dönemin başı.</param>
 /// <param name="PlanName">Planın ekrandaki adı.</param>
-public sealed record SubscriptionPastDue(Guid BrandId, LocalDate PastDueSince, LocalDate ReadOnlyOn, LocalDate PeriodStart, string PlanName)
+/// <param name="PlanSelected">Plan seçildi mi (T-192); seçilmediyse e-posta plan seçimini ister. Varsayılan, kuyruktaki eski olaylar içindir.</param>
+public sealed record SubscriptionPastDue(Guid BrandId, LocalDate PastDueSince, LocalDate ReadOnlyOn, LocalDate PeriodStart, string PlanName, bool PlanSelected = true)
     : IIntegrationEvent;

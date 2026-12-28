@@ -48,7 +48,7 @@ public static class PlatformModule
         services.AddScoped<InvoiceNumberAllocator>();
         services.AddScoped<SubscriptionBilling>();
         services.AddScoped<SubscriptionAccount>();
-        services.AddScoped<PaymentNoticeIntake>();
+        services.AddScoped<PlanSelection>().AddScoped<PaymentNoticeIntake>();
         // Platform paneli eşleştirmesi (adminMatchPaymentNotice) bunu çağırır (T-118).
         services.AddScoped<IPaymentNoticeSettlement, PaymentNoticeSettlement>();
         services.AddPeriodicJob<AdvanceSubscriptionStatuses, PlatformOptions>(o => Duration.FromMinutes(o.AdvanceSubscriptionStatusesIntervalMinutes));

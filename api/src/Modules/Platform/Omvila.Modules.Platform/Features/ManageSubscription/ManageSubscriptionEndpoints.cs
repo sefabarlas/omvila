@@ -8,6 +8,7 @@ using Omvila.Infrastructure.Idempotency;
 using Omvila.Infrastructure.Persistence;
 using Omvila.Infrastructure.Security;
 using Omvila.Modules.Identity.Contracts;
+using Omvila.Modules.Platform.Contracts;
 using Omvila.Modules.Platform.Domain;
 using Omvila.SharedKernel;
 
@@ -23,6 +24,9 @@ internal static class ManageSubscriptionEndpoints
     {
         var subscription = app.MapApiGroup("/api/v1/manage/subscription", Audiences.Manage);
         subscription.MapGet(string.Empty, GetAsync).WithName("manageGetSubscription").RequirePermission(Permissions.Subscription.Manage);
+        subscription.MapGet("/plans", ListPlansAsync).WithName("manageListPlans").RequirePermission(Permissions.Subscription.Manage);
+        subscription.MapPost("/plan", SelectPlanAsync).WithName("manageSelectPlan")
+            .RequirePermission(Permissions.Subscription.Manage).RequireIfMatch();
         subscription.MapGet("/invoices", ListInvoicesAsync).WithName("manageListInvoices").RequirePermission(Permissions.Subscription.Manage);
         subscription.MapGet("/invoices/{invoiceId:guid}/pdf", GetInvoicePdfAsync).WithName("manageGetInvoicePdf")
             .RequirePermission(Permissions.Subscription.Manage);
@@ -37,8 +41,33 @@ internal static class ManageSubscriptionEndpoints
             .RequirePermission(Permissions.Subscription.Manage);
     }
 
-    private static async Task<IResult> GetAsync(ITenantContext tenant, SubscriptionAccount account, CancellationToken ct) =>
-        await account.GetDetailAsync(tenant.RequireBrandId(), ct) is { } detail ? TypedResults.Ok(detail) : Error.NotFound().ToProblem();
+    private static async Task<IResult> GetAsync(HttpContext http, ITenantContext tenant, SubscriptionAccount account, CancellationToken ct) =>
+        await account.GetDetailAsync(tenant.RequireBrandId(), ct) is { } found
+            ? VersionedResults.Versioned(http, found.Version, found.Detail)
+            : Error.NotFound().ToProblem();
+
+    private static async Task<IResult> ListPlansAsync(ITenantContext tenant, PlanSelection plans, CancellationToken ct) =>
+        TypedResults.Ok(await plans.ListAsync(tenant.RequireBrandId(), ct));
+
+    // Kural: T-192; sözleşme manageSelectPlan (denetim: Update, Subscription)
+    private static async Task<IResult> SelectPlanAsync(
+        PlanSelectionRequest? body, HttpContext http, ITenantContext tenant, PlanSelection plans, SubscriptionAccount account, IAuditLog audit,
+        CancellationToken ct)
+    {
+        var brandId = tenant.RequireBrandId();
+        var selected = await plans.SelectAsync(brandId, body, http.GetIfMatchVersion(), ct);
+        if (!selected.IsSuccess)
+        {
+            return selected.Error.ToProblem();
+        }
+
+        await audit.WriteAsync(
+            new AuditEntry(
+                brandId, AuditActorType.User, UserId(http.User), AuditAction.Update, nameof(Subscription), selected.Value.SubscriptionId, selected.Value.Changes,
+                http.Connection.RemoteIpAddress?.ToString(), http.Request.Headers.UserAgent.ToString()),
+            ct);
+        return await GetAsync(http, tenant, account, ct);
+    }
 
     private static async Task<IResult> ListInvoicesAsync(
         int? limit, string? cursor, ITenantContext tenant, SubscriptionAccount account, CancellationToken ct)

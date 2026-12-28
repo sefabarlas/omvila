@@ -24,6 +24,8 @@ internal sealed class SubscriptionConfiguration : IEntityTypeConfiguration<Subsc
         builder.Property(x => x.PaymentMethod).HasConversion<string>().HasMaxLength(20);
         builder.Property(x => x.TransferCode).HasMaxLength(Subscription.TransferCodeMaxLength);
         builder.Property(x => x.CreditTransferCode).HasMaxLength(Subscription.TransferCodeMaxLength);
+        builder.Ignore(x => x.CanSelectPlan);
+        builder.Property(x => x.Version).IsRowVersion();
         builder.HasIndex(x => x.BrandId).IsUnique();
         builder.HasIndex(x => x.TransferCode).IsUnique().HasDatabaseName(TransferCodeIndex);
         builder.HasIndex(x => x.CreditTransferCode).IsUnique().HasDatabaseName(CreditTransferCodeIndex);

@@ -4,6 +4,7 @@ using System.Text;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using NodaTime;
+using Omvila.Infrastructure.Http;
 using Omvila.Modules.Platform.Domain;
 using Omvila.Modules.Platform.Infrastructure;
 using Omvila.Modules.Tenancy.Contracts;
@@ -22,7 +23,7 @@ internal sealed class SubscriptionAccount(
     private const int MaxLimit = 100;
     private static readonly CultureInfo Turkish = CultureInfo.GetCultureInfo("tr-TR");
 
-    public async Task<SubscriptionDetail?> GetDetailAsync(Guid brandId, CancellationToken ct)
+    public async Task<(SubscriptionDetail Detail, uint Version)?> GetDetailAsync(Guid brandId, CancellationToken ct)
     {
         var subscription = await db.Subscriptions.AsNoTracking().SingleOrDefaultAsync(s => s.BrandId == brandId, ct);
         if (subscription is null)
@@ -33,15 +34,18 @@ internal sealed class SubscriptionAccount(
         var plan = await db.Plans.AsNoTracking().SingleAsync(p => p.Id == subscription.PlanId, ct);
         var profile = await brands.GetProfileAsync(brandId, ct);
         var branches = profile?.ActiveBranchCount ?? subscription.BranchCount;
-        var amount = await billing.AmountAsync(subscription, ct);
         var pending = await db.PaymentNotices.AsNoTracking()
             .Where(n => n.BrandId == brandId && n.Purpose == PaymentNoticePurpose.Subscription && n.Status == PaymentNoticeStatus.Pending)
             .OrderByDescending(n => n.NotifiedUtc)
             .FirstOrDefaultAsync(ct);
-        return new SubscriptionDetail(
+        var detail = new SubscriptionDetail(
             subscription.Status,
             new PlanRef(plan.Code, plan.Name),
             subscription.BillingCycle,
+            ETagVersion.Format(subscription.Version),
+            subscription.PlanSelectedUtc is not null,
+            subscription.CanSelectPlan && pending is null,
+            await billing.CurrentInvoiceAsync(subscription, ct) is { IsOpen: true },
             subscription.PaymentMethod,
             subscription.Status == SubscriptionStatus.Trialing ? subscription.TrialEndsOn : null,
             subscription.CurrentPeriodStart,
@@ -51,10 +55,11 @@ internal sealed class SubscriptionAccount(
             subscription.Status == SubscriptionStatus.ReadOnly ? subscription.ReadOnlySince : null,
             new BranchCounts(branches, plan.IncludedBranchCount, InvoiceAmount.ExtraBranches(branches, plan.IncludedBranchCount)),
             new StaffCounts(profile?.ActiveStaffCount ?? subscription.StaffCount, plan.StaffLimit),
-            amount is null ? null : new Money(amount.TotalMinor, amount.Currency),
+            await billing.AmountDueAsync(subscription, ct),
             subscription.TransferCode,
             BankAccount(),
             pending is null ? null : PaymentNoticeSummary.From(pending));
+        return (detail, subscription.Version);
     }
 
     public async Task<Result<SubscriptionInvoicePage>> ListInvoicesAsync(Guid brandId, int? limit, string? cursor, CancellationToken ct)
@@ -130,7 +135,7 @@ internal sealed class SubscriptionAccount(
         }
 
         pdf.Space(10)
-            .Row("Plan", $"{plan.Name} · {(plan.BillingCycle == BillingCycle.Yearly ? "yıllık" : "aylık")}")
+            .Row("Plan", $"{invoice.PlanName ?? plan.Name} · {((invoice.BillingCycle ?? plan.BillingCycle) == BillingCycle.Yearly ? "yıllık" : "aylık")}")
             .Row("Dönem", $"{Date(invoice.PeriodStart)} – {Date(invoice.PeriodEnd)}")
             .Space(10)
             .Row("Tutar (KDV hariç)", Lira(invoice.AmountMinor))

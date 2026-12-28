@@ -56,7 +56,7 @@ internal sealed class EmailOwnerAboutSubscription(
             EmailTemplates.TrialEnding(
                 brand.Email!,
                 brand.Name,
-                integrationEvent.PlanName,
+                integrationEvent.PlanSelected ? integrationEvent.PlanName : null,
                 integrationEvent.TrialDays,
                 integrationEvent.TrialEndsOn,
                 daysLeft,
@@ -77,7 +77,7 @@ internal sealed class EmailOwnerAboutSubscription(
         var graceDay = Math.Max(1, Period.DaysBetween(integrationEvent.PastDueSince, today) + 1);
         await email.SendAsync(
             EmailTemplates.PaymentFailed(
-                brand.Email!, brand.Name, integrationEvent.PlanName, integrationEvent.PeriodStart, today, integrationEvent.ReadOnlyOn, graceDay, Panel()),
+                brand.Email!, brand.Name, integrationEvent.PlanSelected ? integrationEvent.PlanName : null, integrationEvent.PeriodStart, today, integrationEvent.ReadOnlyOn, graceDay, Panel()),
             ct);
     }
 

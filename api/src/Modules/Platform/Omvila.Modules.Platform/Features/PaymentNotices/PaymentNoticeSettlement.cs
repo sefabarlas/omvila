@@ -97,15 +97,15 @@ internal sealed class PaymentNoticeSettlement(
     {
         var subscription = await db.Subscriptions.SingleAsync(s => s.BrandId == notice.BrandId, ct);
         var periodStart = subscription.Status == SubscriptionStatus.Trialing ? subscription.NextPeriod().Start : subscription.CurrentPeriodStart;
-        var recorded = subscription.RecordPayment(periodStart, SubscriptionPaymentMethod.BankTransfer);
+        // Kural: T-192 — plan fatura kesildikten sonra değiştiyse ödenen dönem kesilmiş faturanınkidir.
+        var issued = await db.Invoices.SingleOrDefaultAsync(i => i.SubscriptionId == subscription.Id && i.PeriodStart == periodStart, ct);
+        var recorded = subscription.RecordPayment(periodStart, SubscriptionPaymentMethod.BankTransfer, now, issued?.BillingCycle);
         if (!recorded.IsSuccess)
         {
             return recorded.Error;
         }
 
-        var invoice = await db.Invoices.SingleOrDefaultAsync(
-                i => i.SubscriptionId == subscription.Id && i.PeriodStart == subscription.CurrentPeriodStart, ct)
-            ?? await billing.IssueForCurrentPeriodAsync(subscription, now, ct);
+        var invoice = issued ?? await billing.IssueForCurrentPeriodAsync(subscription, now, ct);
         if (invoice is null)
         {
             return (Guid?)null;

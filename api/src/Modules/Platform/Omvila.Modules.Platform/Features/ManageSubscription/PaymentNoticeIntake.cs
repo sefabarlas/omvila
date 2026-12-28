@@ -64,7 +64,7 @@ internal sealed class PaymentNoticeIntake(
         var now = clock.GetCurrentInstant();
         var notice = package is null
             ? PaymentNotice.ForSubscription(
-                ids.New(), subscription, (await billing.AmountAsync(subscription, ct))?.TotalMinor, channel, senderName, userId, now)
+                ids.New(), subscription, (await billing.AmountDueAsync(subscription, ct))?.AmountMinor, channel, senderName, userId, now)
             : PaymentNotice.ForCredits(ids.New(), subscription, package, channel, senderName, userId, now);
         if (receipt is not null)
         {
