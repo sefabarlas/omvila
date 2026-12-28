@@ -106,7 +106,7 @@ export const guides = {
     answer:
       'İyi bir fiyat listesinde hizmetin adı, neyi kapsadığı, vergiler dâhil fiyatı ve fiyatın başladığı tarih yazar. Saç boyuna göre değişen işlemi tek satıra sıkıştırmayın, her boyu ayrı satır yapın. Hazır Excel şablonunu doldurup A4 yazdırabilirsiniz.',
     published: '2026-12-27',
-    updated: '2026-12-27',
+    updated: '2026-12-28',
   },
   noShow: {
     slug: 'randevuya-gelmeyen-musteri',
