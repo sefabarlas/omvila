@@ -18,6 +18,7 @@ import {
   withVat,
 } from './pricing';
 import type { Plan, Pricing } from './pricing';
+import { site } from './site';
 
 const base: Pricing = { ...pricing, trialDays: 30, pastDueGraceDays: 5 };
 
@@ -100,6 +101,13 @@ describe('plan metinleri', () => {
   it('deneme süresi ve ödeme gecikmesi yapılandırmadan', () => {
     expect(trialText(base)).toBe('30 gün ücretsiz');
     expect(trialEndAnswer(base)).toContain('5 gün hatırlatma');
+  });
+
+  it('deneme cevabı salt okunur süresini söyler, süresiz saklama vaat etmez', () => {
+    const answer = trialEndAnswer(base);
+    expect(answer).toContain(`${String(site.readOnlyToCancelledDays)} gün salt okunur`);
+    expect(answer).toContain('abonelik iptal edilir');
+    expect(answer).not.toContain('silinmez');
   });
 
   it('kartla ödeme kapalıyken yalnız havale anılır (T-06)', () => {
