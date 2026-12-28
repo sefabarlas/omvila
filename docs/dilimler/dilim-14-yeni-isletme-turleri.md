@@ -1,6 +1,6 @@
 # Dilim 14: Yeni işletme türleri, ilk dalga (E1)
 
-> Kapsam, PR planı ve K1–K3 ürün sahibince onaylandı (28 Aralık 2026). Tasarım onayı bekliyor. Hazır listelerin içeriği taslaktır ([T-191](../acik-sorular.md)).
+> Kapsam, PR planı ve K1–K3 ürün sahibince onaylandı (28 Aralık 2026). Kayıt ve müşteri ekranlarının tasarımı da onaylandı; tanıtım sayfaları da onaylandı. Bildirim metinleri ve randevu kartındaki cümle izin bekliyor. Hazır listelerin içeriği taslaktır ([T-191](../acik-sorular.md)).
 
 ## Amaç
 Randevuyla çalışan altı işletme türü daha OMVILA'ya kendi adıyla kaydolur, kendi hazır hizmet listesiyle başlar ve müşterisi "salon" sözüyle karşılaşmaz. Müsaitlik motoru değişmez: bir uzman, bir müşteri, işletmenin yerinde. Yol haritası: [Faz E](../urun/yol-haritasi.md).
@@ -46,6 +46,16 @@ Tasarım önce güncellenir ([tasarim-akisi.md](../standartlar/tasarim-akisi.md)
 | Tanıtım sitesi | Altı yeni sayfa, alt bilgi | Masaüstü ve mobil |
 
 Her ekranın açık ve koyu hâli vardır.
+
+### Tasarım durumu (28 Aralık 2026)
+- **Onaylandı:** salon paneli (Kayit, AyarlarIsletme), OMVILA İşletme (Kayit, IsletmeBilgileri), rezervasyon sayfası ve müşteri uygulaması; açık ve koyu.
+- **On üç tür çip olarak kalır.** Yeni bileşen ya da ekran gerekmez; form kayar, alttaki buton sabit durur.
+- **Müşteriye "işletmeniz" denmez** (kendi işletmesi sanılır). "Salonunuzun bağlantısı" → "işletmenin bağlantısı", "Henüz bir salonunuz yok" → "Henüz bir işletme yok".
+- **"Yerinde" yalnız ödeme yeri içindir** ("Yerinde ödenecek", "350 ₺ yerinde"); paket "işletmede kullanılır".
+- **Açık:** randevu kartındaki "Salon onaylayınca haber vereceğiz" tasarım sistemi bileşeninin (`AppointmentTicket`) içindedir; ürün sahibi onayı ve ayrı PR ister.
+- **Açık:** Bildirim ve dağıtım tuvali (SMS, push, e-posta metinleri) hazırdır, henüz yayımlanmadı. Mağaza görselleri kapsam dışıdır.
+- **Onaylandı:** altı tanıtım sayfası (DovmePiercing, PetKuaforu, KisiselAntrenor, OzelDers, FotografStudyosu, Danismanlik; masaüstü ve mobil). Alt bilgide "İşletme türleri" iki sütuna çıkar; yayındaki sayfaların görüntüleri de güncellendi. Son dört Rehber yazısının (T-190) alt bilgisi de güncellendi.
+- **Sayfalarda söz verilmeyenler:** grup dersi, evcil hayvan veya öğrenci kaydı, sağlık bilgisi, fotoğraf teslimi, görüntülü görüşme bağlantısı.
 
 ## Sözleşme ve veri
 - Yeni uç yok. `IndustryCode`'a altı değer eklenir.
