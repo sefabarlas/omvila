@@ -247,4 +247,83 @@ void main() {
     await submit(tester, 'Hizmeti ekle');
     expect(find.text('Bu adda bir hizmet zaten var.'), findsOneWidget);
   });
+
+  // Kural: alan-modeli.md § Service "Pasifleştirme" (B8, T-193).
+  group('pasifleştir', () {
+    Future<Harness> openKesim(WidgetTester tester) async {
+      final h = await open(tester);
+      h.api.reply('GET', kesim, listed(0));
+      await tester.tap(find.text('Saç kesimi'));
+      await tester.pumpAndSettle();
+      return h;
+    }
+
+    testWidgets('onaydan sonra yalnız durum yazılır ve listeye döner', (
+      tester,
+    ) async {
+      final h = await openKesim(tester);
+      h.api.reply('PUT', kesim, {...listed(0), 'isActive': false});
+      await tap(tester, find.text('Hizmeti pasifleştir'));
+      expect(find.text('Saç kesimi pasifleştirilsin mi?'), findsOneWidget);
+      await tester.tap(find.text('Vazgeç'));
+      await tester.pumpAndSettle();
+      expect(h.api.to('PUT', kesim), isEmpty);
+
+      await tap(tester, find.text('Hizmeti pasifleştir'));
+      h.api.reply('GET', servicesPath, {
+        'items': [
+          for (final (i, s)
+              in (catalogServicesJson()['items']! as List).indexed)
+            if (i == 0) {...listed(0), 'isActive': false} else s,
+        ],
+      });
+      await tester.tap(find.text('Pasifleştir'));
+      await tester.pumpAndSettle();
+      final body = h.api.to('PUT', kesim).single.body! as Map<String, Object?>;
+      expect(body['isActive'], false);
+      expect(body['price'], listed(0)['price']);
+      expect(find.text('Saç kesimi pasifleştirildi'), findsOneWidget);
+      expect(find.text('Pasif · 1'), findsOneWidget);
+      expect(find.text('5 hizmet · 3 kategori · Kadıköy fiyatları'), findsOne);
+    });
+
+    testWidgets('kullanımdaki hizmette nerede kullanıldığı yazar', (
+      tester,
+    ) async {
+      final h = await openKesim(tester);
+      h.api.reply('PUT', kesim, {
+        'code': 'service_in_use',
+        'meta': {
+          'packageNames': ['Kesim paketi'],
+          'remainingSessions': 7,
+          'customerCount': 3,
+          'isLoyaltyReward': false,
+          'unusedRewardCount': 0,
+        },
+      }, status: 409);
+      await tap(tester, find.text('Hizmeti pasifleştir'));
+      await tester.tap(find.text('Pasifleştir'));
+      await tester.pumpAndSettle();
+      expect(find.text('Saç kesimi kullanımda'), findsOneWidget);
+      expect(find.text('Kesim paketi'), findsOneWidget);
+      expect(find.text('7 seans · 3 müşteri'), findsOneWidget);
+      expect(find.text('Sadakat kartı hediyesi'), findsNothing);
+      await tester.tap(find.text('Kapat'));
+      await tester.pumpAndSettle();
+      expect(find.text('Saç kesimi kullanımda'), findsNothing);
+      expect(find.text('Hizmeti pasifleştir'), findsOneWidget);
+    });
+
+    testWidgets('yeni hizmette düğme yok', (tester) async {
+      await open(tester);
+      await tester.tap(find.text('Hizmet'));
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.text('Online randevuya açık'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(find.text('Hizmeti pasifleştir'), findsNothing);
+    });
+  });
 }

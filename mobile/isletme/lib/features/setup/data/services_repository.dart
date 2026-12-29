@@ -18,10 +18,12 @@ Future<T> _call<T>(Future<Response<T>> Function() request) async {
 }
 
 /// Hizmetler ekranının verisi: seçili şubenin fiyatlarıyla hizmetler ve
-/// kategoriler.
+/// kategoriler. Pasif hizmetler (B8) ayrı listededir; seçimlerde ve sayılarda
+/// yer almaz.
 typedef ServicesData = ({
   String branchName,
   List<Service> services,
+  List<Service> inactive,
   List<ServiceCategory> categories,
 });
 
@@ -31,12 +33,24 @@ final FutureProvider<ServicesData> catalogServicesProvider =
       final api = ref.watch(apiProvider).getManageCatalogApi();
       final branch = await watchCurrentBranch(ref);
       final (services, categories) = await (
-        _call(() => api.manageListServices(branchId: branch.id)),
+        _call(
+          () => api.manageListServices(
+            branchId: branch.id,
+            includeInactive: true,
+          ),
+        ),
         _call(api.manageListServiceCategories),
       ).wait;
       return (
         branchName: branch.name,
-        services: services.items,
+        services: [
+          for (final s in services.items)
+            if (s.isActive) s,
+        ],
+        inactive: [
+          for (final s in services.items)
+            if (!s.isActive) s,
+        ],
         categories: [
           for (final c in [
             ...categories.items,
@@ -106,7 +120,10 @@ final FutureProviderFamily<ServiceFormData, String?> serviceFormProvider =
 
       final resolved = serviceId == null
           ? null
-          : catalog.services.firstWhere((s) => s.id == serviceId);
+          : [
+              ...catalog.services,
+              ...catalog.inactive,
+            ].firstWhere((s) => s.id == serviceId);
       final base = serviceId == null
           ? null
           : await _call(
@@ -199,6 +216,27 @@ class CatalogActions {
       }
     }
 
+    _ref
+      ..invalidate(catalogServicesProvider)
+      ..invalidate(onboardingProvider);
+  }
+
+  /// Pasifleştirir veya etkinleştirir (B8): güncel genel kayıt okunur, yalnız
+  /// durum değişir; fiyat, personel ve aşamalar korunur.
+  Future<void> setServiceActive(
+    String serviceId, {
+    required bool active,
+  }) async {
+    final current = await _call(
+      () => _api.manageGetService(serviceId: serviceId),
+    );
+    await _call(
+      () => _api.manageUpdateService(
+        ifMatch: ifMatch(current.version),
+        serviceId: serviceId,
+        serviceWrite: withActive(current, active: active),
+      ),
+    );
     _ref
       ..invalidate(catalogServicesProvider)
       ..invalidate(onboardingProvider);

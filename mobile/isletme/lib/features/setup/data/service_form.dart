@@ -212,3 +212,54 @@ String depositModeLabel(DepositRuleModeEnum mode) => switch (mode) {
   DepositRuleModeEnum.never => 'Yok',
   _ => 'Genel ayar',
 };
+
+/// Kaydın yazma gövdesi, yalnız durumu değişmiş (PUT tam gövde ister).
+ServiceWrite withActive(Service s, {required bool active}) => ServiceWrite(
+  categoryId: s.categoryId,
+  name: s.name,
+  description: s.description,
+  durationMinutes: s.durationMinutes,
+  price: s.price,
+  priceDisplay: s.priceDisplay == ServicePriceDisplayEnum.startingFrom
+      ? ServiceWritePriceDisplayEnum.startingFrom
+      : ServiceWritePriceDisplayEnum.fixed,
+  bufferBeforeMinutes: s.bufferBeforeMinutes,
+  bufferAfterMinutes: s.bufferAfterMinutes,
+  deposit: s.deposit,
+  requiresApproval: s.requiresApproval,
+  minNoticeMinutes: s.minNoticeMinutes,
+  maxAdvanceDays: s.maxAdvanceDays,
+  resourceTypeId: s.resourceTypeId,
+  isOnlineBookable: s.isOnlineBookable,
+  isActive: active,
+  sortOrder: s.sortOrder,
+  stages: s.stages,
+  staffIds: s.staffIds,
+);
+
+/// `service_in_use` (409) yanıtının satırları (HizmetPasifEngel): satıştaki
+/// paket, kalan paket seansı, sadakat kartı hediyesi.
+List<(String, String)> serviceUsageRows(
+  Map<String, dynamic> meta,
+  String serviceName,
+) {
+  int count(String key) => switch (meta[key]) {
+    final num n => n.toInt(),
+    _ => 0,
+  };
+  final packages = switch (meta['packageNames']) {
+    final List<Object?> names => names.whereType<String>().toList(),
+    _ => const <String>[],
+  };
+  return [
+    if (packages.isNotEmpty) ('Satıştaki paket', packages.join(', ')),
+    if (count('remainingSessions') > 0)
+      (
+        'Kalan paket seansı',
+        '${count('remainingSessions')} seans · '
+            '${count('customerCount')} müşteri',
+      ),
+    if (meta['isLoyaltyReward'] == true || count('unusedRewardCount') > 0)
+      ('Sadakat kartı hediyesi', serviceName),
+  ];
+}
