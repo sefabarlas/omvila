@@ -44,7 +44,7 @@ public static class NotificationEvents
 
     /// <summary>
     /// Kapora süresinde gelmedi, randevu sistemce iptal edildi (A5, kapora vardı): "{salon}: {tutar} TL kapora {süre} içinde
-    /// gelmediği için {tarih} {saat} randevunuz iptal edildi. Havale yaptıysanız salonu arayın." Yalnız SMS.
+    /// gelmediği için {tarih} {saat} randevunuz iptal edildi. Havale yaptıysanız bizi arayın." Yalnız SMS.
     /// </summary>
     public const string DepositNotReceived = "deposit.not_received";
 

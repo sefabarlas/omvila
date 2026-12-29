@@ -39,8 +39,8 @@ describe('salon sayfası', () => {
 
     const status = screen.getByRole('status');
     expect(status.textContent).toContain('Kuaför Defne şu an online randevu almıyor.');
-    expect(status.textContent).toContain('Randevu için salonu arayabilirsiniz.');
-    const call = screen.getByRole('link', { name: 'Salonu ara' });
+    expect(status.textContent).toContain('Randevu için işletmeyi arayabilirsiniz.');
+    const call = screen.getByRole('link', { name: 'İşletmeyi ara' });
     expect(call.getAttribute('href')).toBe('tel:+905321234567');
   });
 

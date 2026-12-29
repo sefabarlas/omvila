@@ -1,6 +1,6 @@
 # Dilim 14: Yeni işletme türleri, ilk dalga (E1)
 
-> Kapsam, PR planı ve K1–K3 ürün sahibince onaylandı (28 Aralık 2026). Kayıt ve müşteri ekranlarının tasarımı da onaylandı; tanıtım sayfaları da onaylandı. Bildirim metinleri, randevu kartındaki cümle ve hazır hizmet listeleri 29 Aralık 2026'da onaylandı. Kalan varsayımlar: [T-191](../acik-sorular.md).
+> Kapsam, PR planı ve K1–K3 ürün sahibince onaylandı (28 Aralık 2026). Kayıt ve müşteri ekranlarının tasarımı da onaylandı; tanıtım sayfaları da onaylandı. Bildirim metinleri, randevu kartındaki cümle ve hazır hizmet listeleri 29 Aralık 2026'da onaylandı; "kapora gelmedi" SMS'i, aydınlatma metni, giriş ve galeri cümleleri ile sayfa adresleri de aynı gün karara bağlandı. Kalan varsayımlar: [T-191](../acik-sorular.md).
 
 ## Amaç
 Randevuyla çalışan altı işletme türü daha OMVILA'ya kendi adıyla kaydolur, kendi hazır hizmet listesiyle başlar ve müşterisi "salon" sözüyle karşılaşmaz. Müsaitlik motoru değişmez: bir uzman, bir müşteri, işletmenin yerinde. Yol haritası: [Faz E](../urun/yol-haritasi.md).
@@ -25,7 +25,7 @@ Listede yeni türler var olanlardan sonra, "Diğer"den önce gelir. "Diğer" kal
 - Müşterinin gördüğü metinlerin işletme türünden bağımsız yazılması (K1).
 - Altı tanıtım sayfası; metin ve düzen var olan işletme türü sayfalarının desenindedir.
 
-**Kapsam dışı:** grup dersi ve kontenjan (E2); oda ve cihaz takvimi (E3); evcil hayvan, öğrenci veya araç için ayrı kayıt ve alan; "Diğer" ile kaydolmuş işletmelerin türünün kendiliğinden değişmesi (sahip Ayarlar'dan değiştirir); salon panelinin ve OMVILA İşletme'nin kayıt dışındaki metinleri; "Salon" ve "Salon Plus" plan adları.
+**Kapsam dışı:** grup dersi ve kontenjan (E2); oda ve cihaz takvimi (E3); evcil hayvan, öğrenci veya araç için ayrı kayıt ve alan; "Diğer" ile kaydolmuş işletmelerin türünün kendiliğinden değişmesi (sahip Ayarlar'dan değiştirir); salon panelinin ve OMVILA İşletme'nin kayıt, giriş ve galeri dışındaki metinleri; "Salon" ve "Salon Plus" plan adları.
 
 ## Kararlar (ürün sahibi, 28 Aralık 2026)
 - **K1 Metin.** Müşterinin gördüğü metinlerde "salon" yerine "işletme" yazılır ("İşletmeyi ara", "İşletme onaylayınca haber vereceğiz"). Tutar satırındaki "Salonda ödenecek" → "Yerinde ödenecek". WhatsApp şablonları zaten "İşletme" yazar, değişmez ve yeniden Meta onayı gerekmez. Kayıt ekranındaki tanıtım cümlesi de değişir.
@@ -38,6 +38,8 @@ Tasarım önce güncellenir ([tasarim-akisi.md](../standartlar/tasarim-akisi.md)
 | Yüzey | Ekran | Değişiklik |
 |---|---|---|
 | Salon paneli | Kayit | Tür listesi; soldaki "Salonunuzun bütün günü tek ekranda" cümlesi |
+| Salon paneli | Giris, GirisKod, GaleriKirp | Giriş cümlesi ve galeri metinleri "işletme" der |
+| İşletme uygulaması | RezervasyonSayfasi | Galeri açıklaması "işletme" der |
 | Salon paneli | AyarlarIsletme | Kategori listesi; galeri açıklamasındaki "salon kartı" |
 | OMVILA İşletme | Kayit, IsletmeBilgileri | On üç tür; çip düzeni uzadığı için çözüm tasarımda |
 | Rezervasyon sayfası | "Salon" geçen bütün ekranlar | Metin (K1) |

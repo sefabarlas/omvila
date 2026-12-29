@@ -54,7 +54,7 @@ export function planText(appointment: PublicAppointment): string {
   // Askıdaki marka (T-189): saat değişikliği kapalı, son süre gelmez; "süresi geçti" yazılmaz.
   const rescheduleClosed = !canReschedule && !rescheduleDeadlineUtc;
   if (!canCancel && !canReschedule) {
-    return 'Online değişiklik süresi geçti. Saati değiştirmek veya iptal etmek için salonu arayın.';
+    return 'Online değişiklik süresi geçti. Saati değiştirmek veya iptal etmek için işletmeyi arayın.';
   }
   const parts: string[] = [];
   if (canCancel && cancelDeadlineUtc) {
@@ -62,16 +62,16 @@ export function planText(appointment: PublicAppointment): string {
       `Randevudan ${String(hoursBefore(startUtc, cancelDeadlineUtc))} saat öncesine kadar iptal edebilirsiniz.`,
     );
   } else if (!canCancel) {
-    parts.push('Online iptal süresi geçti; iptal için salonu arayın.');
+    parts.push('Online iptal süresi geçti; iptal için işletmeyi arayın.');
   }
   if (canReschedule && rescheduleDeadlineUtc) {
     parts.push(
       `Saati değiştirmek için ${String(hoursBefore(startUtc, rescheduleDeadlineUtc))} saat öncesine kadar süreniz var.`,
     );
   } else if (rescheduleClosed) {
-    parts.push('Online randevu kapalı. Yeni saat için salonu arayın.');
+    parts.push('Online randevu kapalı. Yeni saat için işletmeyi arayın.');
   } else if (!canReschedule) {
-    parts.push('Saat değişikliği süresi geçti; yeni saat için salonu arayın.');
+    parts.push('Saat değişikliği süresi geçti; yeni saat için işletmeyi arayın.');
   }
   return parts.length > 0 ? parts.join(' ') : 'Randevunuzu buradan değiştirebilirsiniz.';
 }

@@ -14,9 +14,9 @@ interface SummaryCardProps {
   place: string;
   /** Başlığın sağındaki eylem ("Değiştir"). */
   action?: ReactNode;
-  /** Onay ekranında kapora (YROnay.png): "Kapora (havale ile) −150 ₺" ve "Salonda ödenecek" = toplam − kapora. */
+  /** Onay ekranında kapora (YROnay.png): "Kapora (havale ile) −150 ₺" ve "Yerinde ödenecek" = toplam − kapora. */
   deposit?: Money | null;
-  /** Paketten düşülen kalemlerin hizmetleri (Onay.png): fiyat yerine "Paketten", "Salonda ödenecek"e girmez. */
+  /** Paketten düşülen kalemlerin hizmetleri (Onay.png): fiyat yerine "Paketten", "Yerinde ödenecek"e girmez. */
   packaged?: readonly string[];
 }
 
@@ -76,7 +76,7 @@ export function SummaryCard({
       ) : null}
       {due ? (
         <p className={styles.total}>
-          <span>Salonda ödenecek</span>
+          <span>Yerinde ödenecek</span>
           <span className={styles.amount}>{summary.startingFrom ? `${due}'den` : due}</span>
         </p>
       ) : null}

@@ -13,12 +13,12 @@ const photo = (n: number) => ({
 describe('SalonGallery', () => {
   it('fotoğrafları sırayla, sıra numaralı adlarla gösterir', () => {
     render(<SalonGallery photos={[photo(1), photo(2), photo(3)]} />);
-    const section = screen.getByRole('region', { name: 'Salonun fotoğrafları' });
+    const section = screen.getByRole('region', { name: 'İşletmenin fotoğrafları' });
     const images = within(section).getAllByRole('img');
     expect(images.map((image) => image.getAttribute('alt'))).toEqual([
-      'Salon fotoğrafı 1 / 3',
-      'Salon fotoğrafı 2 / 3',
-      'Salon fotoğrafı 3 / 3',
+      'İşletme fotoğrafı 1 / 3',
+      'İşletme fotoğrafı 2 / 3',
+      'İşletme fotoğrafı 3 / 3',
     ]);
     expect(images[0]?.getAttribute('src')).toBe(photo(1).url);
     expect(images[2]?.getAttribute('loading')).toBe('lazy');

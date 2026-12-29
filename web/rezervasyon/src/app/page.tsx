@@ -13,8 +13,8 @@ export default function HomePage() {
   return (
     <StatePage
       icon={<Link2 size={24} />}
-      title="Salonun bağlantısını açın"
-      description="Randevu almak için salonunuzun paylaştığı bağlantıyı veya QR kodu kullanın."
+      title="İşletmenin bağlantısını açın"
+      description="Randevu almak için işletmenin paylaştığı bağlantıyı veya QR kodu kullanın."
     />
   );
 }

@@ -45,7 +45,7 @@ export function cancellationText(salonName: string, cancellation: Cancellation |
       return `${salonName} talebinizi zamanında yanıtlayamadı. Başka bir saat seçerek yeni randevu alabilirsiniz.`;
     default:
       return cancellation?.cancelledBy === 'Customer'
-        ? 'İptal salona bildirildi. Yeni randevu için salon sayfasını açabilirsiniz.'
-        : 'Yeni randevu için salon sayfasını açabilir veya salonu arayabilirsiniz.';
+        ? 'İptal işletmeye bildirildi. Yeni randevu için işletme sayfasını açabilirsiniz.'
+        : 'Yeni randevu için işletme sayfasını açabilir veya işletmeyi arayabilirsiniz.';
   }
 }

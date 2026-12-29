@@ -107,7 +107,7 @@ describe('Randevum (/r/[code])', () => {
     const rows = within(screen.getByRole('region', { name: 'Hizmetler ve tutar' }));
     expect(rows.getByText('500 ₺')).toBeTruthy();
     expect(rows.getByText('250 ₺')).toBeTruthy();
-    expect(rows.getByText('Salonda ödenecek')).toBeTruthy();
+    expect(rows.getByText('Yerinde ödenecek')).toBeTruthy();
     expect(rows.getByText('750 ₺')).toBeTruthy();
     expect(
       planCard().getByText(
@@ -116,7 +116,7 @@ describe('Randevum (/r/[code])', () => {
     ).toBeTruthy();
     expect(planCard().getByRole('button', { name: 'Saati değiştir' })).toBeTruthy();
     expect(planCard().getByRole('button', { name: 'Randevuyu iptal et' })).toBeTruthy();
-    expect(planCard().queryByRole('link', { name: 'Salonu ara' })).toBeNull();
+    expect(planCard().queryByRole('link', { name: 'İşletmeyi ara' })).toBeNull();
     expect(screen.getByRole('link', { name: 'Yol tarifi' }).getAttribute('href')).toContain(
       encodeURIComponent('Moda Cad. 42, Kadıköy'),
     );
@@ -151,14 +151,14 @@ describe('Randevum (/r/[code])', () => {
 
     await screen.findByRole('heading', { name: 'Plan değişti mi?' });
     expect(
-      planCard().getByText(/Online randevu kapalı\. Yeni saat için salonu arayın\.$/),
+      planCard().getByText(/Online randevu kapalı\. Yeni saat için işletmeyi arayın\.$/),
     ).toBeTruthy();
     expect(planCard().queryByRole('button', { name: 'Saati değiştir' })).toBeNull();
     expect(planCard().getByRole('button', { name: 'Randevuyu iptal et' })).toBeTruthy();
-    expect(planCard().getByRole('link', { name: 'Salonu ara' })).toBeTruthy();
+    expect(planCard().getByRole('link', { name: 'İşletmeyi ara' })).toBeTruthy();
   });
 
-  it('süre geçmişse butonların yerine "Salonu ara" (kriter 10)', async () => {
+  it('süre geçmişse butonların yerine "İşletmeyi ara" (kriter 10)', async () => {
     mockLink({
       appointment: () =>
         linkAppointmentFixture({
@@ -177,10 +177,10 @@ describe('Randevum (/r/[code])', () => {
     expect(planCard().queryByRole('button', { name: 'Randevuyu iptal et' })).toBeNull();
     expect(
       planCard().getByText(
-        'Online değişiklik süresi geçti. Saati değiştirmek veya iptal etmek için salonu arayın.',
+        'Online değişiklik süresi geçti. Saati değiştirmek veya iptal etmek için işletmeyi arayın.',
       ),
     ).toBeTruthy();
-    const call = planCard().getByRole('link', { name: 'Salonu ara' });
+    const call = planCard().getByRole('link', { name: 'İşletmeyi ara' });
     expect(call.getAttribute('href')).toBe('tel:+905321234567');
   });
 });
@@ -247,7 +247,7 @@ describe('sadakat kartı (C6)', () => {
     renderPage();
     expect(await screen.findByText('1 hediye hakkınız var · Fön')).toBeTruthy();
     expect(
-      loyaltyCard().getByText('Randevunuzda salonda kullanılır · Son kullanım 31 Aralık'),
+      loyaltyCard().getByText('Randevunuzda işletmede kullanılır · Son kullanım 31 Aralık'),
     ).toBeTruthy();
   });
 
@@ -266,10 +266,10 @@ describe('sadakat kartı (C6)', () => {
     });
     renderPage();
     expect(await screen.findByText('2 hediye hakkınız var · Fön')).toBeTruthy();
-    expect(loyaltyCard().getByText('Randevunuzda salonda kullanılır')).toBeTruthy();
+    expect(loyaltyCard().getByText('Randevunuzda işletmede kullanılır')).toBeTruthy();
     expect(loyaltyCard().getByText('1 hediye hakkınız var · Manikür')).toBeTruthy();
     expect(
-      loyaltyCard().getByText('Randevunuzda salonda kullanılır · Son kullanım 15 Mart 2027'),
+      loyaltyCard().getByText('Randevunuzda işletmede kullanılır · Son kullanım 15 Mart 2027'),
     ).toBeTruthy();
   });
 
@@ -289,7 +289,9 @@ describe('onay bekleyen talep (Dilim 3)', () => {
     renderPage();
 
     expect(await screen.findByText('Randevunuz · Onay bekliyor')).toBeTruthy();
-    const card = screen.getByRole('heading', { name: 'Salon onayı bekleniyor' }).closest('section');
+    const card = screen
+      .getByRole('heading', { name: 'İşletme onayı bekleniyor' })
+      .closest('section');
     if (!card) throw new Error('kart yok');
     expect(
       within(card).getByText(
@@ -326,13 +328,13 @@ describe('onay bekleyen talep (Dilim 3)', () => {
       );
       expect(document.body.textContent).not.toMatch(/redd/i);
       expect(screen.queryByRole('heading', { name: 'Plan değişti mi?' })).toBeNull();
-      expect(screen.queryByRole('heading', { name: 'Salon onayı bekleniyor' })).toBeNull();
+      expect(screen.queryByRole('heading', { name: 'İşletme onayı bekleniyor' })).toBeNull();
     },
   );
 });
 
 describe('kapora (Dilim 4)', () => {
-  it('kapora bekleniyor: Havale ekranı, dört kopyalanabilir alan; bildirince "Salon onayı bekleniyor" (KK3, KK4)', async () => {
+  it('kapora bekleniyor: Havale ekranı, dört kopyalanabilir alan; bildirince "İşletme onayı bekleniyor" (KK3, KK4)', async () => {
     let reported = false;
     const calls = mockLink({
       appointment: () => linkDepositFixture(reported ? 'CustomerReported' : 'Awaiting'),
@@ -358,12 +360,12 @@ describe('kapora (Dilim 4)', () => {
     expect(planCard().getByRole('button', { name: 'Randevuyu iptal et' })).toBeTruthy();
     expect(screen.queryByText(/Onaylandı/)).toBeNull();
 
-    await user.click(screen.getByRole('button', { name: 'Havaleyi yaptım, salona bildir' }));
-    expect(await screen.findByRole('heading', { name: 'Salon onayı bekleniyor' })).toBeTruthy();
+    await user.click(screen.getByRole('button', { name: 'Havaleyi yaptım, işletmeye bildir' }));
+    expect(await screen.findByRole('heading', { name: 'İşletme onayı bekleniyor' })).toBeTruthy();
     const report = calls.filter((call) => call.path === `${base}/deposit/report`);
     expect(report).toHaveLength(1);
     expect(report[0]?.ifMatch).toBeNull();
-    expect(screen.queryByRole('button', { name: 'Havaleyi yaptım, salona bildir' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Havaleyi yaptım, işletmeye bildir' })).toBeNull();
     // Bildirimden sonra iptal yeni ETag ile gider.
     await user.click(planCard().getByRole('button', { name: 'Randevuyu iptal et' }));
     await user.click(await screen.findByRole('radio', { name: 'Planım değişti' }));
@@ -373,12 +375,12 @@ describe('kapora (Dilim 4)', () => {
     });
   });
 
-  it('havale bildirilmişse "Salon onayı bekleniyor", bildirme butonu yok', async () => {
+  it('havale bildirilmişse "İşletme onayı bekleniyor", bildirme butonu yok', async () => {
     mockLink({ appointment: () => linkDepositFixture('CustomerReported') });
     renderPage();
-    expect(await screen.findByRole('heading', { name: 'Salon onayı bekleniyor' })).toBeTruthy();
+    expect(await screen.findByRole('heading', { name: 'İşletme onayı bekleniyor' })).toBeTruthy();
     expect(screen.getByText('Kapora bekleniyor')).toBeTruthy();
-    expect(screen.queryByRole('button', { name: 'Havaleyi yaptım, salona bildir' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Havaleyi yaptım, işletmeye bildir' })).toBeNull();
   });
 
   it('süre sayfa açıkken dolunca randevu yeniden okunur: "Kapora gelmedi" (KK6)', async () => {
@@ -406,21 +408,21 @@ describe('kapora (Dilim 4)', () => {
     expect(await screen.findByText('Kapora süresinde gelmedi, randevu iptal edildi.')).toBeTruthy();
     expect(screen.getByText('Randevunuz · İptal')).toBeTruthy();
     expect(screen.getByRole('heading', { name: 'Randevunuz iptal edildi' })).toBeTruthy();
-    expect(screen.getByRole('link', { name: 'Salonu ara' }).getAttribute('href')).toBe(
+    expect(screen.getByRole('link', { name: 'İşletmeyi ara' }).getAttribute('href')).toBe(
       'tel:+905321234567',
     );
     expect(gets(calls)).toHaveLength(2);
     vi.useRealTimers();
   });
 
-  it('kapora alındı: satır ve "Salonda ödenecek" = toplam − kapora (KK5)', async () => {
+  it('kapora alındı: satır ve "Yerinde ödenecek" = toplam − kapora (KK5)', async () => {
     mockLink({ appointment: () => linkDepositFixture('Received') });
     renderPage();
     expect(await screen.findByText('Randevunuz · Onaylandı')).toBeTruthy();
     const rows = within(screen.getByRole('region', { name: 'Hizmetler ve tutar' }));
     expect(rows.getByText('Kapora alındı (havale ile)')).toBeTruthy();
     expect(rows.getByText('−150 ₺')).toBeTruthy();
-    expect(rows.getByText('Salonda ödenecek')).toBeTruthy();
+    expect(rows.getByText('Yerinde ödenecek')).toBeTruthy();
     expect(rows.getByText('600 ₺')).toBeTruthy();
     expect(screen.queryByRole('heading', { name: 'Kaporayı havale ile gönderin' })).toBeNull();
   });
@@ -430,7 +432,7 @@ describe('kapora (Dilim 4)', () => {
     renderPage('cancel');
     expect(
       await screen.findByText(
-        '150 ₺ kaporanın iadesi salonun iade koşullarına bağlıdır. Ödeme salonun hesabına yapıldığı için iadeyi salon yapar.',
+        '150 ₺ kaporanın iadesi işletmenin iade koşullarına bağlıdır. Ödeme işletmenin hesabına yapıldığı için iadeyi işletme yapar.',
       ),
     ).toBeTruthy();
   });
@@ -448,7 +450,7 @@ describe('kapora (Dilim 4)', () => {
     expect(await screen.findByText('Kapora yeni saate aktarılır.')).toBeTruthy();
   });
 
-  it('salon iptalinde alınmış kapora: iade için salon iletişime geçer; iade işaretlenmişse "Salon iade etti"', async () => {
+  it('salon iptalinde alınmış kapora: iade için salon iletişime geçer; iade işaretlenmişse "İşletme iade etti"', async () => {
     const salonCancelled = {
       status: 'Cancelled' as const,
       displayStatus: 'Cancelled' as const,
@@ -465,14 +467,14 @@ describe('kapora (Dilim 4)', () => {
       <AppointmentManager code={accessCode} initialAction="view" clock={clock} />,
     );
     expect(
-      await screen.findByText(/Kapora iadesi için salon sizinle iletişime geçecek\./),
+      await screen.findByText(/Kapora iadesi için işletme sizinle iletişime geçecek\./),
     ).toBeTruthy();
     unmount();
 
     mockLink({ appointment: () => ({ ...linkDepositFixture('Refunded'), ...salonCancelled }) });
     renderPage();
     const rows = within(await screen.findByRole('region', { name: 'Hizmetler ve tutar' }));
-    expect(rows.getByText('Kapora · Salon iade etti')).toBeTruthy();
+    expect(rows.getByText('Kapora · İşletme iade etti')).toBeTruthy();
     expect(rows.getByText('100 ₺')).toBeTruthy();
   });
 });
@@ -552,7 +554,7 @@ describe('iptal', () => {
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 
-  it('cutoff_passed: "Salonu ara" deseni', async () => {
+  it('cutoff_passed: "İşletmeyi ara" deseni', async () => {
     let cutoff = false;
     mockLink({
       appointment: () =>
@@ -574,7 +576,7 @@ describe('iptal', () => {
 
     expect(await screen.findByText('Online değişiklik süresi geçti.')).toBeTruthy();
     await waitFor(() => {
-      expect(planCard().getByRole('link', { name: 'Salonu ara' })).toBeTruthy();
+      expect(planCard().getByRole('link', { name: 'İşletmeyi ara' })).toBeTruthy();
     });
     expect(planCard().queryByRole('button', { name: 'Randevuyu iptal et' })).toBeNull();
   });
@@ -653,7 +655,7 @@ describe('saat değiştir', () => {
     });
   });
 
-  it('cutoff_passed: Randevum’a döner, "Salonu ara" (kriter 10)', async () => {
+  it('cutoff_passed: Randevum’a döner, "İşletmeyi ara" (kriter 10)', async () => {
     let cutoff = false;
     mockLink({
       appointment: () =>
@@ -672,7 +674,7 @@ describe('saat değiştir', () => {
 
     expect(await screen.findByText('Online değişiklik süresi geçti.')).toBeTruthy();
     await waitFor(() => {
-      expect(planCard().getByRole('link', { name: 'Salonu ara' })).toBeTruthy();
+      expect(planCard().getByRole('link', { name: 'İşletmeyi ara' })).toBeTruthy();
     });
     expect(planCard().queryByRole('button', { name: 'Saati değiştir' })).toBeNull();
     expect(planCard().getByRole('button', { name: 'Randevuyu iptal et' })).toBeTruthy();
