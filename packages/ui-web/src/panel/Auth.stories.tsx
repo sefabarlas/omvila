@@ -9,7 +9,10 @@ export default { title: 'Panel/Giriş' } satisfies StoryDefault;
 const challenge = { otpId: 'otp-1', phoneMasked: '0532 *** ** 05', resendAfterSeconds: 60 };
 
 export const KodAdimi = () => (
-  <AuthLayout sloganTitle="Her randevu tek yerde." sloganText="Salonunuzun bütün günü tek ekranda.">
+  <AuthLayout
+    sloganTitle="Her randevu tek yerde."
+    sloganText="İşletmenizin bütün günü tek ekranda."
+  >
     <CodeStep
       challenge={challenge}
       submitLabel="Giriş yap"

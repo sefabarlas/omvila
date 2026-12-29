@@ -41,6 +41,14 @@ describe('giriş', () => {
     });
   });
 
+  // Kural: T-191 (7): giriş ekranı her işletme türüne açık (salon-paneli/Giris).
+  it('tanıtım cümlesi "işletme" der, "salon" demez', async () => {
+    renderApp('/giris', { signedIn: false });
+    await screen.findByLabelText('Cep telefonu');
+    expect(screen.getByText(/İşletmenizin bütün günü tek ekranda/)).toBeTruthy();
+    expect(document.body.textContent).not.toMatch(/salonunuz/i);
+  });
+
   it('geçersiz telefon alan hatası', async () => {
     renderApp('/giris', { signedIn: false });
     await userEvent.type(await screen.findByLabelText('Cep telefonu'), '0212 555 12 34');
@@ -141,6 +149,44 @@ describe('kayıt', () => {
       businessName: 'Berber Kaan',
       industryCode: 'barber',
     });
+  });
+
+  // Kural: dilim-14 kabul kriteri 1 ve K1 (altı yeni tür "Diğer"den önce; tanıtım cümlesi her türe uyar).
+  it('yeni işletme türü seçilir ve o kodla kaydolur', async () => {
+    const calls: Record<string, unknown[]> = {};
+    renderApp('/kayit', { signedIn: false, verify: 'SignupRequired', calls });
+    const industry = await screen.findByLabelText<HTMLSelectElement>('Ne tür bir işletme?');
+    expect([...industry.options].map((option) => option.text)).toEqual([
+      'Kuaför',
+      'Berber',
+      'Güzellik salonu',
+      'Tırnak',
+      'Spa ve masaj',
+      'Diyetisyen',
+      'Dövme ve piercing',
+      'Pet kuaförü',
+      'Kişisel antrenör',
+      'Özel ders',
+      'Fotoğraf stüdyosu',
+      'Danışmanlık ve koçluk',
+      'Diğer',
+    ]);
+    expect(screen.getByText(/İşletmenizin bütün günü tek ekranda/)).toBeTruthy();
+
+    await userEvent.type(screen.getByLabelText('Adınız soyadınız'), 'Kaan Öztürk');
+    await userEvent.type(screen.getByLabelText('İşletme adı'), 'Kaan Dövme');
+    await userEvent.selectOptions(industry, 'Dövme ve piercing');
+    await userEvent.type(screen.getByLabelText('Cep telefonunuz'), '0532 418 77 05');
+    await userEvent.click(
+      screen.getByRole('checkbox', { name: 'Kullanım koşullarını okudum, kabul ediyorum' }),
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Doğrulama kodu gönder' }));
+    await userEvent.click(await screen.findByLabelText('Doğrulama kodu, hane 1'));
+    await userEvent.keyboard('482193');
+    await userEvent.click(screen.getByRole('button', { name: 'İşletmeyi oluştur' }));
+
+    await screen.findByRole('heading', { level: 1, name: 'Hoş geldiniz, Defne' });
+    expect(calls['/api/v1/manage/auth/signup']?.[0]).toMatchObject({ industryCode: 'tattoo' });
   });
 
   it('koşullar onaylanmadan ve kısa adla gönderilmez', async () => {
