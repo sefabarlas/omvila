@@ -1,4 +1,4 @@
-import { ApiProblem, unwrap } from '@omvila/api-client-ts';
+import { ApiProblem, ifMatch, unwrap } from '@omvila/api-client-ts';
 import type { components } from '@omvila/api-client-ts';
 import {
   infiniteQueryOptions,
@@ -14,6 +14,9 @@ import { queryKeys } from '@/app/query-keys';
 // Yalnız üretilmiş istemciyle (api-client-ts).
 export type SubscriptionDetail = components['schemas']['SubscriptionDetail'];
 export type SubscriptionInvoice = components['schemas']['SubscriptionInvoice'];
+export type SubscriptionPlan = components['schemas']['SubscriptionPlanOption'];
+export type SubscriptionPlanSelection = components['schemas']['SubscriptionPlanSelection'];
+export type BillingCycle = components['schemas']['BillingCycle'];
 export type CreditPackage = components['schemas']['CreditPackage'];
 export type CreditPurchaseInstructions = components['schemas']['CreditPurchaseInstructions'];
 export type OmvilaBankAccount = components['schemas']['OmvilaBankAccount'];
@@ -24,6 +27,33 @@ export function subscriptionQuery(api: Api) {
   return queryOptions({
     queryKey: queryKeys.subscription(),
     queryFn: () => unwrap(api.GET('/api/v1/manage/subscription')),
+  });
+}
+
+/** Seçilebilir planlar, fiyatları ve sınır bilgisi (manageListPlans; T-192). */
+export function subscriptionPlansQuery(api: Api) {
+  return queryOptions({
+    queryKey: queryKeys.subscriptionPlans(),
+    queryFn: () => unwrap(api.GET('/api/v1/manage/subscription/plans')),
+  });
+}
+
+/** "Planı seç" (manageSelectPlan, If-Match). Seçim fatura kesebilir: faturalar da tazelenir. */
+export function useSelectPlan() {
+  const api = useApi();
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ version, body }: { version: string; body: SubscriptionPlanSelection }) =>
+      unwrap(
+        api.POST('/api/v1/manage/subscription/plan', {
+          params: { header: ifMatch(version) },
+          body,
+        }),
+      ),
+    onSuccess: async (detail) => {
+      queryClient.setQueryData(queryKeys.subscription(), detail);
+      await queryClient.invalidateQueries({ queryKey: queryKeys.subscription() });
+    },
   });
 }
 

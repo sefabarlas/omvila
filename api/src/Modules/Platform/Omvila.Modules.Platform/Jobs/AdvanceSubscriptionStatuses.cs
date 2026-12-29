@@ -14,7 +14,7 @@ namespace Omvila.Modules.Platform.Jobs;
 /// <summary>
 /// AdvanceSubscriptionStatuses (durum-makinesi.md § 8; saatlik, idempotent). Platform bağlamında, OMVILA'nın faturalama gününe göre:
 /// deneme bitişine TrialEndingNoticeDays kala owner.trial_ending (bir kez); deneme bitti veya ödenmiş dönem bitti, ödeme yok
-/// → PastDue + dönem faturası (fiyat varsa) + owner.subscription_payment_failed (kart yok, T-06: havale bekleniyor);
+/// → PastDue + dönem faturası (plan seçildiyse ve fiyat varsa; T-192) + owner.subscription_payment_failed (kart yok, T-06: havale bekleniyor);
 /// PastDue + PastDueGraceDays → ReadOnly; ReadOnly + ReadOnlyToCancelledDays → Cancelled; Cancelled + CancelledArchiveDays
 /// → marka Archived (Tenancy.Contracts <see cref="IBrandBilling"/>, ADR-0006 K4). İşletmeye e-posta olayları (T-143): salt okunura
 /// ReadOnlyNoticeDays kala (bir kez), salt okunur olunca, iptal olunca ve arşive ArchiveNoticeDays kala (bir kez). Ödeme (havale eşleşmesi) durumu ayrıca
@@ -62,7 +62,8 @@ internal sealed partial class AdvanceSubscriptionStatuses(
             subscription.MarkTrialEndingNotified(now);
             await outbox.EnqueueAsync(
                 new SubscriptionTrialEnding(
-                    subscription.BrandId, subscription.TrialEndsOn!.Value, plans[subscription.PlanId], subscription.TrialLengthDays(), settings.PastDueGraceDays),
+                    subscription.BrandId, subscription.TrialEndsOn!.Value, plans[subscription.PlanId], subscription.TrialLengthDays(), settings.PastDueGraceDays,
+                    subscription.PlanSelectedUtc is not null),
                 ct);
         }
     }
@@ -87,7 +88,8 @@ internal sealed partial class AdvanceSubscriptionStatuses(
             var readOnlyOn = subscription.ReadOnlyOn(settings.PastDueGraceDays)!.Value;
             await outbox.EnqueueAsync(
                 new SubscriptionPastDue(
-                    subscription.BrandId, subscription.PastDueSince!.Value, readOnlyOn, subscription.CurrentPeriodStart, plans[subscription.PlanId]),
+                    subscription.BrandId, subscription.PastDueSince!.Value, readOnlyOn, subscription.CurrentPeriodStart, plans[subscription.PlanId],
+                    subscription.PlanSelectedUtc is not null),
                 ct);
             LogPastDue(logger, subscription.BrandId, invoice is not null);
         }

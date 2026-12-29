@@ -184,6 +184,10 @@ public sealed class SubscriptionTests(PostgresFixture db) : IAsyncLifetime
         await _api.ScalarAsync<int>("UPDATE platform.plans SET monthly_price_minor = 100000, included_branch_count = 1, extra_branch_price_minor = 25000 RETURNING 1");
         var amountDue = (await _api.GetAsync("/api/v1/manage/subscription", _token)).Body.GetProperty("amountDue");
         amountDue.GetProperty("amountMinor").GetInt64().ShouldBe(120000, "100.000 + %20 KDV");
+        // Kural: T-192 — fatura yalnız plan seçildiyse kesilir (seçim yoksa: SubscriptionPlanTests).
+        var trial = await _api.GetAsync("/api/v1/manage/subscription", _token);
+        (await _api.WriteAsync(HttpMethod.Post, "/api/v1/manage/subscription/plan", new { planCode = "salon_plus", billingCycle = "Monthly" }, _token, trial.ETag))
+            .Status.ShouldBe(200);
 
         await AdvanceToAsync(Instant.FromUtc(2026, 12, 9, 9, 0));
         await _api.RunJobAsync(AdvanceJob);
@@ -373,9 +377,9 @@ public sealed class SubscriptionTests(PostgresFixture db) : IAsyncLifetime
         (await _api.GetAsync("/api/v1/manage/session", _token)).Body.GetProperty("subscription").GetProperty("status").GetString().ShouldBe("PastDue");
         (await _api.GetAsync("/api/v1/manage/subscription/invoices", _token)).Body.GetProperty("items").GetArrayLength().ShouldBe(0);
         var failed = Emails().Single(e => string.Equals(e.EventCode, "owner.subscription_payment_failed", StringComparison.Ordinal));
-        failed.Subject.ShouldBe("Abonelik ödemeniz alınamadı");
+        failed.Subject.ShouldBe("Deneme süreniz bitti", "plan seçilmedi (T-192)");
         failed.TextBody.ShouldContain("16 Aralık: Panel salt okunur olur");
-        failed.HtmlBody.ShouldContain("Havale ile öde");
+        failed.HtmlBody.ShouldContain("Plan seç");
     }
 
     private EmailMessage SingleEmail(string eventCode) => Emails().Where(e => string.Equals(e.EventCode, eventCode, StringComparison.Ordinal)).ShouldHaveSingleItem();

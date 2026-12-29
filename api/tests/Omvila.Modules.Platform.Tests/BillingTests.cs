@@ -50,12 +50,14 @@ public sealed class BillingTests
     {
         var subscription = SubscriptionTests.Trial();
         var invoice = SubscriptionInvoice.Issue(
-            Guid.Parse("0193a8f0-0000-7000-8000-0000000000f1"), subscription, "OMV-2026-000001", new LocalDate(2026, 12, 9),
+            Guid.Parse("0193a8f0-0000-7000-8000-0000000000f1"), subscription, "Salon", "OMV-2026-000001", new LocalDate(2026, 12, 9),
             new LocalDate(2027, 1, 8), new InvoiceAmount(100000, 20000, Currency.TRY), Now);
 
         invoice.Status.ShouldBe(SubscriptionInvoiceStatus.Issued);
         invoice.DueOn.ShouldBe(new LocalDate(2026, 12, 9), "vade dönem başı");
         invoice.TotalMinor.ShouldBe(120000);
+        invoice.PlanName.ShouldBe("Salon", "kesildiği andaki plan (T-192)");
+        invoice.BillingCycle.ShouldBe(BillingCycle.Monthly);
         invoice.MarkPaid(SubscriptionPaymentMethod.BankTransfer, Now).IsSuccess.ShouldBeTrue();
         invoice.PaidVia.ShouldBe(SubscriptionPaymentMethod.BankTransfer);
         invoice.MarkPaid(SubscriptionPaymentMethod.BankTransfer, Now).Error!.Code.ShouldBe(ErrorCodes.InvalidStateTransition);

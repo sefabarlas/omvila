@@ -49,6 +49,13 @@ const kvkkScreen = async (page: Page) => {
   await expect(page.getByText('OMVILA standart aydınlatma metni')).toBeVisible();
   await expect(page.getByRole('table', { name: 'Silme talepleri' })).toBeVisible();
 };
+const planSelectScreen = async (page: Page) => {
+  await page.getByRole('button', { name: 'Plan seç' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Plan seç' });
+  await dialog.getByRole('radio', { name: 'Salon', exact: true }).check();
+  await expect(dialog.getByText('Ödenecek tutar (KDV dahil)')).toBeVisible();
+  await settle(page);
+};
 const rolesScreen = async (page: Page) => {
   await expect(
     page.getByRole('table', { name: 'Kullanıcılar' }).getByText('Deniz Kara'),
@@ -1206,7 +1213,7 @@ const screens: ScreenCase[] = [
     path: '/ayarlar/abonelik',
     name: 'AyarlarAbonelik',
     heading: 'Ayarlar',
-    setup: (page) => subscriptionDemo(page),
+    setup: (page) => subscriptionDemo(page, true, 'paid'),
     act: (page) =>
       expect(
         page.getByRole('region', { name: 'Faturalar' }).getByText('OMV-2026-000121'),
@@ -1228,12 +1235,50 @@ const screens: ScreenCase[] = [
     path: '/ayarlar/abonelik',
     name: 'AyarlarAbonelik899',
     heading: 'Ayarlar',
-    setup: (page) => subscriptionDemo(page),
+    setup: (page) => subscriptionDemo(page, true, 'paid'),
     act: (page) =>
       expect(
         page.getByRole('region', { name: 'Faturalar' }).getByText('OMV-2026-000121'),
       ).toBeVisible(),
     viewport: { width: 899, height: 1300 },
+  },
+  {
+    path: '/ayarlar/abonelik',
+    name: 'AyarlarAbonelikPlanYok',
+    heading: 'Ayarlar',
+    setup: (page) => subscriptionDemo(page, true, 'missing'),
+    act: (page) => expect(page.getByText('Önce planınızı seçin')).toBeVisible(),
+  },
+  {
+    path: '/ayarlar/abonelik',
+    name: 'AyarlarAbonelikPlanYok1199',
+    heading: 'Ayarlar',
+    setup: (page) => subscriptionDemo(page, true, 'missing'),
+    act: (page) => expect(page.getByText('Önce planınızı seçin')).toBeVisible(),
+    viewport: { width: 1199, height: 860 },
+  },
+  {
+    path: '/ayarlar/abonelik',
+    name: 'AyarlarAbonelikPlanSecili',
+    heading: 'Ayarlar',
+    setup: (page) => subscriptionDemo(page, true, 'selected'),
+    act: (page) =>
+      expect(page.getByRole('region', { name: 'Planınız' }).getByText(/Ayda 1\.290/)).toBeVisible(),
+  },
+  {
+    path: '/ayarlar/abonelik',
+    name: 'PlanSec',
+    heading: 'Ayarlar',
+    setup: (page) => subscriptionDemo(page, true, 'missing'),
+    act: planSelectScreen,
+  },
+  {
+    path: '/ayarlar/abonelik',
+    name: 'PlanSec899',
+    heading: 'Ayarlar',
+    setup: (page) => subscriptionDemo(page, true, 'missing'),
+    act: planSelectScreen,
+    viewport: { width: 899, height: 1100 },
   },
   {
     path: '/ayarlar/abonelik',

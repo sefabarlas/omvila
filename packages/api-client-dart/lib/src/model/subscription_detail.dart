@@ -37,6 +37,14 @@ class SubscriptionDetail {
 
     required  this.billingCycle,
 
+     this.version,
+
+     this.planSelected,
+
+     this.planChangeable,
+
+     this.hasOpenInvoice,
+
     required  this.paymentMethod,
 
     required  this.trialEndsOn,
@@ -99,6 +107,58 @@ class SubscriptionDetail {
 
 
   final BillingCycle billingCycle;
+
+
+
+      /// Kayıt sürümü; ETag ile aynı değer (manageSelectPlan If-Match). Sunucu her zaman döner
+  @JsonKey(
+    
+    name: r'version',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? version;
+
+
+
+      /// Plan seçildi mi (salon, platform ekibi veya eşleşen ödeme); false ise plan deneme planıdır ve fatura kesilmez (T-192). Sunucu her zaman döner
+  @JsonKey(
+    
+    name: r'planSelected',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final bool? planSelected;
+
+
+
+      /// Salon planı şimdi seçebilir mi (ilk ödeme gelmedi ve bekleyen abonelik havalesi yok; T-192). Sunucu her zaman döner
+  @JsonKey(
+    
+    name: r'planChangeable',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final bool? planChangeable;
+
+
+
+      /// Geçerli dönemin ödenmemiş faturası var mı; varsa plan değişikliği sonraki faturadan uygulanır (T-192). Sunucu her zaman döner
+  @JsonKey(
+    
+    name: r'hasOpenInvoice',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final bool? hasOpenInvoice;
 
 
 
@@ -224,7 +284,7 @@ class SubscriptionDetail {
 
 
 
-      /// Bir dönemin tutarı (plan fiyatı + ek şube ücreti, KDV dahil); fiyat tanımlı değilse null (\"Tutar\")
+      /// Ödenecek tutar, KDV dahil (\"Tutar\"). Geçerli dönemin ödenmemiş faturası varsa onun toplamı, yoksa bir dönemin tutarı (plan fiyatı + ek şube ücreti); fiyat tanımlı değilse null
   @JsonKey(
     
     name: r'amountDue',
@@ -283,6 +343,10 @@ class SubscriptionDetail {
       other.status == status &&
       other.plan == plan &&
       other.billingCycle == billingCycle &&
+      other.version == version &&
+      other.planSelected == planSelected &&
+      other.planChangeable == planChangeable &&
+      other.hasOpenInvoice == hasOpenInvoice &&
       other.paymentMethod == paymentMethod &&
       other.trialEndsOn == trialEndsOn &&
       other.currentPeriodStart == currentPeriodStart &&
@@ -302,6 +366,10 @@ class SubscriptionDetail {
         status.hashCode +
         plan.hashCode +
         billingCycle.hashCode +
+        version.hashCode +
+        planSelected.hashCode +
+        planChangeable.hashCode +
+        hasOpenInvoice.hashCode +
         (paymentMethod == null ? 0 : paymentMethod.hashCode) +
         (trialEndsOn == null ? 0 : trialEndsOn.hashCode) +
         currentPeriodStart.hashCode +

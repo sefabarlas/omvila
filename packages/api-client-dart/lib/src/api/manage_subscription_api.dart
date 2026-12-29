@@ -23,6 +23,8 @@ import 'package:omvila_api/src/model/payment_notice_summary.dart';
 import 'package:omvila_api/src/model/problem.dart';
 import 'package:omvila_api/src/model/subscription_detail.dart';
 import 'package:omvila_api/src/model/subscription_invoice_page.dart';
+import 'package:omvila_api/src/model/subscription_plan_list.dart';
+import 'package:omvila_api/src/model/subscription_plan_selection.dart';
 
 class ManageSubscriptionApi {
 
@@ -262,7 +264,7 @@ _responseData = rawData == null ? null : rawData as Uint8List;
   }
 
   /// OMVILA aboneliği (Ayarlar → Abonelik ve fatura)
-  /// AyarlarAbonelik ekranı: deneme/gecikme şeridi, \&quot;PLAN Salon · aylık · deneme\&quot;, \&quot;ŞUBE 2 · 1 dahil + 1 ek şube\&quot;, \&quot;PERSONEL 5 · … dahil\&quot; kartları ve \&quot;Havale / EFT ile öde\&quot; kutusu (Alıcı, IBAN, Açıklama ABN-…, Tutar). Faturalar ayrı uçtadır (manageListInvoices). Fiyat ve OMVILA hesap bilgisi yapılandırmadan okunur (S-14): plan fiyatı tanımlı değilse amountDue null, OMVILA hesabı tanımlı değilse omvilaBankAccount null döner; istemci bu alanları boş gösterir, köşeli parantezli yer tutucu yazmaz. Boş sınır (includedBranchCount, staffLimit) sınırsız demektir. transferCode markanın sabit abonelik kodudur (ABN-…); her dönem aynıdır. Kartla ödeme (T-06) sözleşmede yoktur; kart alanı eklenince geriye uyumlu gelir. Salt okunur abonelikte de çağrılabilir. İzin: subscription.manage (yalnız Owner); diğer roller 403 forbidden. 
+  /// AyarlarAbonelik ekranı: deneme/gecikme şeridi, \&quot;PLAN Salon · aylık · deneme\&quot;, \&quot;ŞUBE 2 · 1 dahil + 1 ek şube\&quot;, \&quot;PERSONEL 5 · … dahil\&quot; kartları ve \&quot;Havale / EFT ile öde\&quot; kutusu (Alıcı, IBAN, Açıklama ABN-…, Tutar). Faturalar ayrı uçtadır (manageListInvoices). Fiyat ve OMVILA hesap bilgisi yapılandırmadan okunur (S-14): plan fiyatı tanımlı değilse amountDue null, OMVILA hesabı tanımlı değilse omvilaBankAccount null döner; istemci bu alanları boş gösterir, köşeli parantezli yer tutucu yazmaz. Boş sınır (includedBranchCount, staffLimit) sınırsız demektir. transferCode markanın sabit abonelik kodudur (ABN-…); her dönem aynıdır. Kartla ödeme (T-06) sözleşmede yoktur; kart alanı eklenince geriye uyumlu gelir. planSelected false iken plan deneme planıdır (T-192): salon plan seçmeden fatura kesilmez; ekran plan adı yerine \&quot;Seçilmedi\&quot; gösterir ve havale bilgisinden önce plan seçimini ister. planChangeable true iken salon planını manageSelectPlan ile seçer veya değiştirir (ETag o uca If-Match olarak gider). Salt okunur abonelikte de çağrılabilir. İzin: subscription.manage (yalnız Owner); diğer roller 403 forbidden. 
   ///
   /// Parameters:
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
@@ -488,6 +490,82 @@ _responseData = rawData == null ? null : deserialize<SubscriptionInvoicePage, Su
     }
 
     return Response<SubscriptionInvoicePage>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Seçilebilir planlar (\&quot;Plan seç\&quot;)
+  /// PlanSec penceresi (T-192). Etkin planlar ve markanın şube sayısıyla hesaplanan tutarlar, plan büyüklüğüne göre küçükten büyüğe. Fiyat tanımlı değilse (S-14) fiyat ve tutar null döner; o dönem seçilemez. staffLimitExceeded veya branchLimitExceeded true olan plan seçilemez; ekran nedenini yazar. İzin: subscription.manage (yalnız Owner); diğer roller 403 forbidden. 
+  ///
+  /// Parameters:
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [SubscriptionPlanList] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<SubscriptionPlanList>> manageListPlans({ 
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/v1/manage/subscription/plans';
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'manageBearer',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    SubscriptionPlanList? _responseData;
+
+    try {
+final rawData = _response.data;
+_responseData = rawData == null ? null : deserialize<SubscriptionPlanList, SubscriptionPlanList>(rawData, 'SubscriptionPlanList', growable: true);
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<SubscriptionPlanList>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -793,6 +871,106 @@ _responseData = rawData == null ? null : deserialize<BrandClosureRequest, BrandC
     }
 
     return Response<BrandClosureRequest>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Plan seç (\&quot;Planı seç\&quot;)
+  /// Salon planını ve fatura dönemini seçer veya değiştirir (T-192). Denemede, ayrıca ilk abonelik ödemesi gelene kadar PastDue ve ReadOnly durumlarında açıktır; sonra 409 invalid_state_transition (planı platform ekibi değiştirir, adminChangePlan). Seçim hemen geçerlidir, durumu ve gecikme süresini değiştirmez. Fatura deneme bitince seçilen planla kesilir; PastDue veya ReadOnly iken geçerli dönemin faturası yoksa hemen kesilir. Kesilmiş fatura değişmez, yeni plan sonraki faturadan uygulanır. Etkin personel veya şube sayısı planın sınırını aşıyorsa 409 plan_limit_exceeded (meta.staffCount, meta.staffLimit, meta.branchCount, meta.includedBranchCount); ek şube ücretli planda şube sınırı yerine ek şube ücreti uygulanır. Eşleştirme bekleyen abonelik havalesi varken 409 payment_notice_already_pending (meta.paymentNoticeId). Etkin olmayan plan 400 (errors.planCode &#x3D; [invalid_format]); seçilen dönemin fiyatı tanımlı değilse 400 (errors.billingCycle &#x3D; [invalid_format]). Denetime yazılır (Update, Subscription). İzin: subscription.manage (yalnız Owner); diğer roller 403 forbidden. 
+  ///
+  /// Parameters:
+  /// * [ifMatch] - GET yanıtındaki ETag değeri
+  /// * [subscriptionPlanSelection] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [SubscriptionDetail] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<SubscriptionDetail>> manageSelectPlan({ 
+    required String ifMatch,
+    required SubscriptionPlanSelection subscriptionPlanSelection,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/v1/manage/subscription/plan';
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{
+        r'If-Match': ifMatch,
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'manageBearer',
+          },
+        ],
+        ...?extra,
+      },
+      contentType: 'application/json',
+      validateStatus: validateStatus,
+    );
+
+    dynamic _bodyData;
+
+    try {
+      _bodyData = jsonEncode(subscriptionPlanSelection);
+
+    } catch(error, stackTrace) {
+      throw DioException(
+         requestOptions: _options.compose(
+          _dio.options,
+          _path,
+        ),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    SubscriptionDetail? _responseData;
+
+    try {
+final rawData = _response.data;
+_responseData = rawData == null ? null : deserialize<SubscriptionDetail, SubscriptionDetail>(rawData, 'SubscriptionDetail', growable: true);
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<SubscriptionDetail>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
