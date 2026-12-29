@@ -105,8 +105,8 @@ class SalonSecimiEkrani extends ConsumerWidget {
                       Expanded(
                         child: Text(
                           'Yeni bir işletmede randevu için '
-                          'işletmenin paylaştığı bağlantıyı açın. Randevunuz buraya '
-                          'kendiliğinden eklenir.',
+                          'işletmenin paylaştığı bağlantıyı açın. Randevunuz '
+                          'buraya kendiliğinden eklenir.',
                           style: OmvilaYazi.ikincil.copyWith(
                             color: r.metinIkincil,
                           ),
