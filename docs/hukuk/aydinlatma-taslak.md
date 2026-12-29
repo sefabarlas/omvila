@@ -67,10 +67,10 @@ Başvurunuzu {EPOSTA} adresine, kimliğinizi doğrulayabileceğimiz bilgilerle (
 
 Salon "Standart metin" seçtiğinde rezervasyon sayfasında ve müşteri uygulamasında bu metin gösterilir. Köşeli değişkenler salonun kendi ayarlarından doldurulur: `{MARKA}`, `{YASAL_UNVAN}`, `{SALON_EPOSTA}`, `{SALON_TELEFON}`, `{SAKLAMA_YIL}`.
 
-**Sürüm:** 2026-12-19 (`Legal:StandardPrivacyNoticeVersion`; Google Takvim eklendi T-169, WhatsApp/Meta eklendi H-07, Meta'nın konumu ve aktarımın dayanağı eklendi H-07 K4 (2026-12-17); SMS seçeneğinin iki cümlesi K3 ekranlarıyla koda girdi (2026-12-19)). Kod ayrıca bu tablodaki doğum yılı satırını içerir
+**Sürüm:** 2026-12-29 (`Legal:StandardPrivacyNoticeVersion`; Google Takvim eklendi T-169, WhatsApp/Meta eklendi H-07, Meta'nın konumu ve aktarımın dayanağı eklendi H-07 K4 (2026-12-17); SMS seçeneğinin iki cümlesi K3 ekranlarıyla koda girdi (2026-12-19); metindeki "salon" "işletme" oldu, ürün sahibi kararı T-191 (6) (2026-12-29)). Kod ayrıca bu tablodaki doğum yılı satırını içerir
 
 ### Veri sorumlusu
-Randevu kayıtlarınızın veri sorumlusu {YASAL_UNVAN} ({MARKA}). İletişim: {SALON_EPOSTA}, {SALON_TELEFON}. Randevu sistemi OMVILA tarafından sağlanır; OMVILA verilerinizi yalnız salon adına ve salonun talimatıyla işler.
+Randevu kayıtlarınızın veri sorumlusu {YASAL_UNVAN} ({MARKA}). İletişim: {SALON_EPOSTA}, {SALON_TELEFON}. Randevu sistemi OMVILA tarafından sağlanır; OMVILA verilerinizi yalnız işletme adına ve işletmenin talimatıyla işler.
 
 ### Hangi verileri, neden işliyoruz
 | Veri | Amaç | Hukuki sebep |
@@ -85,13 +85,13 @@ Randevu kayıtlarınızın veri sorumlusu {YASAL_UNVAN} ({MARKA}). İletişim: {
 Kampanya ve indirim mesajları yalnız ayrıca onay verirseniz gönderilir; onay vermemeniz randevu almanızı etkilemez.
 
 ### Kimlere aktarılır
-Randevu sistemini sağlayan OMVILA ve onun altyapı sağlayıcıları (sunucu, SMS, WhatsApp, bildirim, takvim), yalnız hizmet için gerektiği kadar. Personel randevularını Google Takvim'de izliyorsa randevunun tarihi, hizmeti ve kısaltılmış ad (ad ve soyadın baş harfi) Google Takvim'e gider; telefon ve not gitmez. Mesajlar WhatsApp ile gönderilirse cep telefonu numarası ve mesajdaki bilgiler (ad, salon, hizmet, randevu saati, kapora tutarı) mesaj sağlayıcısı Verimor'a ve WhatsApp'ı sağlayan Meta'ya gider; SMS seçerseniz mesajlar yurt içinden gönderilir. Meta, WhatsApp'ın işletme şartlarına göre mesajların teslim bilgisi gibi bazı verileri güvenlik ve kötüye kullanımı önleme için kendi sorumluluğunda da işleyebilir; bunun için Meta'nın gizlilik politikası geçerlidir. Hizmet Türkiye'deki sunucularda çalışır; mobil bildirim, takvim ve e-posta sağlayıcılarının sunucuları yurt dışında (ABD, AB), Meta'nınki ABD'de ve hizmet verdiği diğer ülkelerdedir; bu aktarımlar KVKK md. 9 uyarınca Kurul'un yayımladığı standart sözleşmelere dayanır. Kanunen zorunlu hallerde yetkili kurumlar.
+Randevu sistemini sağlayan OMVILA ve onun altyapı sağlayıcıları (sunucu, SMS, WhatsApp, bildirim, takvim), yalnız hizmet için gerektiği kadar. Personel randevularını Google Takvim'de izliyorsa randevunun tarihi, hizmeti ve kısaltılmış ad (ad ve soyadın baş harfi) Google Takvim'e gider; telefon ve not gitmez. Mesajlar WhatsApp ile gönderilirse cep telefonu numarası ve mesajdaki bilgiler (ad, işletme, hizmet, randevu saati, kapora tutarı) mesaj sağlayıcısı Verimor'a ve WhatsApp'ı sağlayan Meta'ya gider; SMS seçerseniz mesajlar yurt içinden gönderilir. Meta, WhatsApp'ın işletme şartlarına göre mesajların teslim bilgisi gibi bazı verileri güvenlik ve kötüye kullanımı önleme için kendi sorumluluğunda da işleyebilir; bunun için Meta'nın gizlilik politikası geçerlidir. Hizmet Türkiye'deki sunucularda çalışır; mobil bildirim, takvim ve e-posta sağlayıcılarının sunucuları yurt dışında (ABD, AB), Meta'nınki ABD'de ve hizmet verdiği diğer ülkelerdedir; bu aktarımlar KVKK md. 9 uyarınca Kurul'un yayımladığı standart sözleşmelere dayanır. Kanunen zorunlu hallerde yetkili kurumlar.
 
 ### Ne kadar saklanır
 Son randevunuzdan sonra {SAKLAMA_YIL} yıl; fatura ve muhasebe kayıtları kanuni süre kadar. Sonra silinir veya anonim hale getirilir.
 
 ### Haklarınız
-KVKK md. 11'deki haklarınızı (bilgi isteme, düzeltme, silme, itiraz, tazminat) kullanmak için {SALON_EPOSTA} adresine yazabilir veya salona başvurabilirsiniz. Başvurunuz en geç 30 gün içinde ücretsiz yanıtlanır.
+KVKK md. 11'deki haklarınızı (bilgi isteme, düzeltme, silme, itiraz, tazminat) kullanmak için {SALON_EPOSTA} adresine yazabilir veya işletmeye başvurabilirsiniz. Başvurunuz en geç 30 gün içinde ücretsiz yanıtlanır.
 
 ---
 

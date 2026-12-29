@@ -114,7 +114,15 @@ public sealed class StandardPrivacyNoticeTests
     {
         Render().ShouldContain("iletisim@kuafordefne.test");
         Render(email: null, phone: "+905321234567").ShouldContain("0532 123 45 67");
-        Render(email: null, phone: null).ShouldContain("salona doğrudan başvurabilirsiniz");
+        Render(email: null, phone: null).ShouldContain("işletmeye doğrudan başvurabilirsiniz");
+    }
+
+    // Kural: T-191 (6), aydinlatma-taslak.md § 2 sürüm 2026-12-29 (ürün sahibi kararı 2026-12-29): müşteriye "salon" denmez, "işletme" denir.
+    [Fact]
+    public void CallsTheControllerBusiness_NotSalon()
+    {
+        Render(email: null, phone: null).ShouldNotContain("salon", Case.Insensitive);
+        Render().ShouldContain("(adınız, işletme, hizmet, randevu saati, kapora tutarı)");
     }
 
     [Fact]
