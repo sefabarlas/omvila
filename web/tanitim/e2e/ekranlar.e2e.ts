@@ -15,6 +15,28 @@ const pages = [
   },
   { name: 'SpaMasaj', path: '/spa-masaj/', heading: 'Spa ve masaj salonları için online randevu' },
   { name: 'Diyetisyen', path: '/diyetisyen/', heading: 'Diyetisyenler için online randevu' },
+  {
+    name: 'DovmePiercing',
+    path: '/dovme-piercing/',
+    heading: 'Dövme ve piercing stüdyoları için online randevu',
+  },
+  { name: 'PetKuaforu', path: '/pet-kuaforu/', heading: 'Pet kuaförleri için online randevu' },
+  {
+    name: 'KisiselAntrenor',
+    path: '/kisisel-antrenor/',
+    heading: 'Kişisel antrenörler için online randevu',
+  },
+  { name: 'OzelDers', path: '/ozel-ders/', heading: 'Özel ders verenler için online randevu' },
+  {
+    name: 'FotografStudyosu',
+    path: '/fotograf-studyosu/',
+    heading: 'Fotoğraf stüdyoları için online randevu',
+  },
+  {
+    name: 'Danismanlik',
+    path: '/danismanlik/',
+    heading: 'Danışmanlar ve koçlar için online randevu',
+  },
   { name: 'Fiyatlar', path: '/fiyatlar/', heading: 'İşletmenize göre plan' },
   { name: 'Rehber', path: '/rehber/', heading: 'Randevuyla çalışanlar için rehber' },
   {
@@ -46,6 +68,26 @@ const pages = [
     name: 'RehberGelmeyen',
     path: '/rehber/randevuya-gelmeyen-musteri/',
     heading: 'Randevuya gelmeyen müşteri nasıl azaltılır?',
+  },
+  {
+    name: 'RehberKuaforAcmak',
+    path: '/rehber/kuafor-salonu-acmak/',
+    heading: 'Kuaför ve berber salonu nasıl açılır?',
+  },
+  {
+    name: 'RehberGuzellikAcmak',
+    path: '/rehber/guzellik-salonu-acmak/',
+    heading: 'Güzellik salonu açmak: şartlar ve yasak işlemler',
+  },
+  {
+    name: 'RehberPaketIptal',
+    path: '/rehber/paket-iptali-iade/',
+    heading: 'Müşteri paketi iptal ederse iade nasıl hesaplanır?',
+  },
+  {
+    name: 'RehberIys',
+    path: '/rehber/kampanya-mesaji-iys/',
+    heading: 'Kampanya mesajı ve İYS: salonlar için kurallar',
   },
   { name: 'Yakinda', path: '/yakinda/', heading: 'Saatiniz boş kalmasın' },
   { name: 'Kvkk', path: '/yasal/kvkk/', heading: 'KVKK aydınlatma metni' },

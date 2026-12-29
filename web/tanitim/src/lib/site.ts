@@ -35,6 +35,7 @@ export interface SiteContent {
   copyrightYear: number;
   reminderOffsetsMinutes: number[];
   waitlistOfferHoldMinutes: number;
+  galleryPhotosMax: number;
   /** Salonun seçebildiği havale süreleri (TransferWindowMinutes). */
   transferWindowMinutesOptions: number[];
   /** Salt okunur abonelik bu kadar gün sonra iptal olur (ReadOnlyToCancelledDays). */

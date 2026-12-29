@@ -34,7 +34,11 @@ describe.each(businessTypeList)('işletme türü: $slug', (type) => {
     const { container } = render(<BusinessTypePage type={type} />);
     const text = container.textContent;
     expect(text).not.toMatch(/whatsapp|kredi kartı|yakınınızdaki|yakında/i);
-    expect(text).not.toMatch(/kilo|ölçüm|beslenme planı/i);
+    // Sağlık verisi yalnız "yazılamaz" diyen soruda anılır (KisiselAntrenor.png, onaylı metin): cevap "Hayır." ile başlar.
+    const refused = type.questions.filter((item) => /kilo|ölçü/i.test(item.question));
+    for (const item of refused) expect(item.answer).toMatch(/^Hayır\. .*sağlık bilgisi/);
+    const rest = refused.reduce((value, item) => value.replaceAll(item.question, ''), text);
+    expect(rest).not.toMatch(/kilo|ölçüm|beslenme planı/i);
     expect(text).not.toMatch(/!|lütfen|başarıyla|kolayca|sadece/i);
   });
 

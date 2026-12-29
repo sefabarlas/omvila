@@ -37,6 +37,12 @@ for (const route of [
   '/guzellik-merkezi/',
   '/spa-masaj/',
   '/diyetisyen/',
+  '/dovme-piercing/',
+  '/pet-kuaforu/',
+  '/kisisel-antrenor/',
+  '/ozel-ders/',
+  '/fotograf-studyosu/',
+  '/danismanlik/',
   '/fiyatlar/',
   '/rehber/',
   '/rehber/randevu-mesaji-ornekleri/',
@@ -45,6 +51,10 @@ for (const route of [
   '/rehber/musteri-takip-formu/',
   '/rehber/kuafor-fiyat-listesi/',
   '/rehber/randevuya-gelmeyen-musteri/',
+  '/rehber/kuafor-salonu-acmak/',
+  '/rehber/guzellik-salonu-acmak/',
+  '/rehber/paket-iptali-iade/',
+  '/rehber/kampanya-mesaji-iys/',
 ]) {
   test(`${route}: yer tutucu, uydurma sayı, yorum veya logo yok (KK7)`, async ({ page }) => {
     await page.goto(route);
