@@ -67,6 +67,26 @@ const pages = [
     path: '/rehber/kampanya-mesaji-iys/',
     heading: 'Kampanya mesajı ve İYS: salonlar için kurallar',
   },
+  {
+    name: 'RehberKasa',
+    path: '/rehber/gunluk-kasa-defteri/',
+    heading: 'Günlük kasa defteri: Excel şablonu ve gün sonu sayımı',
+  },
+  {
+    name: 'RehberYorum',
+    path: '/rehber/google-yorum-isteme/',
+    heading: 'Müşteriden Google yorumu nasıl istenir?',
+  },
+  {
+    name: 'RehberMasaj',
+    path: '/rehber/masaj-salonu-acmak/',
+    heading: 'Masaj salonu ve spa nasıl açılır? Belge ve şartlar',
+  },
+  {
+    name: 'RehberDiyetisyen',
+    path: '/rehber/diyetisyen-ofisi-acmak/',
+    heading: 'Diyetisyen ofisi nasıl açılır? Ruhsat ve şartlar',
+  },
   { name: 'Yakinda', path: '/yakinda/', heading: 'Saatiniz boş kalmasın' },
   { name: 'Kvkk', path: '/yasal/kvkk/', heading: 'KVKK aydınlatma metni' },
   { name: 'KullanimKosullari', path: '/yasal/kullanim-kosullari/', heading: 'Kullanım koşulları' },
