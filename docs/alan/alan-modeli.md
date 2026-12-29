@@ -268,7 +268,7 @@ Değişmez: bir personelin farklı şubelerdeki aralıkları aynı anda örtüş
 ## Catalog
 
 ### Industry, ServiceTemplate
-`Industry` platformun sektör listesidir (`Code`: `barber`, `hair_salon`, `beauty`, `spa`, `nail`, `dietitian`, `other`). `ServiceTemplate` sektöre göre hazır hizmet listesidir ("Hizmetler sektör hazır listesiyle başlamayı önerir"). Şablondan hizmet kopyalanır; kopyadan sonra bağı yoktur.
+`Industry` platformun sektör listesidir (`Code`: `barber`, `hair_salon`, `beauty`, `spa`, `nail`, `dietitian`, `tattoo`, `pet_grooming`, `personal_training`, `tutoring`, `photography`, `consulting`, `other`). `ServiceTemplate` sektöre göre hazır hizmet listesidir ("Hizmetler sektör hazır listesiyle başlamayı önerir"). Şablondan hizmet kopyalanır; kopyadan sonra bağı yoktur.
 
 ### ServiceCategory
 Rezervasyon sayfasındaki sekmeler ve panel listesindeki gruplar (Saç, Renk, Bakım, Tırnak). Alanlar: `Name`, `SortOrder`, `IsActive`. Marka içinde ad UNIQUE.
