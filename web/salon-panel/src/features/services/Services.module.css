@@ -63,6 +63,12 @@
   border-top: 1px solid var(--cizgi);
 }
 
+.inactive {
+  margin-top: var(--bosluk-2);
+  padding-top: var(--bosluk-2);
+  border-top: 1px solid var(--cizgi);
+}
+
 .main {
   display: flex;
   flex-direction: column;
@@ -86,6 +92,11 @@
   font: inherit;
   text-align: left;
   cursor: pointer;
+}
+
+.nameCell {
+  display: flex;
+  flex-direction: column;
 }
 
 .nameButton:focus-visible {
@@ -227,6 +238,50 @@
   grid-column: 1 / -1;
   align-items: baseline;
   justify-content: space-between;
+}
+
+.dangerZone {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-2);
+  padding-top: var(--bosluk-4);
+  border-top: 1px solid var(--cizgi);
+}
+
+.dangerZone p,
+.dialogBody p {
+  margin: 0;
+}
+
+.dialogBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-3);
+}
+
+.usage {
+  margin: 0;
+}
+
+.usage > div {
+  display: flex;
+  gap: var(--bosluk-3);
+  justify-content: space-between;
+  padding: var(--bosluk-3) 0;
+}
+
+.usage > div + div {
+  border-top: 1px solid var(--cizgi);
+}
+
+.usage dt {
+  color: var(--metin-ikincil);
+}
+
+.usage dd {
+  margin: 0;
+  font-weight: 700;
+  text-align: right;
 }
 
 .stages {

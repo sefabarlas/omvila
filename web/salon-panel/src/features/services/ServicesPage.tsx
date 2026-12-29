@@ -21,6 +21,7 @@ import {
 } from './api';
 import type { Service, ServiceCategory, StaffSummary } from './api';
 import { CategoryModal } from './CategoryModal';
+import { InactiveServiceTable } from './InactiveServiceTable';
 import { emptyServiceForm, serviceToForm } from './service-form';
 import { ServiceModal } from './ServiceModal';
 import type { BranchPriceContext } from './ServiceModal';
@@ -28,6 +29,9 @@ import styles from './Services.module.css';
 import { ServicesEmpty } from './ServicesEmpty';
 import { ServiceTable } from './ServiceTable';
 import { TemplatesModal } from './TemplatesModal';
+
+/** Kategori listesindeki "Pasif" seçimi (salon-paneli/HizmetlerPasif). */
+const inactiveKey = 'pasif';
 
 type Dialog =
   | { kind: 'none' }
@@ -38,7 +42,7 @@ type Dialog =
 
 /**
  * Hizmetler (salon-paneli/Hizmetler, HizmetlerBos): kategoriler, seçili şubenin fiyatlarıyla hizmet tablosu, hazır
- * liste, hizmet ve kategori ekleme.
+ * liste, hizmet ve kategori ekleme; pasif hizmetler ayrı listede (HizmetlerPasif, B8), sayılara girmez.
  */
 export function ServicesPage() {
   const api = useApi();
@@ -58,18 +62,21 @@ export function ServicesPage() {
         brandQuery(api),
       ],
     });
-  const services = servicesResult.data.items;
+  const all = servicesResult.data.items;
+  const services = all.filter((s) => s.isActive);
+  const inactive = all.filter((s) => !s.isActive);
   const categories = [...categoriesResult.data.items].sort((a, b) => a.sortOrder - b.sortOrder);
   const staff = staffResult.data.items.filter((s) => s.isActive);
   const depositAvailable = settingsResult.data.depositAvailable === true;
   const industryCode = brandResult.data.industryCode;
   const industryLabel = industries.find((i) => i.value === industryCode)?.label ?? 'Sektör';
   const templates =
-    useQuery({ ...serviceTemplatesQuery(api, industryCode), enabled: services.length === 0 }).data
+    useQuery({ ...serviceTemplatesQuery(api, industryCode), enabled: all.length === 0 }).data
       ?.items ?? [];
   const toggle = useToggleOnline();
   const [dialog, setDialog] = useState<Dialog>({ kind: 'none' });
   const [categoryId, setCategoryId] = useState<string | undefined>(categories[0]?.id);
+  const showInactive = categoryId === inactiveKey && inactive.length > 0;
   const activeCategory = categories.find((c) => c.id === categoryId) ?? categories[0];
   const close = () => {
     setDialog({ kind: 'none' });
@@ -87,7 +94,7 @@ export function ServicesPage() {
   };
 
   const context =
-    services.length === 0
+    all.length === 0
       ? `${branchName} fiyatları`
       : `${String(services.length)} hizmet · ${String(categories.length)} kategori · ${branchName} fiyatları`;
   const visible = services.filter((s) => s.categoryId === activeCategory?.id);
@@ -121,7 +128,7 @@ export function ServicesPage() {
         </>
       }
     >
-      {services.length === 0 ? (
+      {all.length === 0 ? (
         <ServicesEmpty
           industryLabel={industryLabel}
           templates={templates}
@@ -137,7 +144,8 @@ export function ServicesPage() {
           <CategoryNav
             categories={categories}
             services={services}
-            active={activeCategory?.id}
+            active={showInactive ? inactiveKey : activeCategory?.id}
+            inactiveCount={inactive.length}
             onSelect={setCategoryId}
             onAdd={() => {
               setDialog({ kind: 'category' });
@@ -150,21 +158,34 @@ export function ServicesPage() {
                 personel sayfasında.
               </Banner>
             ) : null}
-            <ServiceTable
-              services={visible}
-              staff={staff}
-              depositAvailable={depositAvailable}
-              canEdit
-              onEdit={(row) => {
-                setDialog({ kind: 'edit', row });
-              }}
-              onToggleOnline={(row, online) => void onToggle(row, online)}
-            />
-            {visible.length > 0 ? (
-              <p className={styles.note}>
-                Online kapalı hizmetler rezervasyon sayfasında görünmez, yalnızca panelden eklenir.
-              </p>
-            ) : null}
+            {showInactive ? (
+              <>
+                <InactiveServiceTable services={inactive} categories={categories} />
+                <p className={styles.note}>
+                  Pasif hizmet yeni randevuda ve rezervasyon sayfasında görünmez. Geçmiş randevular,
+                  tahsilat ve primler değişmez.
+                </p>
+              </>
+            ) : (
+              <>
+                <ServiceTable
+                  services={visible}
+                  staff={staff}
+                  depositAvailable={depositAvailable}
+                  canEdit
+                  onEdit={(row) => {
+                    setDialog({ kind: 'edit', row });
+                  }}
+                  onToggleOnline={(row, online) => void onToggle(row, online)}
+                />
+                {visible.length > 0 ? (
+                  <p className={styles.note}>
+                    Online kapalı hizmetler rezervasyon sayfasında görünmez, yalnızca panelden
+                    eklenir.
+                  </p>
+                ) : null}
+              </>
+            )}
           </div>
         </div>
       )}
@@ -225,12 +246,14 @@ function CategoryNav({
   categories,
   services,
   active,
+  inactiveCount,
   onSelect,
   onAdd,
 }: {
   categories: readonly ServiceCategory[];
   services: readonly Service[];
   active: string | undefined;
+  inactiveCount: number;
   onSelect: (id: string) => void;
   onAdd: () => void;
 }) {
@@ -255,6 +278,21 @@ function CategoryNav({
           </li>
         ))}
       </ul>
+      {inactiveCount > 0 ? (
+        <div className={styles.inactive}>
+          <button
+            type="button"
+            className={styles.category}
+            aria-pressed={active === inactiveKey}
+            onClick={() => {
+              onSelect(inactiveKey);
+            }}
+          >
+            Pasif
+            <span className={styles.count}>{inactiveCount}</span>
+          </button>
+        </div>
+      ) : null}
       <div className={styles.categoryFoot}>
         <Button
           variant="ghost"

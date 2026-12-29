@@ -139,6 +139,26 @@ export function useToggleOnline() {
   });
 }
 
+/** Pasifleştir / etkinleştir (B8): güncel genel kayıt okunur, yalnız bu alan değişir; diğer ayarlar korunur. */
+export function useSetServiceActive() {
+  const api = useApi();
+  const invalidate = useCatalogInvalidation();
+  return useMutation({
+    mutationFn: async ({ id, active }: { id: string; active: boolean }) => {
+      const current = await unwrap(
+        api.GET('/api/v1/manage/services/{serviceId}', { params: { path: { serviceId: id } } }),
+      );
+      return unwrap(
+        api.PUT('/api/v1/manage/services/{serviceId}', {
+          params: { path: { serviceId: id }, header: ifMatch(current.version) },
+          body: toServiceWrite(current, { isActive: active }),
+        }),
+      );
+    },
+    onSettled: invalidate,
+  });
+}
+
 /** Şubeye özel fiyat (kabul kriteri 9) veya genel fiyata dönüş (null). */
 export function useSetBranchPrice() {
   const api = useApi();
