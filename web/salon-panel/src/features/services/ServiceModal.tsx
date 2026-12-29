@@ -8,6 +8,7 @@ import { Controller, useForm, useWatch } from 'react-hook-form';
 import { ConflictBanner } from '@/shared/ConflictBanner';
 import { CheckboxGroup } from '@/shared/CheckboxGroup';
 import { Segmented } from '@/shared/Segmented';
+import { DeactivateServiceDialog } from './DeactivateServiceDialog';
 import { useCreateService, useSetBranchPrice, useUpdateService } from './api';
 import type { Service, ServiceCategory, StaffSummary } from './api';
 import {
@@ -72,6 +73,7 @@ export function ServiceModal({
   const setPrice = useSetBranchPrice();
   const [key] = useState(() => idempotencyKey()['Idempotency-Key']);
   const [conflict, setConflict] = useState(false);
+  const [deactivating, setDeactivating] = useState(false);
   const form = useForm<ServiceFormValues>({
     resolver: zodResolver(serviceSchema),
     defaultValues: defaults,
@@ -348,7 +350,38 @@ export function ServiceModal({
             render={({ field }) => <StagesEditor stages={field.value} onChange={field.onChange} />}
           />
         </div>
+        {service?.isActive ? (
+          <section
+            className={`${styles.full ?? ''} ${styles.dangerZone ?? ''}`}
+            aria-label="Hizmeti pasifleştir"
+          >
+            <p className={styles.groupTitle}>Hizmeti pasifleştir</p>
+            <p className={styles.groupHint}>
+              Yeni randevuda ve rezervasyon sayfasında görünmez. Var olan randevular yerinde kalır;
+              istediğiniz zaman yeniden etkinleştirirsiniz.
+            </p>
+            <div>
+              <Button
+                variant="danger"
+                onClick={() => {
+                  setDeactivating(true);
+                }}
+              >
+                Hizmeti pasifleştir
+              </Button>
+            </div>
+          </section>
+        ) : null}
       </form>
+      {service && deactivating ? (
+        <DeactivateServiceDialog
+          service={service}
+          onClose={() => {
+            setDeactivating(false);
+          }}
+          onDeactivated={onClose}
+        />
+      ) : null}
     </Modal>
   );
 }

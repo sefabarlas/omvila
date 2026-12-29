@@ -108,6 +108,56 @@ const services = (
   }),
 );
 
+// HizmetlerPasif: iki pasif hizmet.
+const inactiveServices = services.slice(0, 2).map((service, index) => ({
+  ...service,
+  id: `0193a8f0-0000-7000-8000-0000000002b${String(index + 1)}`,
+  isActive: false,
+  ...(index === 0
+    ? { name: 'Perma', description: 'Kısa ve orta saç', durationMinutes: 120, price: lira(1400) }
+    : {
+        name: 'Kaş laminasyonu',
+        description: null,
+        categoryId: category(3),
+        durationMinutes: 45,
+        price: lira(700),
+      }),
+}));
+
+/** Pasifleştirme penceresi: Fön'ün genel kaydı; yazma 409 service_in_use döner (HizmetPasifEngel). */
+export async function serviceInUseDemo(page: Page) {
+  await servicesDemo(page, { inactive: true, depositAvailable: true });
+  await page.route(/\/api\/v1\/manage\/services\/[0-9a-f-]+$/, async (route) => {
+    const id = new URL(route.request().url()).pathname.split('/').at(-1);
+    if (route.request().method() === 'GET') {
+      await route.fulfill(corsJson(services.find((s) => s.id === id)));
+      return;
+    }
+
+    if (route.request().method() !== 'PUT') {
+      await route.fallback();
+      return;
+    }
+
+    await route.fulfill({
+      ...corsJson({
+        type: 'about:blank',
+        title: 'Hizmet kullanımda',
+        status: 409,
+        code: 'service_in_use',
+        meta: {
+          packageNames: ['Fön paketi'],
+          remainingSessions: 7,
+          customerCount: 3,
+          isLoyaltyReward: true,
+          unusedRewardCount: 0,
+        },
+      }),
+      status: 409,
+    });
+  });
+}
+
 /**
  * Personel'deki "Verdiği hizmetler" (salon-paneli/Personel): Saç kesimi, Fön, Keratin (75 dk özel süre, +200 ₺) ve
  * Gelin saçı; hizmetler yukarıdaki katalogdan.
@@ -161,11 +211,11 @@ export async function staffServicesDemo(page: Page) {
 /**
  * Hizmetler: tam yetkili sahip, dört personel, tasarımdaki kategori ve hizmetler; saat sabit. `empty`: hizmet ve
  * kategori yok, marka kuaför (HizmetlerBos). `depositAvailable`: kapora IBAN'ı tanımlı (HizmetEkle'de kapora alanları
- * açık).
+ * açık). `inactive`: Perma ve Kaş laminasyonu pasif (HizmetlerPasif).
  */
 export async function servicesDemo(
   page: Page,
-  options: { empty?: boolean; depositAvailable?: boolean } = {},
+  options: { empty?: boolean; depositAvailable?: boolean; inactive?: boolean } = {},
 ) {
   await page.clock.setFixedTime(demoNow);
   await staffDemo(page);
@@ -175,7 +225,9 @@ export async function servicesDemo(
   );
   await page.route(
     /\/api\/v1\/manage\/services(\?.*)?$/,
-    get({ items: options.empty ? [] : services }),
+    get({
+      items: options.empty ? [] : options.inactive ? [...services, ...inactiveServices] : services,
+    }),
   );
   if (options.empty) {
     await page.route(/\/api\/v1\/manage\/brand$/, async (route) => {
