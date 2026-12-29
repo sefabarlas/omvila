@@ -59,7 +59,9 @@ internal static class LoyaltyProgramEndpoints
         var requested = (body.EligibleServiceIds ?? []).Append(body.RewardServiceId ?? Guid.Empty).Where(id => id != Guid.Empty).Distinct().ToList();
         var summaries = await services.GetSummariesAsync(brandId, requested, ct);
         var errors = new Dictionary<string, string[]>(StringComparer.Ordinal);
-        var draft = body.ToDraft(summaries.Values.Where(s => s.IsActive).Select(s => s.ServiceId).ToHashSet(), errors);
+        var active = summaries.Values.Where(s => s.IsActive).Select(s => s.ServiceId).ToHashSet();
+        var kept = (program?.EligibleServiceIds ?? []).Append(program?.RewardServiceId ?? Guid.Empty).ToHashSet();
+        var draft = body.ToDraft(active, kept, errors);
         if (draft is null)
         {
             return Error.Validation(errors).ToProblem();

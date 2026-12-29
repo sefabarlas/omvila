@@ -37,6 +37,8 @@ export const errorMessages: Record<ErrorCode, string> = {
   product_unavailable: 'Bu ürün satışta değil. Ürünü arşivden çıkarın veya listeden kaldırın.',
   loyalty_reward_unavailable:
     'Bu hediye hakkı kullanılamıyor. Hakkın hizmetini ve geçerliliğini kontrol edin.',
+  service_in_use:
+    'Bu hizmet bir pakette veya sadakat kartında kullanılıyor. Kullanım bitince pasifleştirebilirsiniz.',
   cash_day_already_closed: 'Bu gün zaten kapatıldı. Sayfayı yenileyin.',
   outside_working_hours: 'Seçilen saat çalışma saatleri dışında.',
   staff_on_time_off: 'Personel bu saatte izinli.',

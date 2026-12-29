@@ -391,6 +391,35 @@ public sealed class WaitlistTests(PostgresFixture db) : IAsyncLifetime
         blocked.Body.GetProperty("code").GetString().ShouldBe("customer_blocked");
     }
 
+    // Kural: alan-modeli.md § Service "Pasifleştirme" (B8, T-193)
+    [Fact]
+    public async Task InactiveService_SentOfferKeepsNameAndPrice_CannotBeAccepted_NoNewOffer()
+    {
+        var nur = await AddAsync(new { fullName = "Nur Ateş", phone = NurPhone }, Preferences(preferredStaffId: _defne));
+        var merve = await JoinAsync(MervePhone, "Merve Yıldız", Preferences());
+        var nurId = nur.Body.GetProperty("id").GetString()!;
+        (await _api.SendAsync(HttpMethod.Post, $"/api/v1/manage/waitlist/{nurId}/offer", new { startUtc = Thursday1600, staffId = _defne }, _token, IfMatch(nur.ETag))).Status.ShouldBe(200);
+        var code = await PendingOfferCodeAsync(nurId);
+        await DeactivateFonAsync();
+
+        var offer = await GetOfferAsync(code);
+
+        offer.Body.GetProperty("items")[0].GetProperty("serviceName").GetString().ShouldBe("Fön");
+        offer.Body.GetProperty("total").GetProperty("amountMinor").GetInt64().ShouldBe(45000);
+        var accepted = await _api.SendAsync(HttpMethod.Post, $"/api/v1/public/waitlist-offers/{code}/accept", null, headers: IfMatch(offer.ETag));
+        accepted.Status.ShouldBe(409, accepted.Body.ToString());
+        accepted.Body.GetProperty("code").GetString().ShouldBe("slot_taken");
+
+        var list = await _api.GetAsync($"/api/v1/manage/waitlist?branchId={_merkez}", _token);
+        list.Body.GetProperty("items").EnumerateArray().SelectMany(i => i.GetProperty("serviceNames").EnumerateArray()).Select(n => n.GetString()).ShouldBe(["Fön", "Fön"]);
+        var waiting = list.Body.GetProperty("items").EnumerateArray().Single(i => string.Equals(i.GetProperty("id").GetString(), EntryId(merve), StringComparison.Ordinal));
+        var second = await _api.SendAsync(
+            HttpMethod.Post, $"/api/v1/manage/waitlist/{EntryId(merve)}/offer", new { startUtc = "2026-11-26T14:00:00Z", staffId = _defne }, _token,
+            IfMatch($"\"{waiting.GetProperty("version").GetString()}\""));
+        second.Status.ShouldNotBe(200, second.Body.ToString());
+        (await PendingOfferCountAsync()).ShouldBe(1, "pasif hizmete yeni saat önerilmez");
+    }
+
     [Fact]
     public async Task Leave_WithPendingOffer_Cancelled_OfferPassesToNext_Idempotent()
     {
@@ -502,6 +531,15 @@ public sealed class WaitlistTests(PostgresFixture db) : IAsyncLifetime
             new { reason = "CustomerRequested", notifyCustomer = false, offerToWaitlist }, _token, current.ETag);
         cancelled.Status.ShouldBe(200, cancelled.Body.ToString());
         return cancelled;
+    }
+
+    private async Task DeactivateFonAsync()
+    {
+        var current = await _api.GetAsync($"/api/v1/manage/services/{_fon}", _token);
+        var body = System.Text.Json.Nodes.JsonNode.Parse(current.Body.GetRawText())!.AsObject();
+        body["isActive"] = false;
+        var result = await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/services/{_fon}", body, _token, current.ETag);
+        result.Status.ShouldBe(200, result.Body.ToString());
     }
 
     private Task<ManageApi.Response> GetOfferAsync(string code) => _api.SendAsync(HttpMethod.Get, $"/api/v1/public/waitlist-offers/{code}", null);

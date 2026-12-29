@@ -246,7 +246,7 @@ internal sealed class AppointmentWriter(
         }
 
         // Ön okuma istenen yerel günü kapsar (UTC günü ± 1).
-        var snapshot = await LoadAroundAsync(brandId, slot, staffIds: null, ct);
+        var snapshot = await LoadAroundAsync(brandId, slot, staffIds: null, isReschedule: ignoreAppointmentId is not null, ct);
         if (snapshot is null)
         {
             return [];
@@ -285,7 +285,7 @@ internal sealed class AppointmentWriter(
         }
 
         var fixedStaff = FixedStaff(slot);
-        var probe = await LoadAroundAsync(brandId, slot, fixedStaff, ct);
+        var probe = await LoadAroundAsync(brandId, slot, fixedStaff, isReschedule: appointment is not null, ct);
         if (probe is null)
         {
             return Error.NotFound();
@@ -310,7 +310,7 @@ internal sealed class AppointmentWriter(
 
         await ExpireHoldsAsync(staff, dates, probe.Zone, ct);
 
-        var snapshot = await loader.LoadAsync(brandId, slot.BranchId, date, date, ServiceIds(slot), [.. staff], ct);
+        var snapshot = await loader.LoadAsync(brandId, slot.BranchId, date, date, ServiceIds(slot), [.. staff], ct, allowInactiveServices: appointment is not null);
         if (snapshot is null)
         {
             return Error.NotFound();
@@ -499,10 +499,11 @@ internal sealed class AppointmentWriter(
     /// Kilitsiz ön okuma: yerel gün şubenin saat dilimine bağlı olduğundan, başlangıcın UTC gününün bir gün öncesi ve
     /// sonrası okunur (her saat diliminde yerel günü kapsar).
     /// </summary>
-    private Task<AvailabilitySnapshot?> LoadAroundAsync(Guid brandId, SlotRequest slot, IReadOnlyCollection<Guid>? staffIds, CancellationToken ct)
+    private Task<AvailabilitySnapshot?> LoadAroundAsync(
+        Guid brandId, SlotRequest slot, IReadOnlyCollection<Guid>? staffIds, bool isReschedule, CancellationToken ct)
     {
         var utcDate = slot.StartUtc.InUtc().Date;
-        return loader.LoadAsync(brandId, slot.BranchId, utcDate.PlusDays(-1), utcDate.PlusDays(1), ServiceIds(slot), staffIds, ct);
+        return loader.LoadAsync(brandId, slot.BranchId, utcDate.PlusDays(-1), utcDate.PlusDays(1), ServiceIds(slot), staffIds, ct, allowInactiveServices: isReschedule);
     }
 
     /// <summary>Randevunun kalemleri (sıra numarasıyla) motor sorusu olarak; personel değişikliği verilmezse korunur.</summary>

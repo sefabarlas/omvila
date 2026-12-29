@@ -18,6 +18,8 @@ internal sealed class AvailabilitySnapshotLoader(
 {
     /// <summary>
     /// Şube markada yoksa null. <paramref name="staffIds"/> null ise şubenin bütün etkin personeli adaydır ("fark etmez").
+    /// <paramref name="allowInactiveServices"/> yalnız var olan randevunun saati değiştirilirken verilir: pasifleştirilmiş hizmet
+    /// yeni randevuda sunulmaz ama randevusu taşınabilir (alan-modeli.md § Service "Pasifleştirme", B8).
     /// </summary>
     public async Task<AvailabilitySnapshot?> LoadAsync(
         Guid brandId,
@@ -26,7 +28,8 @@ internal sealed class AvailabilitySnapshotLoader(
         LocalDate to,
         IReadOnlyCollection<Guid> serviceIds,
         IReadOnlyCollection<Guid>? staffIds,
-        CancellationToken ct)
+        CancellationToken ct,
+        bool allowInactiveServices = false)
     {
         ArgumentNullException.ThrowIfNull(serviceIds);
         if (to < from)
@@ -48,7 +51,8 @@ internal sealed class AvailabilitySnapshotLoader(
 
         // Personelsiz çözüm hizmet kurallarını (online, pencere) verir; personelli çözümler kimin verdiğini ve süresini.
         var requests = services.SelectMany(serviceId =>
-            new[] { new ServiceOfferRequest(serviceId, null) }.Concat(staffList.Select(staffId => new ServiceOfferRequest(serviceId, staffId)))).ToList();
+            new[] { new ServiceOfferRequest(serviceId, null, allowInactiveServices) }
+                .Concat(staffList.Select(staffId => new ServiceOfferRequest(serviceId, staffId, allowInactiveServices)))).ToList();
         var resolved = await offers.ResolveAsync(brandId, branchId, requests, ct);
 
         var transfers = new TransferTimes(

@@ -10,8 +10,8 @@ namespace Omvila.Modules.Catalog.Contracts;
 public interface IServiceOffers
 {
     /// <summary>
-    /// İstekleri sırasıyla çözer; sonuç listesi istek listesiyle aynı sıradadır. Hizmet markada yok, pasif veya şubede
-    /// verilmiyorsa ya da personel hizmeti vermiyorsa o satır <c>not_found</c> hatasıdır. Sorgu sayısı istek sayısından
+    /// İstekleri sırasıyla çözer; sonuç listesi istek listesiyle aynı sıradadır. Hizmet markada yok, pasif
+    /// (<see cref="ServiceOfferRequest.AllowInactive"/> verilmediyse) veya şubede verilmiyorsa ya da personel hizmeti vermiyorsa o satır <c>not_found</c> hatasıdır. Sorgu sayısı istek sayısından
     /// bağımsızdır.
     /// </summary>
     /// <param name="brandId">Marka.</param>

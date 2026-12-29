@@ -50,6 +50,9 @@ const Map<ErrorCode, String> errorMessages = {
       'kontrol edin.',
   ErrorCode.productUnavailable:
       'Bu ürün satışta değil. Ürünü arşivden çıkarın veya listeden kaldırın.',
+  ErrorCode.serviceInUse:
+      'Bu hizmet bir pakette veya sadakat kartında kullanılıyor. Kullanım '
+      'bitince pasifleştirebilirsiniz.',
   ErrorCode.cashDayAlreadyClosed: 'Bu gün zaten kapatıldı. Sayfayı yenileyin.',
   ErrorCode.outsideWorkingHours: 'Seçilen saat çalışma saatleri dışında.',
   ErrorCode.staffOnTimeOff: 'Personel bu saatte izinli.',
