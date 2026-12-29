@@ -309,3 +309,126 @@ describe('hizmet listesi', () => {
     expect(calls['/api/v1/manage/service-categories']?.[1]).toEqual({ name: 'Makyaj' });
   });
 });
+
+// Kural: alan-modeli.md § Service "Pasifleştirme" (B8, T-193); salon-paneli/HizmetlerPasif, HizmetPasif, HizmetPasifEngel.
+describe('hizmeti pasifleştirme', () => {
+  const keratin = '0193a8f0-0000-7000-8000-0000000000f2';
+  const path = `/api/v1/manage/services/${keratin}`;
+
+  const openDeactivation = async () => {
+    await screen.findByRole('table', { name: 'Hizmetler' });
+    await userEvent.click(screen.getByRole('button', { name: 'Keratin düzenle' }));
+    const dialog = await screen.findByRole('dialog', { name: 'Hizmeti düzenle' });
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Hizmeti pasifleştir' }));
+    return screen.findByRole('dialog', { name: 'Keratin pasifleştirilsin mi?' });
+  };
+
+  it('pasif hizmet yokken "Pasif" görünmez; onayla pasifleşir, sayılardan düşer', async () => {
+    const calls: Record<string, unknown[]> = {};
+    renderApp('/hizmetler', { calls, withServices: true });
+    await screen.findByRole('table', { name: 'Hizmetler' });
+    expect(screen.queryByRole('button', { name: /^Pasif/ })).toBeNull();
+
+    const confirm = await openDeactivation();
+    expect(calls[path]).toBeUndefined();
+    await userEvent.click(within(confirm).getByRole('button', { name: 'Pasifleştir' }));
+
+    expect(await screen.findByText('Keratin pasifleştirildi')).toBeTruthy();
+    expect(calls[path]).toHaveLength(1);
+    // Yalnız durum değişir; fiyat ve personel aynen yazılır.
+    expect(calls[path]?.[0]).toMatchObject({
+      isActive: false,
+      price: { amountMinor: 180000, currency: 'TRY' },
+      staffIds: ['0193a8f0-0000-7000-8000-0000000000c1'],
+    });
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(await screen.findByText('1 hizmet · 2 kategori · Merkez fiyatları')).toBeTruthy();
+    expect(screen.getByRole('button', { name: /^Saç\s*1$/ })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /^Pasif\s*1$/ })).toBeTruthy();
+  });
+
+  it('Vazgeç hiçbir şey yazmaz', async () => {
+    const calls: Record<string, unknown[]> = {};
+    renderApp('/hizmetler', { calls, withServices: true });
+    const confirm = await openDeactivation();
+    await userEvent.click(within(confirm).getByRole('button', { name: 'Vazgeç' }));
+    expect(screen.queryByRole('dialog', { name: 'Keratin pasifleştirilsin mi?' })).toBeNull();
+    expect(screen.getByRole('dialog', { name: 'Hizmeti düzenle' })).toBeTruthy();
+    expect(calls[path]).toBeUndefined();
+  });
+
+  it('kullanımdaki hizmette nerede kullanıldığı yazar', async () => {
+    renderApp('/hizmetler', {
+      withServices: true,
+      serviceUsage: {
+        packageNames: ['Keratin paketi', 'Bakım paketi'],
+        remainingSessions: 7,
+        customerCount: 3,
+        isLoyaltyReward: true,
+        unusedRewardCount: 0,
+      },
+    });
+    const confirm = await openDeactivation();
+    await userEvent.click(within(confirm).getByRole('button', { name: 'Pasifleştir' }));
+
+    const blocked = await screen.findByRole('dialog', { name: 'Keratin kullanımda' });
+    expect(within(blocked).getByText('Keratin paketi, Bakım paketi')).toBeTruthy();
+    expect(within(blocked).getByText('7 seans · 3 müşteri')).toBeTruthy();
+    expect(within(blocked).getByText('Sadakat kartı hediyesi')).toBeTruthy();
+    expect(within(blocked).queryByRole('button', { name: 'Pasifleştir' })).toBeNull();
+  });
+
+  it('kullanılmayan alanların satırı çıkmaz', async () => {
+    renderApp('/hizmetler', {
+      withServices: true,
+      serviceUsage: {
+        packageNames: [],
+        remainingSessions: 0,
+        customerCount: 0,
+        isLoyaltyReward: false,
+        unusedRewardCount: 2,
+      },
+    });
+    const confirm = await openDeactivation();
+    await userEvent.click(within(confirm).getByRole('button', { name: 'Pasifleştir' }));
+    const blocked = await screen.findByRole('dialog', { name: 'Keratin kullanımda' });
+    expect(within(blocked).getByText('Sadakat kartı hediyesi')).toBeTruthy();
+    expect(within(blocked).queryByText('Satıştaki paket')).toBeNull();
+    expect(within(blocked).queryByText('Kalan paket seansı')).toBeNull();
+  });
+
+  it('Pasif listesinden etkinleştirilir; liste boşalınca kategorilere döner', async () => {
+    const calls: Record<string, unknown[]> = {};
+    renderApp('/hizmetler', { calls, withServices: true, inactiveServiceIds: [keratin] });
+    await screen.findByRole('table', { name: 'Hizmetler' });
+    expect(screen.queryByText('Keratin')).toBeNull();
+    await userEvent.click(screen.getByRole('button', { name: /^Pasif\s*1$/ }));
+
+    const table = await screen.findByRole('table', { name: 'Pasif hizmetler' });
+    const row = within(table).getAllByRole('row')[1];
+    expect(row?.textContent).toContain('Keratin');
+    expect(row?.textContent).toContain('Saç');
+    await userEvent.click(
+      within(table).getByRole('button', { name: 'Keratin hizmetini etkinleştir' }),
+    );
+
+    expect(await screen.findByText('Keratin etkinleştirildi')).toBeTruthy();
+    expect(calls[path]?.[0]).toMatchObject({ isActive: true });
+    expect(await screen.findByRole('table', { name: 'Hizmetler' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /^Pasif/ })).toBeNull();
+  });
+
+  it('aynı adlı etkin hizmet varken etkinleştirme nedeni yazar', async () => {
+    renderApp('/hizmetler', {
+      withServices: true,
+      inactiveServiceIds: [keratin],
+      existingServiceNames: ['Keratin'],
+    });
+    await userEvent.click(await screen.findByRole('button', { name: /^Pasif\s*1$/ }));
+    await userEvent.click(
+      await screen.findByRole('button', { name: 'Keratin hizmetini etkinleştir' }),
+    );
+    expect(await screen.findByText('Bu adda bir hizmet zaten var.')).toBeTruthy();
+    expect(screen.getByRole('table', { name: 'Pasif hizmetler' })).toBeTruthy();
+  });
+});
