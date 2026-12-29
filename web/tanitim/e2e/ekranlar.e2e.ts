@@ -47,6 +47,26 @@ const pages = [
     path: '/rehber/randevuya-gelmeyen-musteri/',
     heading: 'Randevuya gelmeyen müşteri nasıl azaltılır?',
   },
+  {
+    name: 'RehberKuaforAcmak',
+    path: '/rehber/kuafor-salonu-acmak/',
+    heading: 'Kuaför ve berber salonu nasıl açılır?',
+  },
+  {
+    name: 'RehberGuzellikAcmak',
+    path: '/rehber/guzellik-salonu-acmak/',
+    heading: 'Güzellik salonu açmak: şartlar ve yasak işlemler',
+  },
+  {
+    name: 'RehberPaketIptal',
+    path: '/rehber/paket-iptali-iade/',
+    heading: 'Müşteri paketi iptal ederse iade nasıl hesaplanır?',
+  },
+  {
+    name: 'RehberIys',
+    path: '/rehber/kampanya-mesaji-iys/',
+    heading: 'Kampanya mesajı ve İYS: salonlar için kurallar',
+  },
   { name: 'Yakinda', path: '/yakinda/', heading: 'Saatiniz boş kalmasın' },
   { name: 'Kvkk', path: '/yasal/kvkk/', heading: 'KVKK aydınlatma metni' },
   { name: 'KullanimKosullari', path: '/yasal/kullanim-kosullari/', heading: 'Kullanım koşulları' },
