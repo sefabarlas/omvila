@@ -126,8 +126,8 @@ export function CancelSheet({
         </div>
         {deposit?.status === 'Received' ? (
           <p className={styles.depositWarning}>
-            {formatMoney(deposit.required)} kaporanın iadesi salonun iade koşullarına bağlıdır.
-            Ödeme salonun hesabına yapıldığı için iadeyi salon yapar.
+            {formatMoney(deposit.required)} kaporanın iadesi işletmenin iade koşullarına bağlıdır.
+            Ödeme işletmenin hesabına yapıldığı için iadeyi işletme yapar.
           </p>
         ) : null}
         <fieldset

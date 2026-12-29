@@ -11,7 +11,7 @@ interface StateBannerProps {
   icon: ReactNode;
   title: string;
   description: string;
-  /** Saat çipleri veya "Salonu ara" gibi eylemler. */
+  /** Saat çipleri veya "İşletmeyi ara" gibi eylemler. */
   children?: ReactNode;
 }
 

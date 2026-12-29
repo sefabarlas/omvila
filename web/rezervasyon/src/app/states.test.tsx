@@ -17,11 +17,11 @@ describe('durum sayfaları', () => {
   it('kök adres salon keşfi yerine bağlantı ister', () => {
     render(<HomePage />);
     expect(
-      screen.getByRole('heading', { level: 1, name: 'Salonun bağlantısını açın' }),
+      screen.getByRole('heading', { level: 1, name: 'İşletmenin bağlantısını açın' }),
     ).toBeTruthy();
     expect(
       screen.getByText(
-        'Randevu almak için salonunuzun paylaştığı bağlantıyı veya QR kodu kullanın.',
+        'Randevu almak için işletmenin paylaştığı bağlantıyı veya QR kodu kullanın.',
       ),
     ).toBeTruthy();
     expect(screen.queryByRole('searchbox')).toBeNull();

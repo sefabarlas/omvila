@@ -104,7 +104,7 @@ export function LoyaltyCard({ card, active, timeZone, clock }: LoyaltyCardProps)
               {reward.count} hediye hakkınız var · {reward.serviceName}
             </span>
             <span className={styles.rewardNote}>
-              Randevunuzda salonda kullanılır
+              Randevunuzda işletmede kullanılır
               {reward.expiresOn
                 ? ` · Son kullanım ${expiryLabel(reward.expiresOn, clock, timeZone)}`
                 : null}
