@@ -5,7 +5,7 @@ using Omvila.TestKit;
 namespace Omvila.Api.IntegrationTests;
 
 // Kural: dilim-04 kabul kriterleri 4 ("Havaleyi yaptım" → depositCustomerReported, salon push'u, durum değişmez) ve 6 (süre
-// dolunca Cancelled/DepositNotReceived + "Havale yaptıysanız salonu arayın" SMS'i); V6 ("Hatırlat" randevu başına bir kez),
+// dolunca Cancelled/DepositNotReceived + "Havale yaptıysanız bizi arayın" SMS'i); V6 ("Hatırlat" randevu başına bir kez),
 // V7 ("Salon iade etti": Owner + BranchManager, tutar ≤ alınan, kısmi, tek kez), V5 (personel 403); durum-makinesi.md A5, A13,
 // A14; bildirimler.md deposit.awaiting, deposit.not_received, staff.deposit_reported, appointment.cancelled_by_salon (kapora
 // eki); sözleşme publicReportDepositTransfer, manageRemindDeposit, manageMarkDepositRefunded. Saat: 2026-11-25 09:00Z.
@@ -383,7 +383,7 @@ public sealed class DepositFollowUpTests(PostgresFixture db) : IAsyncLifetime
         detail.GetProperty("status").GetString().ShouldBe("Cancelled");
         detail.GetProperty("cancellation").GetProperty("reason").GetString().ShouldBe("DepositNotReceived");
         (await _api.ScalarAsync<string>($"SELECT body FROM infra.dev_sms_log WHERE phone_e164 = '{RiskyPhone}' AND body LIKE '%gelmediği için%'"))
-            .ShouldBe("Kuaför Defne: 840 TL kapora 2 saat içinde gelmediği için Cum 27 Kas 14:30 randevunuz iptal edildi. Havale yaptıysanız salonu arayın.");
+            .ShouldBe("Kuaför Defne: 840 TL kapora 2 saat içinde gelmediği için Cum 27 Kas 14:30 randevunuz iptal edildi. Havale yaptıysanız bizi arayın.");
         (await _api.ScalarAsync<string>(
             "SELECT array_to_string(channel_plan, ',') || '|' || credits_consumed || '|' || status FROM notifications.notification_outbox WHERE event_code = 'deposit.not_received'"))
             .ShouldBe("Sms|1|Sent", "yalnız SMS, tek parça");

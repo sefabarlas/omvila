@@ -96,17 +96,11 @@ public sealed class SmsTemplatesTests
     }
 
     // Kural: dilim-14 kabul kriteri 4, K1 (müşteri metninde "salon" geçmez; işletmenin adı değişkendir).
-    // DepositNotReceived ürün kararı bekler: yeni sözle tek SMS'e kırpmadan sığmıyor (T-191 (5)).
     [Fact]
     public void NoTemplate_CallsTheBusinessSalon()
     {
         foreach (var ((eventCode, variant), longest) in LongestValues)
         {
-            if (string.Equals(eventCode, NotificationEvents.DepositNotReceived, StringComparison.Ordinal))
-            {
-                continue;
-            }
-
             var values = new Dictionary<string, string>(longest, StringComparer.Ordinal);
             if (values.ContainsKey("salon"))
             {
@@ -261,7 +255,7 @@ public sealed class SmsTemplatesTests
     public void DepositNotReceived_RendersDocumentText() =>
         SmsTemplates.Render(NotificationEvents.DepositNotReceived, Values(
             ("salon", "Kuaför Defne"), ("tutar", "840"), ("süre", "2 saat"), ("tarih", "Cum 27 Kas"), ("saat", "14:30")))
-            .ShouldBe("Kuaför Defne: 840 TL kapora 2 saat içinde gelmediği için Cum 27 Kas 14:30 randevunuz iptal edildi. Havale yaptıysanız salonu arayın.");
+            .ShouldBe("Kuaför Defne: 840 TL kapora 2 saat içinde gelmediği için Cum 27 Kas 14:30 randevunuz iptal edildi. Havale yaptıysanız bizi arayın.");
 
     [Fact]
     public void DepositNotReceived_WithLongSalonName_TrimsOnlySalon_FitsSingleSms()
@@ -270,7 +264,7 @@ public sealed class SmsTemplatesTests
             ("salon", Salon30), ("tutar", "12.500"), ("süre", "1 sa 30 dk"), ("tarih", LongDate), ("saat", LongTime)));
 
         GsmLength.Units(body)!.Value.ShouldBeLessThanOrEqualTo(GsmLength.SingleSmsLimit);
-        body.ShouldEndWith(": 12.500 TL kapora 1 sa 30 dk içinde gelmediği için Çar 30 Ağu 23:45 randevunuz iptal edildi. Havale yaptıysanız salonu arayın.");
+        body.ShouldEndWith(": 12.500 TL kapora 1 sa 30 dk içinde gelmediği için Çar 30 Ağu 23:45 randevunuz iptal edildi. Havale yaptıysanız bizi arayın.");
         Salon30.ShouldStartWith(body[..body.IndexOf(':', StringComparison.Ordinal)]);
     }
 

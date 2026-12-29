@@ -91,7 +91,7 @@ internal static partial class SmsTemplates
             "{salon}: {tutar} TL kaporanız alındı, {tarih} {saat} randevunuz kesinleşti. {bağlantı}", SalonOnly),
         // "salonu" bilerek duruyor: "işletmeyi" ile metin 150 birimi aşar ve işletme adı kırpılır; cümle ürün kararı bekler (T-191 (5)).
         [Key(NotificationEvents.DepositNotReceived, null)] = new(
-            "{salon}: {tutar} TL kapora {süre} içinde gelmediği için {tarih} {saat} randevunuz iptal edildi. Havale yaptıysanız salonu arayın.",
+            "{salon}: {tutar} TL kapora {süre} içinde gelmediği için {tarih} {saat} randevunuz iptal edildi. Havale yaptıysanız bizi arayın.",
             SalonOnly),
         // Tasarımdaki "Lütfen işletmeye yakın olun." ses tonu kuralıyla (lütfen yok) "İşletmeye yakın olun." yazılır (bildirimler.md ¹, S-17).
         [Key(NotificationEvents.WalkInAlmostTurn, null)] = new("{salon}: Sıranız yaklaştı, önünüzde 1 kişi var. İşletmeye yakın olun.", SalonOnly),
