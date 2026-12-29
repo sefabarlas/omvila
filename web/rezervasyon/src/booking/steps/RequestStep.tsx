@@ -43,19 +43,19 @@ export function RequestStep({ appointment, phoneMasked, showPrices, clock }: Req
         {showPrices ? (
           <strong className={cardStyles.total}>{formatMoney(appointment.total)}</strong>
         ) : null}
-        <span className={cardStyles.footNote}>Salon onaylayınca haber vereceğiz</span>
+        <span className={cardStyles.footNote}>İşletme onaylayınca haber vereceğiz</span>
       </AppointmentCard>
 
       <div className={shared.infoBox}>
         <Info size={20} aria-hidden="true" className={styles.infoIcon} />
         <p>
-          Saat sizin için ayrıldı. Salon yanıt vermezse talep düşer ve size haber veririz; başka bir
-          saat seçebilirsiniz.
+          Saat sizin için ayrıldı. İşletme yanıt vermezse talep düşer ve size haber veririz; başka
+          bir saat seçebilirsiniz.
         </p>
       </div>
 
       <a className={styles.back} href={`/${encodeURIComponent(brand.slug)}`}>
-        Salon sayfasına dön
+        İşletme sayfasına dön
       </a>
     </div>
   );

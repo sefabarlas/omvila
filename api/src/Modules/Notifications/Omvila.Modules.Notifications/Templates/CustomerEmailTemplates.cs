@@ -32,9 +32,9 @@ internal static class CustomerEmailTemplates
     public static EmailMessage Requested(string to, CustomerAppointmentEmail a, string? depositAwaiting)
     {
         ArgumentNullException.ThrowIfNull(a);
-        var builder = Start(a, "Talebiniz alındı", "Salon onayladığında haber vereceğiz.")
+        var builder = Start(a, "Talebiniz alındı", "İşletme onayladığında haber vereceğiz.")
             .Summary(EmailTone.Notr, "Onay bekliyor", Time(a.Start), LongDate(a.Start.Date))
-            .Paragraph($"Merhaba {a.CustomerFirstName}, talebiniz salona iletildi. Salon onayladığında size haber vereceğiz.");
+            .Paragraph($"Merhaba {a.CustomerFirstName}, talebiniz işletmeye iletildi. İşletme onayladığında size haber vereceğiz.");
         Details(builder, a);
         if (depositAwaiting is not null)
         {
@@ -80,7 +80,7 @@ internal static class CustomerEmailTemplates
         Details(builder, a);
         if (depositReceived)
         {
-            builder.Note("Kapora iadesi için salon sizinle iletişime geçecek.");
+            builder.Note("Kapora iadesi için işletme sizinle iletişime geçecek.");
         }
 
         builder.Button("Başka bir saat seç", a.BookingUrl);
@@ -118,10 +118,10 @@ internal static class CustomerEmailTemplates
         return new EmailBuilder("OMVILA hesabınız silindi", preview)
             .Paragraph($"Merhaba, OMVILA müşteri uygulamasındaki hesabınızı {deletedOn.ToString("d MMMM yyyy", Turkish)} tarihinde sildiniz. Bu e-posta, silme işleminin özetidir.")
             .Row("Profil", "Ad, telefon, e-posta silindi")
-            .Row("Salonlarım ve bildirim tercihleri", "Silindi")
-            .Row("Salonlardaki kartlarınız", brandCount > 0 ? $"{StaffText.Count(brandCount)} salonda anonimleştirildi" : "Yok")
+            .Row("İşletmelerim ve bildirim tercihleri", "Silindi")
+            .Row("İşletmelerdeki kartlarınız", brandCount > 0 ? $"{StaffText.Count(brandCount)} işletmede anonimleştirildi" : "Yok")
             .Row("Yaklaşan randevular", cancelledAppointments > 0 ? $"{StaffText.Count(cancelledAppointments)} randevu iptal edildi" : "Yok")
-            .Note("Randevu ve ödeme kayıtları salonlarda kişisel bilgileriniz olmadan, yasal saklama süresi boyunca tutulur. Bu kayıtlarla ilgili talepleriniz için salona başvurabilirsiniz.")
+            .Note("Randevu ve ödeme kayıtları işletmelerde kişisel bilgileriniz olmadan, yasal saklama süresi boyunca tutulur. Bu kayıtlarla ilgili talepleriniz için işletmeye başvurabilirsiniz.")
             .Build(to, "OMVILA hesabınız silindi", NotificationEvents.CustomerAccountDeletedEmail,
                 "OMVILA · Bu e-posta, hesabınızın silindiğini bildirmek için bir kez gönderildi. Kampanya e-postası değildir; hesabınızla ilgili bilgilendirmedir.");
     }

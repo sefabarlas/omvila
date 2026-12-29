@@ -13,14 +13,14 @@ export function SalonGallery({ photos }: SalonGalleryProps) {
   if (photos.length === 0) return null;
   const total = String(photos.length);
   return (
-    <section className={styles.gallery} aria-label="Salonun fotoğrafları">
+    <section className={styles.gallery} aria-label="İşletmenin fotoğrafları">
       <ul className={styles.strip}>
         {photos.map((photo, index) => (
           <li key={photo.id} className={styles.item}>
             {/* Sunucu fotoğrafı zaten ≤ 1024 px yeniden kodlar; boyut verildiği için yerleşim kaymaz. */}
             <img
               src={photo.url}
-              alt={`Salon fotoğrafı ${String(index + 1)} / ${total}`}
+              alt={`İşletme fotoğrafı ${String(index + 1)} / ${total}`}
               width={168}
               height={126}
               loading={index < 2 ? 'eager' : 'lazy'}

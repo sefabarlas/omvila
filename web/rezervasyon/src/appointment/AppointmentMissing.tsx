@@ -2,7 +2,7 @@ import { Link2 } from 'lucide-react';
 import { StatePage } from '@/components/StatePage';
 
 /**
- * "Bağlantı geçersiz" deseni (Durumlar.png). Tasarımdaki "Salon sayfasına dön" eylemi yok: 404'te kodun
+ * "Bağlantı geçersiz" deseni (Durumlar.png). Tasarımdaki "İşletme sayfasına dön" eylemi yok: 404'te kodun
  * hangi salona ait olduğu bilinmez (T-52, ayrımsız 404).
  */
 export function AppointmentMissing() {

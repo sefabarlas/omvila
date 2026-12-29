@@ -92,7 +92,7 @@ test('onaylı salon: talep ekranı "Onay bekliyor" ve yanıt süresi', async ({ 
   const card = page.getByRole('region', { name: 'Talep özeti' });
   await expect(card.getByText('Onay bekliyor')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Randevunuz onaylandı' })).toHaveCount(0);
-  await expect(page.getByRole('link', { name: 'Salon sayfasına dön' })).toHaveAttribute(
+  await expect(page.getByRole('link', { name: 'İşletme sayfasına dön' })).toHaveAttribute(
     'href',
     '/kuafor-defne',
   );
