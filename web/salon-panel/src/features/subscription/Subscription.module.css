@@ -203,6 +203,172 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Plan kartı: metin solda, eylem sağda (AyarlarAbonelikPlanYok). */
+.planCard {
+  display: flex;
+  gap: var(--bosluk-4);
+  align-items: end;
+  justify-content: space-between;
+}
+
+.planCardText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-1);
+  max-width: 640px;
+}
+
+.planCardName {
+  margin: 0;
+  font-weight: 700;
+}
+
+.contact {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: var(--kontrol-md);
+  padding: 0 var(--bosluk-3);
+  border: 1px solid var(--cizgi);
+  border-radius: var(--kose-md);
+  background: var(--zemin-yukseltilmis);
+  color: var(--metin);
+  font-size: var(--yazi-kucuk-boyut);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.contact:hover {
+  background: var(--zemin-hover);
+}
+
+.contact:focus-visible {
+  outline: 2px solid var(--odak);
+  outline-offset: 2px;
+}
+
+/* Plan seç penceresi (PlanSec). */
+.planForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-4);
+}
+
+.planGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.planLegend {
+  padding: 0 0 var(--bosluk-2);
+  font-size: var(--yazi-kucuk-boyut);
+  font-weight: 700;
+}
+
+.cycleList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--bosluk-2);
+}
+
+.cycleOption,
+.planOption {
+  display: flex;
+  gap: var(--bosluk-3);
+  align-items: center;
+  padding: var(--bosluk-2) var(--bosluk-4);
+  border: 1px solid var(--cizgi-guclu);
+  border-radius: var(--kose-lg);
+  cursor: pointer;
+}
+
+.planOption {
+  align-items: flex-start;
+  padding: var(--bosluk-3) var(--bosluk-4);
+}
+
+.cycleOption:hover,
+.planOption:not(.planDisabled):hover {
+  background: var(--zemin-hover);
+}
+
+.cycleOption:has(.packageRadio:checked),
+.planOption:has(.packageRadio:checked) {
+  border-color: var(--marka);
+  background: var(--zemin-marka-yumusak);
+  box-shadow: inset 0 0 0 1px var(--marka);
+}
+
+.cycleOption:has(.packageRadio:focus-visible),
+.planOption:has(.packageRadio:focus-visible) {
+  outline: 2px solid var(--odak);
+  outline-offset: 2px;
+}
+
+.planDisabled {
+  cursor: not-allowed;
+}
+
+.planOption .packageRadio {
+  flex: none;
+  margin-top: var(--bosluk-1);
+}
+
+.planText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--bosluk-0-5);
+  min-width: 0;
+}
+
+.planDetails {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-0-5);
+}
+
+.planReason {
+  color: var(--uyari);
+  font-size: var(--yazi-kucuk-boyut);
+  font-weight: 600;
+}
+
+.planPrice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-0-5);
+  align-items: flex-end;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.planTotal {
+  display: flex;
+  gap: var(--bosluk-3);
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+  padding: var(--bosluk-3) var(--bosluk-4);
+  border-radius: var(--kose-lg);
+  background: var(--zemin-ikincil);
+  color: var(--metin-ikincil);
+  font-size: var(--yazi-kucuk-boyut);
+}
+
+.planTotal strong {
+  color: var(--metin);
+  font-size: var(--yazi-govde-boyut);
+  font-variant-numeric: tabular-nums;
+}
+
 .visuallyHidden {
   position: absolute;
   width: 1px;
@@ -215,6 +381,11 @@
 @media (width <= 899px) {
   .cards {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .planCard {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   .transferRow {

@@ -9,5 +9,6 @@ namespace Omvila.Modules.Platform.Contracts;
 /// <param name="PlanName">Planın ekrandaki adı (Salon).</param>
 /// <param name="TrialDays">Deneme süresi (gün).</param>
 /// <param name="PastDueGraceDays">Ödeme yapılmazsa salt okunura kadarki hatırlatma süresi (gün).</param>
-public sealed record SubscriptionTrialEnding(Guid BrandId, LocalDate TrialEndsOn, string PlanName, int TrialDays, int PastDueGraceDays)
+/// <param name="PlanSelected">Plan seçildi mi (T-192); seçilmediyse e-posta plan seçimini ister. Varsayılan, kuyruktaki eski olaylar içindir.</param>
+public sealed record SubscriptionTrialEnding(Guid BrandId, LocalDate TrialEndsOn, string PlanName, int TrialDays, int PastDueGraceDays, bool PlanSelected = true)
     : IIntegrationEvent;

@@ -77,6 +77,27 @@ test('kontör al: paket → KNT- havale bilgisi → bildir (purpose Credits)', a
   expect(bodies[0]).toMatch(/name="creditPackageId"\r\n\r\n[0-9a-f-]{36}/);
 });
 
+test('plan seç: yıllık Salon seçilir, havale bilgisi açılır (T-192)', async ({ page }) => {
+  await subscriptionDemo(page, true, 'missing');
+  await page.goto('/ayarlar/abonelik');
+  await page.getByRole('button', { name: 'Plan seç' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Plan seç' });
+  await expect(dialog.getByRole('radio', { name: 'Tekil' })).toBeDisabled();
+  await expect(dialog.getByText('5 personeliniz var; bu plan 1 personele kadar.')).toBeVisible();
+  await dialog.getByRole('radio', { name: 'Salon', exact: true }).check();
+  await dialog.getByRole('radio', { name: 'Yıllık' }).check();
+  await expect(dialog.getByRole('status')).toContainText('15.480');
+  const sent = page.waitForRequest(
+    (request) => request.method() === 'POST' && request.url().endsWith('/manage/subscription/plan'),
+  );
+  await dialog.getByRole('button', { name: 'Planı seç' }).click();
+  const request = await sent;
+  expect(request.postDataJSON()).toEqual({ planCode: 'salon', billingCycle: 'Yearly' });
+  expect(request.headers()['if-match']).toBe('W/"8812"');
+  await expect(page.getByText('Planınız seçildi')).toBeVisible();
+  await expect(dialog).toBeHidden();
+});
+
 for (const theme of ['light', 'dark'] as const) {
   test(`abonelik şeritleri (${theme === 'light' ? 'açık' : 'koyu'})`, async ({ page }) => {
     const suffix = theme === 'dark' ? 'Koyu' : '';

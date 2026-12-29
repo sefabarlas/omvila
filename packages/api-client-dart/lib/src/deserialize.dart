@@ -412,6 +412,9 @@ import 'package:omvila_api/src/model/subscription_detail_branches.dart';
 import 'package:omvila_api/src/model/subscription_detail_staff.dart';
 import 'package:omvila_api/src/model/subscription_invoice.dart';
 import 'package:omvila_api/src/model/subscription_invoice_page.dart';
+import 'package:omvila_api/src/model/subscription_plan_list.dart';
+import 'package:omvila_api/src/model/subscription_plan_option.dart';
+import 'package:omvila_api/src/model/subscription_plan_selection.dart';
 import 'package:omvila_api/src/model/time_interval.dart';
 import 'package:omvila_api/src/model/time_off.dart';
 import 'package:omvila_api/src/model/time_off_create.dart';
@@ -1433,6 +1436,12 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
         case 'SubscriptionPaymentMethod':
           
           
+        case 'SubscriptionPlanList':
+          return SubscriptionPlanList.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'SubscriptionPlanOption':
+          return SubscriptionPlanOption.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'SubscriptionPlanSelection':
+          return SubscriptionPlanSelection.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'SubscriptionStatus':
           
           

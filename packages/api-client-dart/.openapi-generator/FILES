@@ -513,6 +513,9 @@ lib/src/model/subscription_invoice.dart
 lib/src/model/subscription_invoice_page.dart
 lib/src/model/subscription_invoice_status.dart
 lib/src/model/subscription_payment_method.dart
+lib/src/model/subscription_plan_list.dart
+lib/src/model/subscription_plan_option.dart
+lib/src/model/subscription_plan_selection.dart
 lib/src/model/subscription_status.dart
 lib/src/model/time_interval.dart
 lib/src/model/time_off.dart

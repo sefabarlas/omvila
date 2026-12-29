@@ -5,6 +5,7 @@ import type { ManageSession } from '@/app/api';
 // manageListCreditPackages, managePurchaseCredits). Veriler sözleşme örneklerinden; hesap ve IBAN kurgusal.
 type SubscriptionDetail = components['schemas']['SubscriptionDetail'];
 type SubscriptionInvoice = components['schemas']['SubscriptionInvoice'];
+type SubscriptionPlan = components['schemas']['SubscriptionPlanOption'];
 
 export interface SubscriptionFakeOptions {
   /** OMVILA hesabı ve fiyat tanımlı (S-14); yoksa ikisi null (test sunucusu). */
@@ -17,6 +18,10 @@ export interface SubscriptionFakeOptions {
   fails?: boolean;
   /** Havale bildirimi hata kodu. */
   notifyError?: 'payment_notice_already_pending' | 'receipt_too_large';
+  /** Plan seçimi hata kodu (ilk denemede; T-192). */
+  selectError?: 'plan_limit_exceeded' | 'precondition_failed';
+  /** Gönderilen plan seçimleri ve If-Match sürümü. */
+  selections?: { ifMatch: string | null; planCode: string; billingCycle: string }[];
   /** Gönderilen bildirim formları (FormData alanları). */
   notices?: Record<string, string>[];
 }
@@ -44,6 +49,10 @@ export function subscriptionFixture(configured: boolean): SubscriptionDetail {
     status: 'Trialing',
     plan: { code: 'salon', name: 'Salon' },
     billingCycle: 'Monthly',
+    version: 'W/"8812"',
+    planSelected: true,
+    planChangeable: true,
+    hasOpenInvoice: false,
     paymentMethod: null,
     trialEndsOn: '2026-12-04',
     currentPeriodStart: '2026-11-20',
@@ -79,9 +88,42 @@ export const invoicesFixture = [
   invoice('0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f9a02', 'OMV-2026-000121', '2026-09-01', '2026-09-30'),
 ];
 
+const plan = (
+  code: string,
+  name: string,
+  monthly: number,
+  limits: Partial<SubscriptionPlan> = {},
+): SubscriptionPlan => ({
+  code,
+  name,
+  description: null,
+  monthlyPrice: money(monthly),
+  yearlyPrice: money(monthly * 10),
+  monthlyTotal: money((monthly * 12) / 10),
+  yearlyTotal: money(monthly * 12),
+  staffLimit: null,
+  includedBranchCount: 1,
+  extraBranchPrice: null,
+  staffLimitExceeded: false,
+  branchLimitExceeded: false,
+  ...limits,
+});
+
+/** PlanSec: 5 personelli salonda Tekil seçilemez. */
+export const plansFixture = [
+  plan('solo', 'Tekil', 54900, { staffLimit: 1, staffLimitExceeded: true }),
+  plan('salon', 'Salon', 129000, { staffLimit: 10 }),
+  plan('salon_plus', 'Salon Plus', 249000, {
+    includedBranchCount: 2,
+    extraBranchPrice: money(99000),
+  }),
+];
+
 export function createSubscriptionFake(session: ManageSession, options: SubscriptionFakeOptions) {
   const configured = options.configured ?? false;
   const owner = session.permissions.includes('subscription.manage');
+  let chosen: Partial<SubscriptionDetail> = {};
+  let failSelect = options.selectError !== undefined;
   return async (request: Request): Promise<Response | null> => {
     const path = new URL(request.url).pathname;
     const routes = [
@@ -100,7 +142,37 @@ export function createSubscriptionFake(session: ManageSession, options: Subscrip
     if (path === '/api/v1/manage/subscription') {
       return options.fails
         ? json(500, { code: 'internal_error' })
-        : json(200, { ...subscriptionFixture(configured), ...options.detail });
+        : json(200, { ...subscriptionFixture(configured), ...options.detail, ...chosen });
+    }
+
+    if (path === '/api/v1/manage/subscription/plans') {
+      return json(200, { items: plansFixture });
+    }
+
+    if (path === '/api/v1/manage/subscription/plan') {
+      const body = (await request.json()) as {
+        planCode: string;
+        billingCycle: SubscriptionDetail['billingCycle'];
+      };
+      options.selections?.push({ ifMatch: request.headers.get('If-Match'), ...body });
+      if (failSelect) {
+        failSelect = false;
+        return json(options.selectError === 'precondition_failed' ? 412 : 409, {
+          code: options.selectError,
+          meta: { staffCount: 11, staffLimit: 10, branchCount: 1, includedBranchCount: 1 },
+        });
+      }
+
+      const picked = plansFixture.find((item) => item.code === body.planCode);
+      chosen = {
+        plan: { code: body.planCode, name: picked?.name ?? '' },
+        billingCycle: body.billingCycle,
+        planSelected: true,
+        version: 'W/"8813"',
+        amountDue:
+          (body.billingCycle === 'Yearly' ? picked?.yearlyTotal : picked?.monthlyTotal) ?? null,
+      };
+      return json(200, { ...subscriptionFixture(configured), ...options.detail, ...chosen });
     }
 
     if (path === '/api/v1/manage/subscription/invoices') {

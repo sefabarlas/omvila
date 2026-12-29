@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.EntityFrameworkCore;
+using NodaTime;
 using Omvila.Infrastructure;
 using Omvila.Infrastructure.Http;
 using Omvila.Infrastructure.Idempotency;
@@ -263,7 +264,7 @@ internal static class AdminBrandEndpoints
 
     private static async Task<IResult> ChangePlanAsync(
         Guid brandId, AdminBrandRequests.PlanChange body, HttpContext http, AdminBrandReader reader, IPlatformBrandDirectory brands,
-        PlatformDbContext db, IAuditLog audit, CancellationToken ct)
+        PlatformDbContext db, SubscriptionBilling billing, IAuditLog audit, IClock clock, CancellationToken ct)
     {
         var errors = new Dictionary<string, string[]>(StringComparer.Ordinal);
         BillingCycle? cycle = Enum.TryParse<BillingCycle>(body.BillingCycle, ignoreCase: false, out var parsed) && Enum.IsDefined(parsed) ? parsed : null;
@@ -305,14 +306,14 @@ internal static class AdminBrandEndpoints
             return Error.PreconditionFailed().ToProblem();
         }
 
-        if (PlanLimitError(plan!, profile.Brand) is { } limitError)
+        if (PlanLimits.Check(plan!, profile.Brand.ActiveStaffCount, profile.Brand.BranchCount) is { } limitError)
         {
             return limitError.ToProblem();
         }
 
         var previousPlan = before.Detail.Subscription.PlanCode;
         var previousCycle = subscription.BillingCycle;
-        subscription.ChangePlan(plan!.Id, cycle ?? subscription.BillingCycle);
+        await billing.ChangePlanAsync(subscription, plan!.Id, cycle ?? subscription.BillingCycle, clock.GetCurrentInstant(), ct);
         await db.SaveChangesAsync(ct);
         await audit.WriteAsync(
             Entry(http, brandId, AuditAction.Update, SubscriptionEntity, subscription.Id, new Dictionary<string, object?>(StringComparer.Ordinal)
@@ -323,22 +324,6 @@ internal static class AdminBrandEndpoints
             }),
             ct);
         return await DetailAsync(http, reader, brandId, ct);
-    }
-
-    // Kural: sözleşme adminChangePlan — personel veya şube sayısı yeni planın sınırını aşıyorsa 409; ek şube ücretli planda şube sınırı yok.
-    private static Error? PlanLimitError(Plan plan, PlatformBrandRow brand)
-    {
-        var staffOver = plan.StaffLimit is { } staffLimit && brand.ActiveStaffCount > staffLimit;
-        var branchOver = plan.IncludedBranchCount is { } included && plan.ExtraBranchPriceMinor is null && brand.BranchCount > included;
-        return staffOver || branchOver
-            ? Error.Conflict(ErrorCodes.PlanLimitExceeded, new Dictionary<string, object?>(StringComparer.Ordinal)
-            {
-                ["staffCount"] = brand.ActiveStaffCount,
-                ["staffLimit"] = plan.StaffLimit,
-                ["branchCount"] = brand.BranchCount,
-                ["includedBranchCount"] = plan.IncludedBranchCount,
-            })
-            : null;
     }
 
     // Marka yoksa 404; sayfa hatası (400) denetime yazılmaz; başarılı açılış AuditLog(View, section).
