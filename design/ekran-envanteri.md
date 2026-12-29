@@ -495,6 +495,14 @@ Proje: `web/tanitim` · Klasör: `design/ekranlar/tanitim-sitesi/`
 | [RehberPaketIptalMobil](ekranlar/tanitim-sitesi/RehberPaketIptalMobil.png) | Rehber: Paket iptali ve iade (mobil) | — | — | ✓ |
 | [RehberIys](ekranlar/tanitim-sitesi/RehberIys.png) | Rehber: Kampanya mesajı ve İYS (masaüstü) | — | — | ✓ |
 | [RehberIysMobil](ekranlar/tanitim-sitesi/RehberIysMobil.png) | Rehber: Kampanya mesajı ve İYS (mobil) | — | — | ✓ |
+| [RehberKasa](ekranlar/tanitim-sitesi/RehberKasa.png) | Rehber: Günlük kasa defteri (masaüstü) | — | — | ✓ |
+| [RehberKasaMobil](ekranlar/tanitim-sitesi/RehberKasaMobil.png) | Rehber: Günlük kasa defteri (mobil) | — | — | ✓ |
+| [RehberYorum](ekranlar/tanitim-sitesi/RehberYorum.png) | Rehber: Google’da yorum istemek (masaüstü) | — | — | ✓ |
+| [RehberYorumMobil](ekranlar/tanitim-sitesi/RehberYorumMobil.png) | Rehber: Google’da yorum istemek (mobil) | — | — | ✓ |
+| [RehberMasaj](ekranlar/tanitim-sitesi/RehberMasaj.png) | Rehber: Masaj salonu ve spa açmak (masaüstü) | — | — | ✓ |
+| [RehberMasajMobil](ekranlar/tanitim-sitesi/RehberMasajMobil.png) | Rehber: Masaj salonu ve spa açmak (mobil) | — | — | ✓ |
+| [RehberDiyetisyen](ekranlar/tanitim-sitesi/RehberDiyetisyen.png) | Rehber: Diyetisyen ofisi açmak (masaüstü) | — | — | ✓ |
+| [RehberDiyetisyenMobil](ekranlar/tanitim-sitesi/RehberDiyetisyenMobil.png) | Rehber: Diyetisyen ofisi açmak (mobil) | — | — | ✓ |
 | [Yakinda](ekranlar/tanitim-sitesi/Yakinda.png) | Yakında yayında (masaüstü) | — | publicCreateLaunchNotification | ✓ |
 | [YakindaMobil](ekranlar/tanitim-sitesi/YakindaMobil.png) | Yakında yayında (mobil) | — | publicCreateLaunchNotification | ✓ |
 | [YakindaTamam](ekranlar/tanitim-sitesi/YakindaTamam.png) | Yakında yayında, kayıt alındı (masaüstü) | — | publicCreateLaunchNotification | ✓ |

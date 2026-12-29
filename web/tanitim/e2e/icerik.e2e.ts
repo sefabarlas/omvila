@@ -49,6 +49,10 @@ for (const route of [
   '/rehber/guzellik-salonu-acmak/',
   '/rehber/paket-iptali-iade/',
   '/rehber/kampanya-mesaji-iys/',
+  '/rehber/gunluk-kasa-defteri/',
+  '/rehber/google-yorum-isteme/',
+  '/rehber/masaj-salonu-acmak/',
+  '/rehber/diyetisyen-ofisi-acmak/',
 ]) {
   test(`${route}: yer tutucu, uydurma sayı, yorum veya logo yok (KK7)`, async ({ page }) => {
     await page.goto(route);

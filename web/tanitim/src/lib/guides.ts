@@ -3,12 +3,16 @@ import {
   CalendarCheck,
   CalendarX2,
   ClipboardList,
+  Flower2,
   Megaphone,
   MessageSquare,
+  Salad,
   Scissors,
   Sparkles,
+  Star,
   Tag,
   Undo2,
+  Wallet,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
@@ -188,6 +192,68 @@ export const guides = {
       'İndirim, kampanya ve kutlama mesajı için müşterinin önceden izni gerekir. Bu mesajları gönderecek işletme, büyüklüğü ne olursa olsun İleti Yönetim Sistemi’ne (İYS) kaydolur ve izinleri üç iş günü içinde oraya işler. Yalnız randevu bilgisi veren mesaj bu kapsamda değildir.',
     published: '2026-12-28',
     updated: '2026-12-28',
+  },
+  cashBook: {
+    slug: 'gunluk-kasa-defteri',
+    name: 'Günlük kasa defteri',
+    icon: Wallet,
+    summary: 'Devri, gün sonu farkını ve ayın gelir giderini hesaplayan ücretsiz Excel şablonu.',
+    metaTitle: 'Günlük kasa defteri: ücretsiz Excel şablonu · OMVILA',
+    metaDescription:
+      'Kuaför, berber ve güzellik salonu için ücretsiz günlük kasa defteri Excel şablonu. Devri ve gün sonu farkını hesaplar, ayın gelir giderini toplar.',
+    title: 'Günlük kasa defteri: Excel şablonu ve gün sonu sayımı',
+    lead: 'Kuaför, berber ve güzellik salonu için: kasaya ne girdi, ne çıktı, akşam ne kadar olmalı.',
+    answer:
+      'Kasa defterine paranın girdiği ve çıktığı her işlem ayrı satır yazılır: tarih, kalem, ödeme yöntemi, tutar. Akşam devir ile nakit girişi toplayıp nakit çıkışı düşersiniz; çıkan tutar kasada saydığınız parayla aynı olmalıdır. Hazır Excel şablonu bunu kendisi hesaplar.',
+    published: '2026-12-29',
+    updated: '2026-12-29',
+  },
+  reviews: {
+    slug: 'google-yorum-isteme',
+    name: 'Google’da yorum istemek',
+    icon: Star,
+    summary: 'Yorum bağlantısı ve QR kodu, hazır istek mesajları, kötü yoruma cevap örnekleri.',
+    metaTitle: 'Müşteriden Google yorumu nasıl istenir? · OMVILA',
+    metaDescription:
+      'Google yorum bağlantısı ve QR kodu nasıl alınır, müşteriden nasıl istenir? Hazır mesajlar, Google’ın yasakları ve kötü yoruma cevap örnekleri.',
+    title: 'Müşteriden Google yorumu nasıl istenir?',
+    lead: 'Bağlantıyı alma adımları, kopyalayıp kullanabileceğiniz mesajlar ve uymanız gereken kurallar.',
+    answer:
+      'İşletme Profilinizden yorum bağlantısını veya QR kodunu alın, işlem biter bitmez her müşteriden aynı cümleyle isteyin. Karşılığında indirim veya hediye vermeyin, “beş yıldız verin” demeyin; Google ikisini de yasaklar ve yorumları kaldırabilir.',
+    published: '2026-12-29',
+    updated: '2026-12-29',
+  },
+  openMassage: {
+    slug: 'masaj-salonu-acmak',
+    name: 'Masaj salonu ve spa açmak',
+    icon: Flower2,
+    summary:
+      'Ruhsat, sorumlu müdür, oda ölçüleri, yasaklar ve spa için yeni Sağlık Bakanlığı kuralı.',
+    metaTitle: 'Masaj salonu açmak: belge, ruhsat ve şartlar · OMVILA',
+    metaDescription:
+      'Masaj salonu ve spa açmak için sorumlu müdür, belge, oda ölçüleri ve ruhsat şartları; yapılamayan işlemler ve büyük spalar için yeni kural.',
+    title: 'Masaj salonu ve spa nasıl açılır? Belge ve şartlar',
+    lead: 'Yeri tutmadan önce bilmeniz gereken belge, ölçü ve izinler; en çok atlanan yükümlülükler.',
+    answer:
+      'Masaj salonu belediyeden alınan işyeri açma ruhsatıyla açılır. Belgeli bir sorumlu müdür, en az 15 metrekare bekleme salonu ve her biri en az 6 metrekare, duşu ve tuvaleti olan uygulama odaları gerekir. Tedavi amaçlı masaj yapılamaz, 18 yaşından küçüğe hizmet verilemez.',
+    published: '2026-12-29',
+    updated: '2026-12-29',
+  },
+  openDietitian: {
+    slug: 'diyetisyen-ofisi-acmak',
+    name: 'Diyetisyen ofisi açmak',
+    icon: Salad,
+    summary:
+      'İl sağlık müdürlüğü ruhsatı, oda ölçüleri, zorunlu donanım, tabela ve tanıtım kuralları.',
+    metaTitle: 'Diyetisyen ofisi açmak: ruhsat ve şartlar · OMVILA',
+    metaDescription:
+      'Diyetisyen ofisi açmak için il sağlık müdürlüğü ruhsatı, oda ölçüleri, zorunlu donanım ve süreler; tabela, tanıtım ve online görüşme kuralları.',
+    title: 'Diyetisyen ofisi nasıl açılır? Ruhsat ve şartlar',
+    lead: 'Kira sözleşmesinden ilk danışana kadar: ruhsat başvurusu, ofis ölçüleri, tabela ve tanıtımda uyulacak kurallar.',
+    answer:
+      'Diyetisyen ofisi, il sağlık müdürlüğünden alınan ruhsatla açılır; mevzuattaki adı sağlık meslek hizmet birimidir. En az 10 metrekare lavabolu uygulama odası, 8 metrekare bekleme salonu ve engelli kullanımına uygun tuvalet gerekir. Ruhsatı diyetisyen kendi adına alır, şirket adına açılamaz.',
+    published: '2026-12-29',
+    updated: '2026-12-29',
   },
 } satisfies Record<string, Guide>;
 

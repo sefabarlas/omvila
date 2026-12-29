@@ -4,11 +4,15 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import sitemap from '@/app/sitemap';
 import { guideList, guidePath, guides, nextGuides } from '@/lib/guides';
+import OpenDietitianOfficePage from './diyetisyen-ofisi-acmak/page';
+import GoogleReviewsPage from './google-yorum-isteme/page';
+import CashBookPage from './gunluk-kasa-defteri/page';
 import OpenBeautySalonPage from './guzellik-salonu-acmak/page';
 import CampaignMessagePage from './kampanya-mesaji-iys/page';
 import DepositGuidePage from './kuafor-kapora-iadesi/page';
 import PriceListPage from './kuafor-fiyat-listesi/page';
 import OpenHairSalonPage from './kuafor-salonu-acmak/page';
+import OpenMassageSalonPage from './masaj-salonu-acmak/page';
 import SessionFormPage from './musteri-takip-formu/page';
 import GuidesPage from './page';
 import PackageRefundPage from './paket-iptali-iade/page';
@@ -57,6 +61,7 @@ describe('rehber', () => {
   it.each([
     ['mesaj örnekleri', MessagesPage, 11],
     ['gelmeyen müşteri', NoShowPage, 4],
+    ['Google yorumu', GoogleReviewsPage, 6],
   ])('%s: mesajlar tek SMS’e sığar, WhatsApp anılmaz', (_name, Page, count) => {
     const { container } = render(<Page />);
     const buttons = screen.getAllByRole('button', { name: /metnini kopyala$/ });
@@ -93,6 +98,7 @@ describe('rehber', () => {
     ['randevu defteri', BookPage, 'Örnek randevu defteri', 5],
     ['seans takibi', SessionFormPage, 'Örnek paket takibi', 4],
     ['fiyat listesi', PriceListPage, 'Belirsiz ve net hizmet adları', 6],
+    ['kasa defteri', CashBookPage, 'Örnek kasa defteri', 6],
   ])('%s şablonu sitede durur ve üyeliksiz iner', (_name, Page, table, rows) => {
     render(<Page />);
     const link = screen.getByRole('link', { name: 'Şablonu indir' });
@@ -129,13 +135,16 @@ describe('rehber', () => {
     ['güzellik salonu açmak', OpenBeautySalonPage, 3],
     ['paket iadesi', PackageRefundPage, 4],
     ['kampanya mesajı', CampaignMessagePage, 4],
+    ['Google yorumu', GoogleReviewsPage, 3],
+    ['masaj salonu açmak', OpenMassageSalonPage, 5],
+    ['diyetisyen ofisi açmak', OpenDietitianOfficePage, 4],
   ])('%s yazısı resmî kaynakları ve hukuki notu gösterir', (_name, Page, count) => {
     const { container } = render(<Page />);
     const sources = [...container.querySelectorAll('footer a')];
     expect(sources).toHaveLength(count);
     for (const link of sources) {
       expect(link.getAttribute('href')).toMatch(
-        /^https:\/\/(www\.mevzuat\.gov\.tr|www\.resmigazete\.gov\.tr|ticaret\.gov\.tr|iys\.org\.tr)\//,
+        /^https:\/\/(www\.mevzuat\.gov\.tr|www\.resmigazete\.gov\.tr|ticaret\.gov\.tr|iys\.org\.tr|csgb\.gov\.tr|support\.google\.com)\//,
       );
     }
     expect(screen.getByText(/hukuki danışmanlık yerine geçmez/)).toBeTruthy();

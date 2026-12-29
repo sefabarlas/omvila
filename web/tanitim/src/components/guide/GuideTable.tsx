@@ -30,7 +30,7 @@ export function GuideTable({
         </thead>
         <tbody>
           {rows.map(([first, ...cells]) => (
-            <tr key={first}>
+            <tr key={[first, ...cells].join('|')}>
               <th scope="row">{first}</th>
               {cells.map((cell, i) => (
                 <td key={head[i + 1]}>{cell}</td>

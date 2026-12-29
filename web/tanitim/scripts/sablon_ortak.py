@@ -1,4 +1,5 @@
-"""Rehberdeki Excel şablonlarının ortak parçaları (randevu-defteri.py, seans-takip.py, fiyat-listesi.py; T-190)."""
+"""Rehberdeki Excel şablonlarının ortak parçaları (randevu-defteri.py, seans-takip.py, fiyat-listesi.py,
+kasa-defteri.py; T-190)."""
 
 import re
 from datetime import datetime
