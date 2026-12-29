@@ -299,6 +299,14 @@ Değişmezler: `DepositMode = Always` ise tutar veya yüzde dolu olmalıdır. Ka
 
 Geçmiş: hizmet, fiyat ve paket değişiklikleri randevuya fiyat kopyalandığı için geçmişi bozmaz. Ayrıca "kim neyi ne zaman değiştirdi" `AuditLog`'a yazılır. Eski şemadaki temporal tablolar yoktur.
 
+**Pasifleştirme (B8, T-193):** yalnız `BranchScope.All` yetkisi hizmeti pasifleştirir (`IsActive = false`) ve etkinleştirir; silme yoktur.
+- **Görünürlük:** pasif hizmet yeni randevuda, kapıda sırada, yeni bekleme kaydında ve rezervasyon sayfasında görünmez. Geçmiş randevular, tahsilat ve primler değişmez.
+- **Var olan randevu** yerinde kalır; saatini salon da müşteri de değiştirebilir. Çakışma ve çalışma saati denetimi aynıdır.
+- **Tekrarlayan randevu** serisine yeni tarih eklenmez, eklenmiş olanlar kalır. Bekleme listesinde bu hizmet için saat önerilmez; kayıt adıyla durur. Daha önce gönderilmiş teklif hizmetin adı ve fiyatıyla görünür, kabul edilemez.
+- **Engel:** hizmet satıştaki bir pakette, müşterilerin kullanılabilir paketlerindeki kalan seanslarda veya açık sadakat kartının hediyesinde (hediye hizmeti ya da kullanılmamış hediye hakkı) kullanılıyorsa pasifleştirilemez: 409 `service_in_use`. Süresi geçmiş paket ve hak sayılmaz. Yalnız damga veren hizmet engel değildir.
+- **Etkinleştirme** fiyat, şube fiyatları, personel (özel süre, ek ücret, prim) ve aşamaları geri getirir. Aynı adlı etkin hizmet varsa `name: already_exists`; "Her zaman iste" kaporası IBAN ister.
+- Pasif hizmet personelin hizmet listesinde görünmez; liste kaydedilince bağı korunur. Hizmetin personelinden biri sonradan pasifleştirildiyse hizmet yine kaydedilir.
+
 ### ServiceStage (Aşama)
 Bekleme dilimli hizmetler için ("Uygulama 45 dk · Bekleme 40 dk · Yıkama ve fön 35 dk").
 Alanlar: `ServiceId`, `SeqNo`, `Name`, `DurationMinutes`, `StaffBusy` (bekleme aşamasında `false`).
