@@ -617,6 +617,15 @@ Map<String, Object?> catalogServicesJson() => {
   ],
 };
 
+/// Pasif hizmetler (HizmetlerPasif).
+List<Object?> inactiveServicesJson() => [
+  {..._catalogService(7, 'Perma', _sacId, 120, 140000), 'isActive': false},
+  {
+    ..._catalogService(8, 'Kaş laminasyonu', _bakimId, 45, 70000),
+    'isActive': false,
+  },
+];
+
 /// Kuaför hazır listesi (manageListServiceTemplates).
 Map<String, Object?> templatesJson() => {
   'items': [

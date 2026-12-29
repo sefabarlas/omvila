@@ -37,7 +37,7 @@ Amaç: Şirket tescili gelince v1'i günler içinde açabilmek.
 | B5 | Personelin kendi randevusunu iptal etmesi ve kapora işaretlemesi, marka ayarıyla (S-07) | v1'de kapalı | — | K | Uygulandı (T-162) |
 | B6 | Paket: "Gelmedi"de yanan seansı elle geri verme (S-09), paket devri (`IsTransferable`), kısmi iade hesabı (S-10) | v1'de iade tutarını salon elle giriyor | İade için karar (S-10) | O | Seans geri verme ve devir uygulandı (T-164); kısmi iade karar bekliyor (S-10) |
 | B7 | Gece yarısını aşan çalışma aralığı | v1'de aralık gece yarısını geçemez | — | K | Uygulandı (T-163) |
-| B8 | Hizmeti pasifleştirme (T-43 (7)) | v1'de hizmet silinemez ve pasifleştirilemez; yanlış girilen hizmet yalnız "Online randevuya açık" kapatılarak rezervasyon sayfasından kalkar. API'de `isActive` var, panelde ve İşletme'de düğme yok. Silme yok: geçmiş randevu, tahsilat ve prim hizmete bağlı | Tasarım | K | Bekliyor (ürün sahibi kararı 19.12.2026: açılıştan sonra) |
+| B8 | Hizmeti pasifleştirme (T-43 (7)) | v1'de hizmet silinemez ve pasifleştirilemez; yanlış girilen hizmet yalnız "Online randevuya açık" kapatılarak rezervasyon sayfasından kalkar. Panel ve İşletme'de düğme eklendi. Silme yok: geçmiş randevu, tahsilat ve prim hizmete bağlı | Tasarım | K | Uygulandı (T-193) |
 | B9 | İptal penceresinde alınmış kaporayı hatırlatma | Kaporası alınmış randevu iptal edilirken pencere kaporadan söz etmiyor; iade iptalden sonra yan paneldeki kapora satırından işaretleniyor (T-84, TC-48) | Tasarım | K | Bekliyor (demo turu önerisi, 19.12.2026; açılıştan sonra) |
 
 ## Faz C: Fikir havuzu

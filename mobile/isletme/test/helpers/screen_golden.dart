@@ -13,12 +13,14 @@ import 'package:omvila_isletme/main.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
 /// Ekranı tasarım boyutunda (390×844) açık, koyu ve açık 1.3× yazıda tek
-/// golden dosyasında çizer (dilim-05 KK11, test-stratejisi.md).
+/// golden dosyasında çizer (dilim-05 KK11, test-stratejisi.md). [prepare]
+/// görüntüden önce ekranı istenen duruma getirir (ör. süzgeç seçimi).
 void screenGoldenTest(
   String description, {
   required String fileName,
   required WidgetBuilder builder,
   List<Override> overrides = const [],
+  PumpAction? prepare,
 }) {
   Widget scenario(ThemeData theme, double textScale) => ProviderScope(
     // Cihaz deposu goldende yok: seçili şube kaydı yok, oturumun ilk şubesi.
@@ -52,6 +54,7 @@ void screenGoldenTest(
     goldenTest(
       description,
       fileName: fileName,
+      pumpBeforeTest: prepare ?? onlyPumpAndSettle,
       builder: () => GoldenTestGroup(
         columns: 3,
         children: [

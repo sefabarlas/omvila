@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/features/setup/data/service_form.dart';
 import 'package:omvila_isletme/features/setup/data/services_repository.dart';
+import 'package:omvila_isletme/features/setup/presentation/service_dialogs.dart';
 import 'package:omvila_isletme/features/setup/presentation/stage_sheet.dart';
 import 'package:omvila_isletme/shared/image_upload.dart'
     show staleRecordMessage;
@@ -177,6 +178,53 @@ class _FormState extends ConsumerState<_ServiceForm> {
 
       if (e.status == 412) {
         ref.invalidate(serviceFormProvider(widget.data.base?.id));
+      }
+
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(
+            e.status == 412 ? staleRecordMessage : errorMessage(e.code),
+          ),
+        ),
+      );
+    } finally {
+      if (mounted) {
+        setState(() => _saving = false);
+      }
+    }
+  }
+
+  Future<void> _deactivate(Service service) async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (_) => DeactivateServiceDialog(serviceName: service.name),
+    );
+    if (ok != true || !mounted) {
+      return;
+    }
+
+    setState(() => _saving = true);
+    final router = GoRouter.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      await ref
+          .read(catalogActionsProvider)
+          .setServiceActive(service.id, active: false);
+      router.pop();
+      messenger.showSnackBar(
+        SnackBar(content: Text('${service.name} pasifleştirildi')),
+      );
+    } on ApiProblem catch (e) {
+      if (e.code == 'service_in_use' && mounted) {
+        setState(() => _saving = false);
+        await showDialog<void>(
+          context: context,
+          builder: (_) => ServiceInUseDialog(
+            serviceName: service.name,
+            rows: serviceUsageRows(e.meta, service.name),
+          ),
+        );
+        return;
       }
 
       messenger.showSnackBar(
@@ -376,6 +424,15 @@ class _FormState extends ConsumerState<_ServiceForm> {
                 onChanged: (v) => _update(() => _draft.isOnlineBookable = v),
               ),
             ),
+            if (data.base case final base? when base.isActive) ...[
+              const SizedBox(height: OmvilaBosluk.bosluk5),
+              TextButton.icon(
+                style: TextButton.styleFrom(foregroundColor: r.hata),
+                onPressed: _saving ? null : () => _deactivate(base),
+                icon: const Icon(LucideIcons.ban, size: 20),
+                label: const Text('Hizmeti pasifleştir'),
+              ),
+            ],
           ],
         ),
       ),
