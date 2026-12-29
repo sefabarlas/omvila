@@ -74,6 +74,7 @@ void main() {
             for (final j in catalogServicesJson()['items']! as List)
               Service.fromJson(j as Map<String, Object?>),
           ],
+          inactive: const <Service>[],
           categories: const <ServiceCategory>[],
         ),
       ),

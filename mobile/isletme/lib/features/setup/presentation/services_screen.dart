@@ -7,6 +7,8 @@ import 'package:omvila_isletme/features/auth/data/industries.dart';
 import 'package:omvila_isletme/features/setup/data/services_repository.dart';
 import 'package:omvila_isletme/features/shell/presentation/tabs.dart';
 import 'package:omvila_isletme/features/today/data/onboarding_repository.dart';
+import 'package:omvila_isletme/shared/image_upload.dart'
+    show staleRecordMessage;
 import 'package:omvila_isletme/shared/ui.dart';
 import 'package:omvila_isletme/shared/widgets.dart';
 import 'package:omvila_ui/omvila_ui.dart';
@@ -45,7 +47,8 @@ List<(String, TagTone)> serviceTags(Service s) {
 }
 
 /// Hizmetler (Hizmetler, HizmetlerBos, Dilim 10): seçili şubenin fiyatlarıyla
-/// liste, kategori süzgeci, kategori ekleme; boşsa hazır liste daveti.
+/// liste, kategori süzgeci, kategori ekleme; boşsa hazır liste daveti. Pasif
+/// hizmetler "Pasif · N" süzgecinde (HizmetlerPasif, B8).
 class ServicesScreen extends ConsumerStatefulWidget {
   /// Hizmetler.
   const new({super.key});
@@ -56,6 +59,36 @@ class ServicesScreen extends ConsumerStatefulWidget {
 
 class _ServicesState extends ConsumerState<ServicesScreen> {
   String? _category;
+  bool _showInactive = false;
+  String? _activating;
+
+  void _select({String? category, bool inactive = false}) => setState(() {
+    _category = category;
+    _showInactive = inactive;
+  });
+
+  Future<void> _activate(Service service) async {
+    setState(() => _activating = service.id);
+    final messenger = ScaffoldMessenger.of(context);
+    String message;
+    try {
+      await ref
+          .read(catalogActionsProvider)
+          .setServiceActive(service.id, active: true);
+      message = '${service.name} etkinleştirildi';
+    } on ApiProblem catch (e) {
+      message = e.errors['name']?.firstOrNull == 'already_exists'
+          ? 'Bu adda bir hizmet zaten var.'
+          : e.status == 412
+          ? staleRecordMessage
+          : errorMessage(e.code);
+    }
+
+    messenger.showSnackBar(SnackBar(content: Text(message)));
+    if (mounted) {
+      setState(() => _activating = null);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -75,7 +108,7 @@ class _ServicesState extends ConsumerState<ServicesScreen> {
             children: [
               const ScreenTitle(title: 'Hizmetler', showBack: true),
               if (data != null)
-                ...data.services.isEmpty
+                ...data.services.isEmpty && data.inactive.isEmpty
                     ? _empty(context, data)
                     : _list(context, data)
               else if (async.hasError)
@@ -137,6 +170,7 @@ class _ServicesState extends ConsumerState<ServicesScreen> {
 
   List<Widget> _list(BuildContext context, ServicesData data) {
     final names = {for (final c in data.categories) c.id: c.name};
+    final showInactive = _showInactive && data.inactive.isNotEmpty;
     final selected = _category;
     final shown = [
       for (final s in data.services)
@@ -168,42 +202,134 @@ class _ServicesState extends ConsumerState<ServicesScreen> {
         ],
       ),
       const SizedBox(height: OmvilaBosluk.bosluk4),
-      SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        child: Row(
-          spacing: OmvilaBosluk.bosluk2,
-          children: [
+      Wrap(
+        spacing: OmvilaBosluk.bosluk2,
+        runSpacing: OmvilaBosluk.bosluk2,
+        children: [
+          SelectChip(
+            label: 'Tümü',
+            selected: !showInactive && selected == null,
+            onTap: _select,
+          ),
+          for (final c in data.categories)
             SelectChip(
-              label: 'Tümü',
-              selected: selected == null,
-              onTap: () => setState(() => _category = null),
+              label: c.name,
+              selected: !showInactive && selected == c.id,
+              onTap: () => _select(category: c.id),
             ),
-            for (final c in data.categories)
-              SelectChip(
-                label: c.name,
-                selected: selected == c.id,
-                onTap: () => setState(() => _category = c.id),
-              ),
-          ],
-        ),
+          if (data.inactive.isNotEmpty)
+            SelectChip(
+              label: 'Pasif · ${data.inactive.length}',
+              selected: showInactive,
+              onTap: () => _select(inactive: true),
+            ),
+        ],
       ),
       const SizedBox(height: OmvilaBosluk.bosluk4),
-      for (final s in shown) ...[
-        _ServiceCard(service: s, category: names[s.categoryId]),
-        const SizedBox(height: OmvilaBosluk.bosluk2),
-      ],
-      const SizedBox(height: OmvilaBosluk.bosluk2),
-      OmvilaButon(
-        etiket: 'Kategori ekle',
-        ikon: LucideIcons.plus,
-        tur: OmvilaButonTuru.ikincil,
-        tamGenislik: true,
-        onPressed: () => showOmvilaSheet<void>(
-          context,
-          builder: (_) => const CategorySheet(),
-        ),
-      ),
+      if (showInactive)
+        ..._inactive(context, data, names)
+      else
+        ..._active(context, shown, names),
     ];
+  }
+
+  List<Widget> _inactive(
+    BuildContext context,
+    ServicesData data,
+    Map<String, String> names,
+  ) => [
+    for (final s in data.inactive) ...[
+      _InactiveCard(
+        service: s,
+        category: names[s.categoryId],
+        saving: _activating == s.id,
+        onActivate: _activating == null ? () => _activate(s) : null,
+      ),
+      const SizedBox(height: OmvilaBosluk.bosluk2),
+    ],
+    Text(
+      'Pasif hizmet yeni randevuda ve rezervasyon sayfasında görünmez. '
+      'Geçmiş randevular, tahsilat ve primler değişmez.',
+      style: OmvilaYazi.ikincil.copyWith(
+        color: context.omvilaRenkler.metinIkincil,
+      ),
+    ),
+  ];
+
+  List<Widget> _active(
+    BuildContext context,
+    List<Service> shown,
+    Map<String, String> names,
+  ) => [
+    for (final s in shown) ...[
+      _ServiceCard(service: s, category: names[s.categoryId]),
+      const SizedBox(height: OmvilaBosluk.bosluk2),
+    ],
+    const SizedBox(height: OmvilaBosluk.bosluk2),
+    OmvilaButon(
+      etiket: 'Kategori ekle',
+      ikon: LucideIcons.plus,
+      tur: OmvilaButonTuru.ikincil,
+      tamGenislik: true,
+      onPressed: () =>
+          showOmvilaSheet<void>(context, builder: (_) => const CategorySheet()),
+    ),
+  ];
+}
+
+/// Pasif hizmet satırı: ad, ayrıntı ve Etkinleştir.
+class _InactiveCard extends StatelessWidget {
+  const new({
+    required this.service,
+    required this.category,
+    required this.saving,
+    required this.onActivate,
+  });
+
+  final Service service;
+  final String? category;
+  final bool saving;
+  final VoidCallback? onActivate;
+
+  @override
+  Widget build(BuildContext context) {
+    final r = context.omvilaRenkler;
+    return SurfaceCard(
+      child: Row(
+        spacing: OmvilaBosluk.bosluk3,
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  service.name,
+                  style: OmvilaYazi.govdeGuclu.copyWith(color: r.metin),
+                ),
+                Text(
+                  serviceDetail(service, category),
+                  style: OmvilaYazi.ikincil.copyWith(color: r.metinIkincil),
+                ),
+              ],
+            ),
+          ),
+          Semantics(
+            label: '${service.name} hizmetini etkinleştir',
+            button: true,
+            enabled: onActivate != null,
+            onTap: onActivate,
+            excludeSemantics: true,
+            child: OmvilaButon(
+              etiket: 'Etkinleştir',
+              tur: OmvilaButonTuru.ikincil,
+              boyut: OmvilaButonBoyutu.sm,
+              yukleniyor: saving,
+              onPressed: onActivate,
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }
 
