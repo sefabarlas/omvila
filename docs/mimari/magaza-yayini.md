@@ -38,19 +38,18 @@ Gizli değerler (anahtar, keystore, parola, .p8, hizmet hesabı JSON'u) ürün s
 | İşletme uygulamasında kontör ve abonelik satın alma | (c) | § 8 R2: karar 17 Aralık 2026; satın alma akışları uygulamadan kaldırıldı |
 | Play hesap silme bağlantısı (web) | (a) | § 8 R3: `https://omvila.com.tr/yasal/hesap-silme/` (tanıtım sitesi; açılışa kadar test sunucusunda) |
 | Play öne çıkan görsel (1024 × 500) | (c) | § 6; `design/ekranlar/bildirim-dagitim/PlayOneCikan*.png`, yükleme (b) |
-| D-U-N-S, Play kurumsal hesap, Play kayıtları | (b) | § 2.1; Apple üzerinden yapılan D-U-N-S talebi 29.12.2026'da olumsuz sonuçlandı (unvan ticaret sicilinde bulunamadı); sırada CRIF Türkiye'ye vergi levhasıyla başvuru |
+| Play bireysel hesap, kapalı test, Play kayıtları | (b) | § 2.1; ürün sahibi kararı 29.12.2026: bireysel hesap, D-U-N-S gerekmez |
 | Play App Signing parmak izinin sunucuya girilmesi | (b) | § 2.1 adım 6 |
 | Canlı ortamda push (FCM hizmet hesabı) | (b) | `deploy/production/env.example` `PUSH_FCM_*` |
 | Hukuk metinleri H-01…H-05 | (b) | Taslaklar yayında; mağaza için gizlilik bağlantısı bugün de çalışır |
 
 ## 2. Ürün sahibinin adımları
 
-### 2.1 Google Play (şirket tescilinden sonra)
+### 2.1 Google Play (bireysel hesap)
 
 1. **Şirket tescili ve vergi levhası.** ✅ Şahıs işletmesi, işe başlama 09.12.2026, ticaret unvanı **OMVILA** (T-134 (1)). Levhadaki unvan ve iş yeri adresi 19.12.2026'da teyit edildi; adres ve kimlik numaraları depoya yazılmaz, levha ürün sahibinde.
-2. **D-U-N-S.** Yol, D&B'nin Türkiye temsilcisi CRIF'tir (`dunstalep@crif.com`): ücretsiz, 30 iş günü. Şahıs işletmesinden doldurulmuş form, imzalı rıza metni, vergi levhası ve talep amacını ister; evrak metni kopyalanabilir PDF veya Word olmalı. Hızlı seçenek (5 iş günü, KDV dahil 17.000 TL) seçilmedi. Apple'ın ücretsiz talep sayfası denendi, sonuç vermedi (aşağıda). Numara gelince D&B kaydındaki unvan ve adresin yazımını alın; Play ödeme profiline aynısı girilir, çünkü Google bu iki kaydı karşılaştırır.
-   - **Durum (29.12.2026):** 21.12'de Apple üzerinden gönderilen talep (takip no 11417873) "D-U-N-S Number could not be created" ile kapandı; gerekçe: gönderilen ad ticaret sicilinde kayıtlı değil. Aynı talebin ikinci kaydının (11417880) sonucu gelmedi. Sırada CRIF'e başvuru var; ticaret sicili kaydı olmayan şahıs işletmesine numara verilip verilmediği ve kaydın hangi adla açılacağı da sorulacak. Evrak yıl bitmeden giderse numara tahminen Şubat 2027 ortası. CRIF de veremezse Google'ın alternatif doğrulama başvurusu (`https://support.google.com/googleplay/android-developer/contact/kyd`) denenir. Adım 3–8 numara gelince yapılır.
-3. **Play Console kurumsal hesap.** Hesap türü "Kuruluş", D-U-N-S numarası, geliştirici adı **OMVILA**, web sitesi `https://omvila.com.tr`, iletişim e-postası ve telefonu. Kayıt ücreti ürün sahibinin kartıyla. Kimlik ve kuruluş doğrulaması birkaç gün sürebilir; istenirse alan adı doğrulamasını Search Console'da yapın (DNS kaydı Cloudflare'de).
+2. **Hesap türü: bireysel** (ürün sahibi kararı, 29.12.2026; T-134 (1)'deki kurumsal hesap kararının yerine). D-U-N-S gerekmez, CRIF'e başvurulmaz. Neden: Apple üzerinden yapılan D-U-N-S talebi (takip no 11417873) 29.12.2026'da "ad ticaret sicilinde kayıtlı değil" gerekçesiyle olumsuz sonuçlandı. Bilinen risk: Google, ticari faaliyet için kuruluş hesabını öneriyor; kuruluş hesabını yalnız finans, sağlık, VPN ve devlet uygulamalarında zorunlu tutuyor. İleride kuruluş hesabı açılırsa uygulamalar Play'in uygulama aktarımıyla taşınabilir; bireyselden kuruluşa aktarım için özel bir kural Google'ın sayfasında yazmıyor, o zaman teyit edilir.
+3. **Play Console bireysel hesap.** Hesap türü "Kişisel", geliştirici adı **OMVILA** (yasal addan farklı olabilir), yasal ad ve adres kimlikteki gibi. Play'de yasal ad, ülke ve geliştirici e-postası görünür; açık adres yalnız uygulamadan gelir elde edilirse gösterilir (uygulamalar ücretsiz, uygulama içi satın alma yok). Kayıt ücreti 25 ABD doları, ürün sahibinin kartıyla (ön ödemeli kart geçmez). Google kimlik belgesi isteyebilir; ayrıca Play Console mobil uygulamasıyla bir Android cihaz doğrulanır.
 4. **İki uygulama kaydı.** Varsayılan dil Türkçe (tr-TR), uygulama, ücretsiz. Adlar "OMVILA" ve "OMVILA İşletme". Uygulama kimlikleri ilk yüklemede kesinleşir.
 5. **İlk iç test sürümü (elle).** Play, yeni bir uygulamanın ilk app bundle'ını API'den kabul etmez.
    1. GitHub › Actions › `mobil-yayin` › Run workflow: uygulama `ikisi`, ortam `canli`, Play `yok`.
@@ -62,7 +61,7 @@ Gizli değerler (anahtar, keystore, parola, .p8, hizmet hesabı JSON'u) ürün s
 7. **Dahili testte deneme.** Play'den kurulan iki uygulamada: açılışta API'ye bağlanma, giriş kodu, push (müşteri iptali işletme uygulamasına gelir), müşteri uygulamasında `omvila.com.tr/{slug}` bağlantısının uygulamayı açması.
 8. **Hizmet hesabı (CI'dan sonraki yüklemeler için).** Google Cloud'da (Play'e bağlı proje) `omvila-play-yayin` adlı hizmet hesabı ve JSON anahtarı oluşturun; Play Console › Kullanıcılar ve izinler › Yeni kullanıcı davet et: hizmet hesabının e-postası, iki uygulamaya "Sürümleri test kanallarına yayınla" izni (üretim izni gerekmez). JSON'u kasaya koyun ve GitHub › Settings › Secrets › Actions'a `PLAY_SERVICE_ACCOUNT_JSON` olarak ekleyin. Bundan sonra Play `internal` seçilerek `mobil-yayin` dahili test kanalına yükler (§ 7.2).
 9. **Mağaza girişi ve uygulama içeriği.** § 3 metinleri, § 6 görselleri, § 4.2 Veri güvenliği, uygulama erişimi (§ 5), reklam yok, içerik derecelendirmesi (IARC anketi, § 3.4), hedef kitle 18 yaş ve üstü, haber uygulaması değil, devlet uygulaması değil, finansal özellik yok, sağlık özelliği yok, hesap silme bağlantısı (§ 8 R3).
-10. **Üretime gönderim.** Dahili test sürümünü Üretim kanalına yükseltin, ülke Türkiye, incelemeye gönderin. Kurumsal hesapta kapalı test şartı yoktur (T-134 (1)).
+10. **Kapalı test ve üretim.** Kasım 2023'ten sonra açılan bireysel hesaplarda üretimden önce kapalı test zorunludur: en az 12 kişi, aralıksız en az 14 gün testte kalır (dahili test sayılmaz). Varsayım: şart uygulama başınadır, aynı 12 kişi iki uygulamayı da deneyebilir. Google testçilerin uygulamayı gerçekten kullanıp kullanmadığını ve geri bildirimi sorar. Süre dolunca üretim erişimi istenir (yanıt genelde 7 gün içinde), sonra sürüm Üretim kanalına yükseltilir, ülke Türkiye, incelemeye gönderilir. Tahmin: Ocak 2027 sonu.
 
 ### 2.2 App Store (şirket tescilini beklemez): gönderim listesi
 

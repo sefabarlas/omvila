@@ -62,7 +62,7 @@ Canlı ve test sunucusuna SSH ile salt okunur bakıldı; hiçbir şey değiştir
 | İ1 | WhatsApp tam açık: Meta işletme doğrulaması ve görünen ad onayı (131037), gerçek telefonla giriş kodu denemesi (§ 4). Verimor'un yazılı teyidi ✅ 22.12 | Ürün sahibi | Açılıştan sonra (23.12 kararı) |
 | İ2 | #580 (`job_runs` saklama) canlıda | Ürün sahibi (dağıtım; birleşti) | 24.12, açılış sürümüyle |
 | İ3 | Uygulamalar App Store'da (yoksa müşteri rezervasyon sayfasından, salon web panelinden çalışır). ✅ 23.12 iki uygulama 1.0.0 (127) ile incelemeye gönderildi; onaydan sonra elle yayınlanır ([magaza-yayini.md](magaza-yayini.md) § 2.2) | App Store oturumu, ürün sahibi | Apple incelemesine bağlı |
-| İ4 | Google Play: Apple üzerinden yapılan D-U-N-S talebi 29.12'de olumsuz sonuçlandı; sırada CRIF Türkiye'ye başvuru, sonra Play kurumsal hesap ve dahili test ([magaza-yayini.md](magaza-yayini.md) § 2.1) | Ürün sahibi | D-U-N-S sonrası, tahminen Şubat 2027 (D2) |
+| İ4 | Google Play: bireysel hesapla (ürün sahibi kararı 29.12); hesap açılışı, dahili test, 12 kişiyle 14 günlük kapalı test ([magaza-yayini.md](magaza-yayini.md) § 2.1) | Ürün sahibi | Tahminen Ocak 2027 sonu (D2) |
 | İ5 | Canlıda `/yakinda/` yolunun `/`'a yönlenmesi (açılıştan sonra Haber al formu anlamsız) | Ajan | 24.12 |
 | İ6 | Test sunucusundaki Yakında kuralının kaldırılması (DNS gidince Caddy `omvila.com.tr` sertifikasını yenileyemez, günlükte hata birikir) | Ajan | 28.12 |
 | İ7 | Google Takvim gerçek istemci (K7); o zamana kadar kapalı. Kapalıyken panel kartı ve uygulama menü satırı gizlenir (ürün sahibi kararı 19.12.2026, T-181; kod işi 22.12'ye kadar) | Ürün sahibi (istemci), ajan (gizleme) | Gizleme 22.12; istemci açılıştan sonra |
