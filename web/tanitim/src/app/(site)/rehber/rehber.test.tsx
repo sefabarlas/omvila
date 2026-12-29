@@ -4,10 +4,14 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import sitemap from '@/app/sitemap';
 import { guideList, guidePath, guides, nextGuides } from '@/lib/guides';
+import OpenBeautySalonPage from './guzellik-salonu-acmak/page';
+import CampaignMessagePage from './kampanya-mesaji-iys/page';
 import DepositGuidePage from './kuafor-kapora-iadesi/page';
 import PriceListPage from './kuafor-fiyat-listesi/page';
+import OpenHairSalonPage from './kuafor-salonu-acmak/page';
 import SessionFormPage from './musteri-takip-formu/page';
 import GuidesPage from './page';
+import PackageRefundPage from './paket-iptali-iade/page';
 import BookPage from './randevu-defteri-excel/page';
 import MessagesPage, { metadata } from './randevu-mesaji-ornekleri/page';
 import NoShowPage from './randevuya-gelmeyen-musteri/page';
@@ -44,7 +48,8 @@ describe('rehber', () => {
     expect(nextGuides(guides.messages).map((g) => g.slug)).toEqual(
       guideList.slice(1, 4).map((g) => g.slug),
     );
-    expect(nextGuides(guides.noShow).map((g) => g.slug)).toEqual(
+    const last = guideList[guideList.length - 1];
+    expect(last && nextGuides(last).map((g) => g.slug)).toEqual(
       guideList.slice(0, 3).map((g) => g.slug),
     );
   });
@@ -117,6 +122,35 @@ describe('rehber', () => {
       expect(link.getAttribute('href')).toMatch(/^https:\/\/www\.resmigazete\.gov\.tr\//);
     }
     expect(screen.getByText(/hukuki danışmanlık yerine geçmez/)).toBeTruthy();
+  });
+
+  it.each([
+    ['kuaför salonu açmak', OpenHairSalonPage, 5],
+    ['güzellik salonu açmak', OpenBeautySalonPage, 3],
+    ['paket iadesi', PackageRefundPage, 4],
+    ['kampanya mesajı', CampaignMessagePage, 4],
+  ])('%s yazısı resmî kaynakları ve hukuki notu gösterir', (_name, Page, count) => {
+    const { container } = render(<Page />);
+    const sources = [...container.querySelectorAll('footer a')];
+    expect(sources).toHaveLength(count);
+    for (const link of sources) {
+      expect(link.getAttribute('href')).toMatch(
+        /^https:\/\/(www\.mevzuat\.gov\.tr|www\.resmigazete\.gov\.tr|ticaret\.gov\.tr|iys\.org\.tr)\//,
+      );
+    }
+    expect(screen.getByText(/hukuki danışmanlık yerine geçmez/)).toBeTruthy();
+    expect(container.textContent).not.toMatch(/kredi kartı|kartla|WhatsApp|!/i);
+  });
+
+  it.each([
+    ['paket iadesi', PackageRefundPage, 'İade bilgisi mesajı'],
+    ['kampanya mesajı', CampaignMessagePage, 'Kampanya mesajı'],
+  ])('%s: müşteriye giden mesaj tek SMS’e sığar', (_name, Page, title) => {
+    render(<Page />);
+    const button = screen.getByRole('button', { name: `${title} metnini kopyala` });
+    const text = button.parentElement?.nextElementSibling?.textContent ?? '';
+    expect(text.length).toBeGreaterThan(0);
+    expect(text.length, text).toBeLessThanOrEqual(150);
   });
 
   it('yapılandırılmış veri sayfada görünen başlık ve tarihle aynı', () => {
