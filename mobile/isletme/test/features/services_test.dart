@@ -204,4 +204,86 @@ void main() {
     expect(find.text('Hizmetler'), findsNothing);
     expect(find.text('İşletme bilgileri'), findsOneWidget);
   });
+
+  // Kural: alan-modeli.md § Service "Pasifleştirme" (B8, T-193).
+  group('pasif hizmetler', () {
+    final perma = inactiveServicesJson().first! as Map<String, Object?>;
+    final permaPath = '$servicesPath/${perma['id']}';
+    Map<String, Object?> withInactive() => {
+      'items': [
+        ...catalogServicesJson()['items']! as List,
+        ...inactiveServicesJson(),
+      ],
+    };
+
+    testWidgets('sayılara girmez, "Pasif" süzgecinde listelenir', (
+      tester,
+    ) async {
+      final h = await open(tester, services: withInactive());
+      expect(find.text('6 hizmet · 3 kategori · Kadıköy fiyatları'), findsOne);
+      expect(find.text('Perma'), findsNothing);
+      expect(
+        h.api
+            .to('GET', servicesPath)
+            .single
+            .options
+            .queryParameters['includeInactive'],
+        true,
+      );
+      await tester.tap(find.text('Pasif · 2'));
+      await tester.pumpAndSettle();
+      expect(find.text('2 sa · 1.400\u00a0₺ · Saç'), findsOneWidget);
+      expect(find.text('Kaş laminasyonu'), findsOneWidget);
+      expect(find.text('Saç kesimi'), findsNothing);
+      await tester.tap(find.text('Tümü'));
+      await tester.pumpAndSettle();
+      expect(find.text('Perma'), findsNothing);
+      expect(find.text('Saç kesimi'), findsOneWidget);
+    });
+
+    testWidgets('pasif hizmet yoksa süzgeç çıkmaz', (tester) async {
+      await open(tester);
+      expect(find.textContaining('Pasif'), findsNothing);
+    });
+
+    testWidgets('etkinleştir: yalnız durum yazılır', (tester) async {
+      final h = await open(tester, services: withInactive());
+      h.api
+        ..reply('GET', permaPath, perma)
+        ..reply('PUT', permaPath, {...perma, 'isActive': true});
+      await tester.tap(find.text('Pasif · 2'));
+      await tester.pumpAndSettle();
+      h.api.reply('GET', servicesPath, catalogServicesJson());
+      await tester.tap(find.text('Etkinleştir').first);
+      await tester.pumpAndSettle();
+      final put = h.api.to('PUT', permaPath).single;
+      final body = put.body! as Map<String, Object?>;
+      expect(body['isActive'], true);
+      expect(body['price'], perma['price']);
+      expect(body['staffIds'], perma['staffIds']);
+      expect(put.options.headers['If-Match'], isNotNull);
+      expect(find.text('Perma etkinleştirildi'), findsOneWidget);
+      expect(find.text('Saç kesimi'), findsOneWidget);
+    });
+
+    testWidgets('etkinleştir: aynı adlı etkin hizmet varsa nedeni yazar', (
+      tester,
+    ) async {
+      final h = await open(tester, services: withInactive());
+      h.api
+        ..reply('GET', permaPath, perma)
+        ..reply('PUT', permaPath, {
+          'code': 'validation_failed',
+          'errors': {
+            'name': ['already_exists'],
+          },
+        }, status: 400);
+      await tester.tap(find.text('Pasif · 2'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Etkinleştir').first);
+      await tester.pumpAndSettle();
+      expect(find.text('Bu adda bir hizmet zaten var.'), findsOneWidget);
+      expect(find.text('Perma'), findsOneWidget);
+    });
+  });
 }

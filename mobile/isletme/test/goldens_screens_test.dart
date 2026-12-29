@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/misc.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/app/providers.dart';
@@ -31,6 +32,7 @@ import 'package:omvila_isletme/features/setup/presentation/booking_rules_screen.
 import 'package:omvila_isletme/features/setup/presentation/business_info_screen.dart';
 import 'package:omvila_isletme/features/setup/presentation/deposit_account_screen.dart';
 import 'package:omvila_isletme/features/setup/presentation/gallery_card.dart';
+import 'package:omvila_isletme/features/setup/presentation/service_dialogs.dart';
 import 'package:omvila_isletme/features/setup/presentation/service_edit_screen.dart';
 import 'package:omvila_isletme/features/setup/presentation/service_templates_screen.dart';
 import 'package:omvila_isletme/features/setup/presentation/services_screen.dart';
@@ -440,7 +442,10 @@ void main() {
     },
   );
 
-  ServicesData services({bool empty = false}) => (
+  ServicesData services({
+    bool empty = false,
+    List<Object?> inactive = const [],
+  }) => (
     branchName: 'Kadıköy',
     services: empty
         ? const <Service>[]
@@ -448,6 +453,9 @@ void main() {
             for (final j in catalogServicesJson()['items']! as List)
               Service.fromJson(j as Map<String, Object?>),
           ],
+    inactive: [
+      for (final j in inactive) Service.fromJson(j! as Map<String, Object?>),
+    ],
     categories: [
       for (final j in categoriesJson()['items']! as List)
         ServiceCategory.fromJson(j as Map<String, Object?>),
@@ -462,6 +470,54 @@ void main() {
       catalogServicesProvider.overrideWith((ref) => services()),
     ],
     builder: (_) => const ServicesScreen(),
+  );
+
+  screenGoldenTest(
+    'Pasif hizmetler',
+    fileName: 'hizmetler_pasif',
+    overrides: [
+      ...base(),
+      catalogServicesProvider.overrideWith(
+        (ref) => services(inactive: inactiveServicesJson()),
+      ),
+    ],
+    builder: (_) => const ServicesScreen(),
+    prepare: (tester) async {
+      await tester.pumpAndSettle();
+      final chips = find.text('Pasif · 2');
+      for (var i = 0; i < chips.evaluate().length; i++) {
+        await tester.tap(chips.at(i));
+      }
+
+      await tester.pumpAndSettle();
+    },
+  );
+
+  screenGoldenTest(
+    'Hizmeti pasifleştir onayı',
+    fileName: 'hizmet_pasif',
+    overrides: base(),
+    builder: (context) => ColoredBox(
+      color: context.omvilaRenkler.ustKatman,
+      child: const DeactivateServiceDialog(serviceName: 'Balyaj'),
+    ),
+  );
+
+  screenGoldenTest(
+    'Hizmet kullanımda',
+    fileName: 'hizmet_pasif_engel',
+    overrides: base(),
+    builder: (context) => ColoredBox(
+      color: context.omvilaRenkler.ustKatman,
+      child: const ServiceInUseDialog(
+        serviceName: 'Fön',
+        rows: [
+          ('Satıştaki paket', 'Fön paketi'),
+          ('Kalan paket seansı', '7 seans · 3 müşteri'),
+          ('Sadakat kartı hediyesi', 'Fön'),
+        ],
+      ),
+    ),
   );
 
   screenGoldenTest(

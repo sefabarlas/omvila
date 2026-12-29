@@ -62,6 +62,18 @@ Mağaza yayını R1 ([magaza-yayini.md](../mimari/magaza-yayini.md) § 8; Apple 
 
 Testler: `account_deletion_test.dart` (personel silme, hatalı kod, sahip talebi, süre okunamazsa, bekleyen talep), `router_test.dart` (HesapSilindi oturumsuz açık), `goldens_account_deletion_test.dart` (beş ekran); API `ManageAccountDeletionTests`, `BrandClosureTests`.
 
+## B8: Hizmeti pasifleştirme (T-193)
+
+Yol haritası B8 ([alan-modeli.md](../alan/alan-modeli.md) § Service "Pasifleştirme"). Dilim 10'un parçası değil; panel ve uygulama birlikte karşılaştırıldığı için burada. Tasarım 28 Aralık 2026'da onaylandı, karşılaştırma aynı gün açık ve koyu temada yapıldı (uygulamada 1,3× yazıyla da).
+
+| Ekran | Salon paneli | OMVILA İşletme |
+|---|---|---|
+| HizmetlerPasif | **Uyumlu.** Pasif hizmet yoksa satır görünmez. | **Uyumlu.** |
+| HizmetDuzenle | **Uyumlu.** Pasifleştir bölümü formun sonunda; form alanları HizmetEkle'deki bilinen farklarla (T-43). | **Uyumlu.** |
+| HizmetPasif, HizmetPasifEngel | **Uyumlu.** **Sapma:** pencere "Hizmeti düzenle"nin üstünde açılır (tuvalde sayfanın üstünde); Vazgeç forma döner. | **Uyumlu.** 1,3× yazıda sığmayan değer etiketin altına iner. |
+
+Testler: API `ServiceDeactivationTests`, `ServiceOffersTests`, `PublicAppointmentLinkTests` ve `WaitlistTests` (`InactiveService…`); panel `services.test.tsx`, `e2e/ekranlar.e2e.ts`; uygulama `services_test.dart`, `service_edit_test.dart`, `goldens_screens_test.dart`.
+
 ## Kabul kriterleri
 
 | # | Kriter | Kapsayan testler |
