@@ -502,7 +502,8 @@ class YardimSayfasi extends ConsumerWidget {
               'Randevu, kapora ve paketlerle ilgili sorularınız için '
               'randevu aldığınız işletmeyle görüşün; işletmenin '
               'telefonu randevu ayrıntısında yer alır. Telefon numaranızı '
-              'değiştirmek veya uygulamayla ilgili bir sorun bildirmek için bize yazın.',
+              'değiştirmek veya uygulamayla ilgili bir sorun bildirmek için '
+              'bize yazın.',
               style: OmvilaYazi.govde.copyWith(color: r.metinIkincil),
             ),
             const SizedBox(height: OmvilaBosluk.bosluk5),
