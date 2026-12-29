@@ -70,7 +70,7 @@ class _HizmetEkraniState extends ConsumerState<HizmetEkrani> {
           baslik: 'Online hizmet yok',
           aciklama:
               'Bu şubede şu an online randevu alınabilen hizmet yok. '
-              'Randevu için salonu arayabilirsiniz.',
+              'Randevu için işletmeyi arayabilirsiniz.',
         ),
       );
     }

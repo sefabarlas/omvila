@@ -8,7 +8,7 @@ import {
 import { appointmentApi, bookingApi } from './support';
 
 // Kapora havalesi (Dilim 4, KK3, KK4, KK6; S-03), müşteri tarafı: kaporalı hizmet → Onay'da kapora kutusu → oluştur →
-// Havale (dört alan kopyalanır) → "Havaleyi yaptım, salona bildir" → "Salon onayı bekleniyor". Salonun "Kapora geldi"
+// Havale (dört alan kopyalanır) → "Havaleyi yaptım, işletmeye bildir" → "İşletme onayı bekleniyor". Salonun "Kapora geldi"
 // işareti panel tarafındadır; burada sunucunun sonraki yanıtı verilir. "Şimdi" 24 Kasım 2026 10:00; havale son zamanı
 // 11:58 (1 sa 58 dk).
 const api = 'http://localhost:4011/api/v1/public';
@@ -64,10 +64,12 @@ test('kaporalı randevu: Onay kapora kutusu → Havale → bildir → Salon onay
   await page.getByRole('button', { name: 'Kopyala Tutar' }).click();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('150');
 
-  await page.getByRole('button', { name: 'Havaleyi yaptım, salona bildir' }).click();
-  await expect(page.getByRole('heading', { name: 'Salon onayı bekleniyor' })).toBeVisible();
+  await page.getByRole('button', { name: 'Havaleyi yaptım, işletmeye bildir' }).click();
+  await expect(page.getByRole('heading', { name: 'İşletme onayı bekleniyor' })).toBeVisible();
   expect(calls.report).toEqual([`/api/v1/public/appointments/${accessCode}/deposit/report`]);
-  await expect(page.getByRole('button', { name: 'Havaleyi yaptım, salona bildir' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Havaleyi yaptım, işletmeye bildir' })).toHaveCount(
+    0,
+  );
   await expect(page.getByText('Randevunuz onaylandı')).toHaveCount(0);
   expect(errors).toEqual([]);
 });
@@ -81,8 +83,8 @@ test('SMS bağlantısı: bildir → Salon onayı bekleniyor; salon kaporayı al�
   await expect(
     page.getByRole('heading', { level: 1, name: 'Kaporayı havale ile gönderin' }),
   ).toBeVisible();
-  await page.getByRole('button', { name: 'Havaleyi yaptım, salona bildir' }).click();
-  await expect(page.getByRole('heading', { name: 'Salon onayı bekleniyor' })).toBeVisible();
+  await page.getByRole('button', { name: 'Havaleyi yaptım, işletmeye bildir' }).click();
+  await expect(page.getByRole('heading', { name: 'İşletme onayı bekleniyor' })).toBeVisible();
   expect(calls.report).toBe(1);
 
   // Salon "Kapora geldi" dedi (A3): sonraki okuma onaylı.

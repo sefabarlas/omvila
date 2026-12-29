@@ -86,6 +86,32 @@ public sealed class BrandTests(PostgresFixture db) : IAsyncLifetime
         (await _api.WriteAsync(HttpMethod.Patch, "/api/v1/manage/brand", new { name = "Başka" }, _token, ifMatch: null)).Status.ShouldBe(428);
     }
 
+    // Kural: dilim-14 kabul kriterleri 1 ve 3 (tür işletme bilgilerinden değişir; rezervasyon sayfası Türkçe adını yazar).
+    [Fact]
+    public async Task PatchBrand_AcceptsNewIndustries_AndPublicPageShowsTheirNames()
+    {
+        var expected = new Dictionary<string, string>(StringComparer.Ordinal)
+        {
+            ["tattoo"] = "Dövme ve piercing",
+            ["pet_grooming"] = "Pet kuaförü",
+            ["personal_training"] = "Kişisel antrenör",
+            ["tutoring"] = "Özel ders",
+            ["photography"] = "Fotoğraf stüdyosu",
+            ["consulting"] = "Danışmanlık ve koçluk",
+        };
+        var etag = (await _api.GetAsync("/api/v1/manage/brand", _token)).ETag;
+
+        foreach (var (code, name) in expected)
+        {
+            var saved = await _api.WriteAsync(HttpMethod.Patch, "/api/v1/manage/brand", new { industryCode = code }, _token, etag);
+            saved.Status.ShouldBe(200, code);
+            saved.Body.GetProperty("industryCode").GetString().ShouldBe(code);
+            etag = saved.ETag;
+            var page = await _api.SendAsync(HttpMethod.Get, "/api/v1/public/brands/kuafor-defne", null);
+            page.Body.GetProperty("industryLabel").GetString().ShouldBe(name);
+        }
+    }
+
     [Fact]
     public async Task PatchBrand_InvalidFields_Return400()
     {

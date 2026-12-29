@@ -10,7 +10,7 @@ import 'package:omvila_musteri/app/router.dart';
 import 'package:omvila_musteri/features/booking/domain/booking_draft.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
-/// Akışın seçimleri; "Hangi salon?" veya "Aynısını tekrar al" başlatır.
+/// Akışın seçimleri; "Hangi işletme?" veya "Aynısını tekrar al" başlatır.
 final NotifierProvider<BookingController, BookingDraft?> bookingProvider =
     NotifierProvider<BookingController, BookingDraft?>(BookingController.new);
 

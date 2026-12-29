@@ -148,7 +148,7 @@ describe('online randevu akışı', () => {
     expect(ticket.getByText('24 Kas Sal')).toBeTruthy();
     expect(ticket.getByText('14:30')).toBeTruthy();
     expect(ticket.getByText('1 sa 15 dk')).toBeTruthy();
-    expect(ticket.getByText('750 ₺ salonda')).toBeTruthy();
+    expect(ticket.getByText('750 ₺ yerinde')).toBeTruthy();
     expect(screen.getByRole('link', { name: 'randevu sayfanızdan' }).getAttribute('href')).toBe(
       '/r/7Kx2Pq9a',
     );
@@ -246,7 +246,7 @@ describe('online randevu akışı', () => {
     expect(card.getByText('1 sa 15 dk')).toBeTruthy();
     expect(card.getByText('750 ₺')).toBeTruthy();
     expect(screen.getByText(/Saat sizin için ayrıldı\./)).toBeTruthy();
-    expect(screen.getByRole('link', { name: 'Salon sayfasına dön' }).getAttribute('href')).toBe(
+    expect(screen.getByRole('link', { name: 'İşletme sayfasına dön' }).getAttribute('href')).toBe(
       '/kuafor-defne',
     );
     expect(screen.queryByRole('heading', { name: 'Randevunuz onaylandı' })).toBeNull();
@@ -524,7 +524,7 @@ describe('online randevu akışı', () => {
     expect(await screen.findByRole('button', { name: 'Randevuyu oluştur' })).toBeTruthy();
     expect(screen.queryByText('Kapora (havale ile)')).toBeNull();
     expect(screen.queryByRole('region', { name: 'Kapora' })).toBeNull();
-    expect(screen.getByText('Ödeme sayfadan alınmaz; ücreti salonda ödersiniz.')).toBeTruthy();
+    expect(screen.getByText('Ödeme sayfadan alınmaz; ücreti yerinde ödersiniz.')).toBeTruthy();
   });
 
   it('adres çubuğundaki seçimle kaldığı adımdan açılır, geçersiz seçim geri çekilir', async () => {
@@ -554,7 +554,7 @@ describe('kapora havalesi (Dilim 4)', () => {
     expect(screen.getByText('45 dk · Kapora 150 ₺')).toBeTruthy();
   });
 
-  it('onayda kapora kutusu ve satırı; oluşturunca Havale, bildirince "Salon onayı bekleniyor" (KK3, KK4, S-03)', async () => {
+  it('onayda kapora kutusu ve satırı; oluşturunca Havale, bildirince "İşletme onayı bekleniyor" (KK3, KK4, S-03)', async () => {
     const calls = mockBooking({
       catalog: depositCatalogFixture(),
       routes: [
@@ -574,7 +574,7 @@ describe('kapora havalesi (Dilim 4)', () => {
     expect(summary.getByText('750 ₺')).toBeTruthy();
     expect(summary.getByText('Kapora (havale ile)')).toBeTruthy();
     expect(summary.getByText('−150 ₺')).toBeTruthy();
-    expect(summary.getByText('Salonda ödenecek')).toBeTruthy();
+    expect(summary.getByText('Yerinde ödenecek')).toBeTruthy();
     expect(summary.getByText('600 ₺')).toBeTruthy();
     const box = within(screen.getByRole('region', { name: 'Kapora' }));
     expect(box.getByText('150 ₺')).toBeTruthy();
@@ -607,12 +607,12 @@ describe('kapora havalesi (Dilim 4)', () => {
     await user.click(screen.getByRole('button', { name: 'Kopyala Tutar' }));
     expect(await navigator.clipboard.readText()).toBe('150');
 
-    await user.click(screen.getByRole('button', { name: 'Havaleyi yaptım, salona bildir' }));
-    expect(await screen.findByRole('heading', { name: 'Salon onayı bekleniyor' })).toBeTruthy();
+    await user.click(screen.getByRole('button', { name: 'Havaleyi yaptım, işletmeye bildir' }));
+    expect(await screen.findByRole('heading', { name: 'İşletme onayı bekleniyor' })).toBeTruthy();
     expect(
       calls.filter((call) => call.path === '/api/v1/public/appointments/7Kx2Pq9a/deposit/report'),
     ).toHaveLength(1);
-    expect(screen.queryByRole('button', { name: 'Havaleyi yaptım, salona bildir' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Havaleyi yaptım, işletmeye bildir' })).toBeNull();
     expect(document.body.textContent).not.toContain('onaylandı');
   });
 
@@ -633,10 +633,12 @@ describe('kapora havalesi (Dilim 4)', () => {
     const user = renderFlow(detailsSearch());
     await reachConfirm(user);
     await user.click(await screen.findByRole('button', { name: 'Randevuyu oluştur' }));
-    await user.click(await screen.findByRole('button', { name: 'Havaleyi yaptım, salona bildir' }));
+    await user.click(
+      await screen.findByRole('button', { name: 'Havaleyi yaptım, işletmeye bildir' }),
+    );
 
     expect(await screen.findByText('Kapora süresinde gelmedi, randevu iptal edildi.')).toBeTruthy();
-    expect(screen.getByRole('link', { name: 'Salonu ara' }).getAttribute('href')).toBe(
+    expect(screen.getByRole('link', { name: 'İşletmeyi ara' }).getAttribute('href')).toBe(
       'tel:+905321234567',
     );
   });

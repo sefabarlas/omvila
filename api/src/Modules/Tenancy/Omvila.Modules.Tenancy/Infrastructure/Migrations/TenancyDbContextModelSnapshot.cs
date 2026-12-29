@@ -343,7 +343,7 @@ namespace Omvila.Modules.Tenancy.Infrastructure.Migrations
 
                     b.ToTable("brands", "tenancy", t =>
                         {
-                            t.HasCheckConstraint("ck_brands_industry_code", "industry_code IN ('barber', 'hair_salon', 'beauty', 'spa', 'nail', 'dietitian', 'other')");
+                            t.HasCheckConstraint("ck_brands_industry_code", "industry_code IN ('barber', 'hair_salon', 'beauty', 'spa', 'nail', 'dietitian', 'tattoo', 'pet_grooming', 'personal_training', 'tutoring', 'photography', 'consulting', 'other')");
 
                             t.HasCheckConstraint("ck_brands_slug", "slug ~ '^[a-z0-9-]{3,60}$'");
 

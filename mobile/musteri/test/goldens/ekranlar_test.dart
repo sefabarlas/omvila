@@ -170,7 +170,7 @@ void main() {
   );
 
   screenGoldenTest(
-    'Hangi salon',
+    'Hangi işletme',
     fileName: 'salon_secimi',
     screen: () => const SalonSecimiEkrani(),
     deps: () => TestDeps(
@@ -198,7 +198,7 @@ void main() {
   );
 
   screenGoldenTest(
-    'Hangi salon boş',
+    'Hangi işletme boş',
     fileName: 'yr_salon_bos',
     screen: () => const SalonSecimiEkrani(),
     deps: TestDeps.new,

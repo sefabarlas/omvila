@@ -138,8 +138,8 @@ class _HakKutusu extends StatelessWidget {
                   ),
                   Text(
                     son == null
-                        ? 'Randevunuzda salonda kullanılır'
-                        : 'Randevunuzda salonda kullanılır · Son kullanım '
+                        ? 'Randevunuzda işletmede kullanılır'
+                        : 'Randevunuzda işletmede kullanılır · Son kullanım '
                               '${gunAyMetni(localDateOf(son), bugun)}',
                     style: OmvilaYazi.aciklama.copyWith(color: r.metinIkincil),
                   ),

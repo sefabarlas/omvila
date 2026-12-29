@@ -41,7 +41,7 @@ export function DoneStep({ appointment, phoneMasked, showPrices }: DoneStepProps
         <p className={styles.note}>
           {confirmed
             ? `Onay mesajını ${sentTo(phoneMasked)} gönderdik.`
-            : `Salon onaylayınca ${sentTo(phoneMasked)} haber veririz.`}
+            : `İşletme onaylayınca ${sentTo(phoneMasked)} haber veririz.`}
         </p>
       </div>
       <AppointmentCard
@@ -50,7 +50,7 @@ export function DoneStep({ appointment, phoneMasked, showPrices }: DoneStepProps
         label="Randevu bilgileri"
       >
         {showPrices ? (
-          <strong className={cardStyles.total}>{formatMoney(appointment.total)} salonda</strong>
+          <strong className={cardStyles.total}>{formatMoney(appointment.total)} yerinde</strong>
         ) : null}
       </AppointmentCard>
       <div className={styles.actions}>
@@ -61,7 +61,7 @@ export function DoneStep({ appointment, phoneMasked, showPrices }: DoneStepProps
         ) : null}
         {branch.phone ? (
           <LinkButton href={`tel:${branch.phone}`} icon={<Phone size={18} />}>
-            Salonu ara
+            İşletmeyi ara
           </LinkButton>
         ) : null}
       </div>
