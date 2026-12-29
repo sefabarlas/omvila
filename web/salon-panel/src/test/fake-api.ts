@@ -126,6 +126,10 @@ export interface FakeApiOptions {
     | 'validation_failed:gallery';
   /** Hazır listede bu adlar markada zaten hizmet: sunucu items[i].templateId = already_exists döner. */
   existingServiceNames?: string[];
+  /** Pasif hizmetler (HizmetlerPasif); PUT ile durumları değişir. */
+  inactiveServiceIds?: string[];
+  /** Pasifleştirme 409 service_in_use; değer yanıtın meta'sıdır (HizmetPasifEngel). */
+  serviceUsage?: Record<string, unknown>;
   /** Markanın yüklü logosu var mı (AyarlarIsletme: Logoyu değiştir ve Kaldır). */
   brandLogo?: boolean;
   /** Galerideki fotoğraf sayısı (AyarlarIsletme Galeri kartı; T-165). Ekleme, sıra ve kaldırma durumu değiştirir. */
@@ -463,6 +467,8 @@ export function fakeFetch({
   doneSteps = ['BusinessCreated'],
   saveError,
   existingServiceNames = [],
+  inactiveServiceIds = [],
+  serviceUsage,
   brandLogo = false,
   galleryPhotos = 0,
   staffPhoto = false,
@@ -488,6 +494,7 @@ export function fakeFetch({
 }: FakeApiOptions = {}) {
   // Defne'nin fotoğrafı yükleme ve kaldırmayla değişir; liste ve ayrıntı aynı durumu okur.
   let defnePhoto = staffPhoto;
+  const inactiveServices = new Set(inactiveServiceIds);
   const withStaffPhoto = (person: (typeof staffFixture)[number]) =>
     person.id === staffDefne && defnePhoto ? { ...person, photoUrl: staffPhotoUrl } : person;
   // Galeri ekleme, sıra ve kaldırmayla değişir; her yanıt yeni sürümle güncel galeriyi döner.
@@ -675,7 +682,10 @@ export function fakeFetch({
     };
     const body = async () => (await request.clone().json()) as Record<string, unknown>;
 
-    const services = withServices ? servicesFixture : [];
+    const services = (withServices ? servicesFixture : []).map((service) => ({
+      ...service,
+      isActive: !inactiveServices.has(service.id),
+    }));
     if (path === '/api/v1/manage/services') {
       if (request.method === 'GET') {
         // Nişantaşı'nda saç kesimi şube fiyatıyla (kabul kriteri 9).
@@ -718,9 +728,31 @@ export function fakeFetch({
         return json(404, { code: 'not_found' });
       }
 
-      return request.method === 'GET'
-        ? json(200, service)
-        : (saveFailure() ?? json(200, { ...service, ...(await body()), version: '9' }));
+      if (request.method === 'GET') {
+        return json(200, { ...service, isActive: !inactiveServices.has(service.id) });
+      }
+
+      const failure = saveFailure();
+      if (failure) {
+        return failure;
+      }
+
+      const write = await body();
+      if (write.isActive === false && !inactiveServices.has(service.id) && serviceUsage) {
+        return json(409, { code: 'service_in_use', meta: serviceUsage });
+      }
+
+      if (write.isActive === true && existingServiceNames.includes(service.name)) {
+        return json(400, { code: 'validation_failed', errors: { name: ['already_exists'] } });
+      }
+
+      if (write.isActive === false) {
+        inactiveServices.add(service.id);
+      } else {
+        inactiveServices.delete(service.id);
+      }
+
+      return json(200, { ...service, ...write, version: '9' });
     }
 
     if (/^\/api\/v1\/manage\/services\/[^/]+\/branch-prices\/[^/]+$/.test(path)) {

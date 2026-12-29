@@ -19,7 +19,7 @@ import { productRoutes, productsDemo } from './products-demo';
 import { queuesDemo } from './queues-demo';
 import { myCommissionDemo, reportsDemo } from './reports-demo';
 import { reviewsDemo } from './reviews-demo';
-import { servicesDemo, staffServicesDemo } from './services-demo';
+import { serviceInUseDemo, servicesDemo, staffServicesDemo } from './services-demo';
 import { emptyDayDemo, firstWeekDemo, loginDemo, onboardingDemo } from './setup-demo';
 import { subscriptionDemo, subscriptionSession } from './subscription-demo';
 import { depositSetup, fullPageShot, sessionAs, signedOut } from './support';
@@ -1489,6 +1489,49 @@ const screens: ScreenCase[] = [
   },
   {
     path: '/hizmetler',
+    name: 'HizmetlerPasif',
+    heading: 'Hizmetler',
+    setup: (page) => servicesDemo(page, { inactive: true }),
+    act: async (page) => {
+      await page.getByRole('button', { name: /^Pasif/ }).click();
+      await expect(page.getByRole('button', { name: 'Perma hizmetini etkinleştir' })).toBeVisible();
+    },
+  },
+  {
+    path: '/hizmetler',
+    name: 'HizmetDuzenle',
+    heading: 'Hizmetler',
+    setup: serviceInUseDemo,
+    act: async (page) => {
+      await page.getByRole('button', { name: 'Keratin düzenle' }).click();
+      const dialog = page.getByRole('dialog', { name: 'Hizmeti düzenle' });
+      await expect(dialog.getByRole('button', { name: 'Hizmeti pasifleştir' })).toBeVisible();
+      await settle(page);
+    },
+    viewport: { width: 1440, height: 1240 },
+  },
+  {
+    path: '/hizmetler',
+    name: 'HizmetPasif',
+    heading: 'Hizmetler',
+    setup: serviceInUseDemo,
+    act: (page) => openDeactivation(page, 'Fön'),
+  },
+  {
+    path: '/hizmetler',
+    name: 'HizmetPasifEngel',
+    heading: 'Hizmetler',
+    setup: serviceInUseDemo,
+    act: async (page) => {
+      await openDeactivation(page, 'Fön');
+      await page.getByRole('button', { name: 'Pasifleştir', exact: true }).click();
+      await expect(page.getByRole('dialog', { name: 'Fön kullanımda' })).toBeVisible();
+      await expect(page.getByText('7 seans · 3 müşteri')).toBeVisible();
+      await settle(page);
+    },
+  },
+  {
+    path: '/hizmetler',
     name: 'KategoriEkle',
     heading: 'Hizmetler',
     setup: servicesDemo,
@@ -1657,6 +1700,14 @@ async function pickTestImage(page: Page, kind: 'photo' | 'logo' | 'gallery') {
 }
 
 /** Pencerenin açılış hareketi bitsin. */
+/** Hizmeti düzenle penceresinden pasifleştirme onayı (HizmetPasif). */
+async function openDeactivation(page: Page, name: string) {
+  await page.getByRole('button', { name: `${name} düzenle` }).click();
+  await page.getByRole('button', { name: 'Hizmeti pasifleştir' }).click();
+  await expect(page.getByRole('dialog', { name: `${name} pasifleştirilsin mi?` })).toBeVisible();
+  await settle(page);
+}
+
 async function settle(page: Page) {
   await page.waitForFunction(() =>
     document.getAnimations().every((animation) => animation.playState !== 'running'),
