@@ -6,6 +6,9 @@ inputs:
   paths:
     description: Silinecek klasörler (boşlukla ayrılmış)
     required: true
+  yeterli-gb:
+    description: Boş alan zaten bu kadar GB ise silmeden geçer (silme 75–100 sn sürer); 0 her zaman siler
+    default: '0'
 runs:
   using: composite
   steps:
@@ -13,8 +16,11 @@ runs:
       shell: bash
       env:
         PATHS: ${{ inputs.paths }}
+        YETERLI_GB: ${{ inputs.yeterli-gb }}
       run: |
         df -h /
+        bos=$(df --output=avail -BG / | tail -1 | tr -dc '0-9')
+        if [ "$YETERLI_GB" -gt 0 ] && [ "$bos" -ge "$YETERLI_GB" ]; then echo "Boş alan yeterli; silinmedi."; exit 0; fi
         # Klasörler boşlukla ayrılır; tırnaksız kullanım bilerek.
         sudo rm -rf $PATHS
         df -h /
