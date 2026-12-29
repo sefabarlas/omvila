@@ -11,7 +11,7 @@ export default function NotFound() {
     <StatePage
       icon={<Link2 size={24} />}
       title={notFoundTitle}
-      description="Bağlantı yanlış yazılmış ya da salon bağlantısını değiştirmiş olabilir. Güncel bağlantıyı salondan isteyebilirsiniz."
+      description="Bağlantı yanlış yazılmış ya da işletme bağlantısını değiştirmiş olabilir. Güncel bağlantıyı işletmeden isteyebilirsiniz."
     />
   );
 }

@@ -182,7 +182,7 @@ export function AppointmentManager({
 
   const { appointment, etag } = state.loaded;
   const active = isActive(appointment);
-  // Süre geçmişse veya randevu etkin değilse alt ekran açılmaz; Randevum "Salonu ara" gösterir (kriter 10).
+  // Süre geçmişse veya randevu etkin değilse alt ekran açılmaz; Randevum "İşletmeyi ara" gösterir (kriter 10).
   const shown: Action =
     action === 'reschedule' && active && appointment.canReschedule
       ? 'reschedule'

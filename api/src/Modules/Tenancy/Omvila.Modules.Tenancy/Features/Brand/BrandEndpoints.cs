@@ -26,9 +26,6 @@ namespace Omvila.Modules.Tenancy.Features.Brand;
 /// </summary>
 internal static class BrandEndpoints
 {
-    private static readonly HashSet<string> IndustryCodes =
-        new(["barber", "hair_salon", "beauty", "spa", "nail", "dietitian", "other"], StringComparer.Ordinal);
-
     public static void Map(IEndpointRouteBuilder app)
     {
         var brand = app.MapApiGroup("/api/v1/manage/brand", Audiences.Manage);
@@ -207,7 +204,7 @@ internal static class BrandEndpoints
 
         MaxLength(name, "name", 160, input.Errors);
         var industry = input.String("industryCode", brand.IndustryCode);
-        if (industry is null || !IndustryCodes.Contains(industry))
+        if (industry is null || !IndustryNames.Codes.Contains(industry))
         {
             input.Errors["industryCode"] = ["invalid_format"];
         }

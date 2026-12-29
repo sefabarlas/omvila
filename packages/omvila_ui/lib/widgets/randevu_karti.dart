@@ -45,10 +45,10 @@ class RandevuKarti extends StatelessWidget {
   /// Durum rozeti; bilinmeyen durumda null.
   final RandevuDurumu? durum;
 
-  /// "350 ₺ salonda".
+  /// "350 ₺ yerinde".
   final String? tutar;
 
-  /// Eylem yerine bilgi ("Salon onaylayınca SMS ile bildireceğiz").
+  /// Eylem yerine bilgi ("İşletme onaylayınca SMS ile bildireceğiz").
   final String? not;
 
   /// Alt eylemler ("İptal et", "Takvime ekle").

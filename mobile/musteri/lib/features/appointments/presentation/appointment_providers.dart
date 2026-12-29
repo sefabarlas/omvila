@@ -47,9 +47,9 @@ String? kaporaMetni(MeAppointmentDeposit? d) {
   final amount = formatMoney(d.required_.amountMinor);
   return switch (d.status) {
     DepositStatus.awaiting => '$amount · bekleniyor',
-    DepositStatus.customerReported => '$amount · salon onayı bekleniyor',
+    DepositStatus.customerReported => '$amount · işletme onayı bekleniyor',
     DepositStatus.received => '$amount alındı · havale',
-    DepositStatus.refunded => '$amount · salon iade etti',
+    DepositStatus.refunded => '$amount · işletme iade etti',
     DepositStatus.waived || DepositStatus.unknownDefaultOpenApi => null,
   };
 }

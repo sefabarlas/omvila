@@ -158,7 +158,7 @@ class _ErteleEkraniState extends ConsumerState<ErteleEkrani> {
         ? ''
         : 'Saat değişikliği randevudan $change saat öncesine kadar '
               'yapılabilir. ';
-    const approvalText = 'Salon onaylı çalışıyorsa yeni saat onaya düşer.';
+    const approvalText = 'İşletme onaylı çalışıyorsa yeni saat onaya düşer.';
     final error = _error;
     return switch (days) {
       AsyncData(value: final result) => () {

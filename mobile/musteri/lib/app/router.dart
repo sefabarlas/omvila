@@ -66,7 +66,7 @@ abstract final class Routes {
   /// QR okutma.
   static const qr = '/qr';
 
-  /// Randevu alma akışının başlangıcı ("Hangi salon?").
+  /// Randevu alma akışının başlangıcı ("Hangi işletme?").
   static const randevuAl = '/randevu-al';
 
   /// Hizmet seçin.

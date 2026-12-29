@@ -77,7 +77,7 @@ describe('mesaj kanalına göre metinler', () => {
       />,
     );
     expect(text()).toContain(`Onaylandığında ${expected}`);
-    expect(text()).toContain('Salon onaylayınca haber vereceğiz');
+    expect(text()).toContain('İşletme onaylayınca haber vereceğiz');
   });
 
   it.each([
@@ -93,7 +93,7 @@ describe('mesaj kanalına göre metinler', () => {
         onStale={vi.fn()}
       />,
     );
-    expect(text()).toContain(`Salon havaleyi görünce onaylar, ${arrives}`);
+    expect(text()).toContain(`İşletme havaleyi görünce onaylar, ${arrives}`);
     expect(text()).toContain(also);
   });
 

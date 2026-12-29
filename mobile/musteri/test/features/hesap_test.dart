@@ -90,7 +90,9 @@ void main() {
       expect(find.text('Sadakat kartı'), findsNothing);
     });
 
-    testWidgets('sadakat kartı: damga, hak kutusu, salon adı', (tester) async {
+    testWidgets('sadakat kartı: damga, hak kutusu, işletme adı', (
+      tester,
+    ) async {
       await _pump(
         tester,
         const PaketlerEkrani(),
@@ -100,7 +102,7 @@ void main() {
       expect(find.text('3/10'), findsOneWidget);
       expect(find.byType(DamgaDizisi), findsOneWidget);
       expect(find.text('1 hediye hakkınız var · Fön'), findsOneWidget);
-      expect(find.text('Randevunuzda salonda kullanılır'), findsOneWidget);
+      expect(find.text('Randevunuzda işletmede kullanılır'), findsOneWidget);
       // Hak varken ilerleme satırı yok (tasarım).
       expect(find.text('7 randevu sonra Fön hediye'), findsNothing);
       // Kart paketlerin üstünde.
@@ -158,7 +160,7 @@ void main() {
       expect(find.text('0/10'), findsOneWidget);
       expect(find.text('2 hediye hakkınız var · Fön'), findsOneWidget);
       expect(
-        find.text('Randevunuzda salonda kullanılır · Son kullanım 31 Aralık'),
+        find.text('Randevunuzda işletmede kullanılır · Son kullanım 31 Aralık'),
         findsOneWidget,
       );
     });
@@ -218,7 +220,7 @@ void main() {
   });
 
   group('Ödemelerim (Odemelerim)', () {
-    testWidgets('dolu: kapora çipleri, salon tahsilatı, paket, ay başlığı', (
+    testWidgets('dolu: kapora çipleri, işletme tahsilatı, paket, ay başlığı', (
       tester,
     ) async {
       await _pump(
@@ -231,13 +233,13 @@ void main() {
       expect(find.textContaining('Uygulamadan ödeme alınmaz'), findsOneWidget);
       expect(find.text('Kasım'), findsOneWidget);
       expect(find.text('Ekim'), findsOneWidget);
-      expect(find.text('Salon onayı bekleniyor'), findsOneWidget);
+      expect(find.text('İşletme onayı bekleniyor'), findsOneWidget);
       expect(find.text('Alındı · 26 Kasım randevusu'), findsOneWidget);
       expect(
-        find.text('Boya ve fön · 12 Kas · Kartla, salonda'),
+        find.text('Boya ve fön · 12 Kas · Kartla, yerinde'),
         findsOneWidget,
       );
-      expect(find.text('Salon iade etti'), findsOneWidget);
+      expect(find.text('İşletme iade etti'), findsOneWidget);
       expect(
         find.text('Fön paketi · 5 seans · 2 Eki · Havale'),
         findsOneWidget,
@@ -310,14 +312,14 @@ void main() {
       config: config ?? const AppConfig(apiUrl: 'http://test'),
     );
 
-    testWidgets('dolu: ad, telefon, Salonlarım, menü', (tester) async {
+    testWidgets('dolu: ad, telefon, İşletmelerim, menü', (tester) async {
       await _pump(tester, const ProfilEkrani(), deps());
       expect(find.text('Merve Yıldız'), findsOneWidget);
       expect(find.text('MY'), findsOneWidget);
       expect(find.text('0532 611 24 67'), findsOneWidget);
-      expect(find.text('Salonlarım'), findsOneWidget);
+      expect(find.text('İşletmelerim'), findsOneWidget);
       expect(find.text('Nail Studio'), findsOneWidget);
-      expect(find.text('1 salonda kampanya mesajları açık'), findsOneWidget);
+      expect(find.text('1 işletmede kampanya mesajları açık'), findsOneWidget);
       expect(find.text('Çıkış yap'), findsOneWidget);
       // Dil seçimi yok (T-101).
       expect(find.textContaining('dil'), findsNothing);
@@ -330,7 +332,7 @@ void main() {
       expect(find.text('adres:${Routes.odemeler}'), findsOneWidget);
     });
 
-    testWidgets('salona dokununca randevu alma başlar', (tester) async {
+    testWidgets('işletmeye dokununca randevu alma başlar', (tester) async {
       await _pump(tester, const ProfilEkrani(), deps());
       await tester.tap(find.text('Kuaför Defne'));
       await tester.pumpAndSettle();
@@ -402,9 +404,9 @@ void main() {
       expect(find.text('Bağlantı yok'), findsOneWidget);
     });
 
-    testWidgets('salon yoksa boş metin', (tester) async {
+    testWidgets('işletme yoksa boş metin', (tester) async {
       await _pump(tester, const ProfilEkrani(), TestDeps());
-      expect(find.textContaining('Kayıtlı salonunuz yok'), findsOneWidget);
+      expect(find.textContaining('Kayıtlı işletme yok'), findsOneWidget);
     });
   });
 
@@ -482,7 +484,9 @@ void main() {
   });
 
   group('İzinlerim (Izinler)', () {
-    testWidgets('randevu mesajları açıklaması, salon anahtarı', (tester) async {
+    testWidgets('randevu mesajları açıklaması, işletme anahtarı', (
+      tester,
+    ) async {
       final repo = FakeProfileRepository(consentList: izinler());
       await _pump(tester, const IzinlerEkrani(), TestDeps(profile: repo));
       expect(find.textContaining('her zaman gönderilir'), findsOneWidget);
@@ -496,7 +500,7 @@ void main() {
 
     // Kural: KARAR-GUNLUGU K3 — randevu mesajı kanalı salon başına; seçici
     // yalnız WhatsApp ve SMS ikisi de açıkken.
-    testWidgets('WhatsApp ve SMS açık: salon başına kanal seçilir', (
+    testWidgets('WhatsApp ve SMS açık: işletme başına kanal seçilir', (
       tester,
     ) async {
       final repo = FakeProfileRepository(
@@ -551,7 +555,7 @@ void main() {
 
     testWidgets('boş, hata ve "Hesabımı ve verilerimi sil"', (tester) async {
       await _pump(tester, const IzinlerEkrani(), TestDeps());
-      expect(find.textContaining('Salon eklediğinizde'), findsOneWidget);
+      expect(find.textContaining('İşletme eklediğinizde'), findsOneWidget);
       await tester.tap(find.text('Hesabımı ve verilerimi sil'));
       await tester.pumpAndSettle();
       expect(find.text('adres:${Routes.hesapSil}'), findsOneWidget);
@@ -589,7 +593,7 @@ void main() {
         findsOneWidget,
       );
       expect(find.text('SİLİNENLER'), findsOneWidget);
-      expect(find.text('SALONLARDA KALANLAR'), findsOneWidget);
+      expect(find.text('İŞLETMELERDE KALANLAR'), findsOneWidget);
       expect(find.text('Kalan paket seansları'), findsOneWidget);
 
       await tester.tap(find.text('Kodla onayla ve sil'));

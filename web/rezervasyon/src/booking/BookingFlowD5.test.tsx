@@ -60,7 +60,7 @@ describe('bekleme listesi (KK3)', () => {
     expect(await screen.findByRole('heading', { name: 'Bilgileriniz' })).toBeTruthy();
     expect(await screen.findByText('Perşembe, 26 Kasım · Öğleden sonra, Akşam')).toBeTruthy();
     // Katılma gövdesinde not ve kampanya izni yok; sorulmaz.
-    expect(screen.queryByLabelText('Salona notunuz (isteğe bağlı)')).toBeNull();
+    expect(screen.queryByLabelText('İşletmeye notunuz (isteğe bağlı)')).toBeNull();
     expect(screen.queryByRole('checkbox', { name: /kampanyaları/ })).toBeNull();
     await verifyPhone(user);
 
@@ -176,7 +176,7 @@ describe('saat ekranından bekleme listesi (Saat.png)', () => {
 });
 
 describe('paket kutusu (KK6, KK8)', () => {
-  it('Fön paketinden düşülür: "Paketten", "Salonda ödenecek" paket ve kapora düşülmüş; usePackageItems gider', async () => {
+  it('Fön paketinden düşülür: "Paketten", "Yerinde ödenecek" paket ve kapora düşülmüş; usePackageItems gider', async () => {
     const calls = mockBooking({
       catalog: depositCatalogFixture(),
       routes: [
@@ -228,7 +228,7 @@ describe('paket kutusu (KK6, KK8)', () => {
     const toggle = await screen.findByRole('switch', { name: 'Saç kesimi paketinizden düşülsün' });
     // Kaporalı hizmet paketten düşülünce kapora istenmez.
     expect(screen.queryByRole('region', { name: 'Kapora' })).toBeNull();
-    expect(screen.getByText('Ödeme sayfadan alınmaz; ücreti salonda ödersiniz.')).toBeTruthy();
+    expect(screen.getByText('Ödeme sayfadan alınmaz; ücreti yerinde ödersiniz.')).toBeTruthy();
     await user.click(toggle);
     expect(screen.getByRole('region', { name: 'Kapora' })).toBeTruthy();
     const summary = within(screen.getByRole('region', { name: 'Randevu özeti' }));

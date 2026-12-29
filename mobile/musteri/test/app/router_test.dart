@@ -166,7 +166,7 @@ void main() {
     expect(find.text('Kod gönder'), findsOneWidget);
   });
 
-  testWidgets('salon bağlantısı salonu ekler', (tester) async {
+  testWidgets('işletme bağlantısı işletmeyi ekler', (tester) async {
     final deps = await _start(
       tester,
       store: signedInStore(),
@@ -175,10 +175,13 @@ void main() {
     );
     expect(deps.brands.saved, [('kuafor-defne', BrandSource.link)]);
     expect(find.text('Merhaba Merve'), findsOneWidget);
-    expect(find.text('Kuaför Defne salonlarınıza eklendi.'), findsOneWidget);
+    expect(
+      find.text('Kuaför Defne İşletmelerim listesine eklendi.'),
+      findsOneWidget,
+    );
   });
 
-  testWidgets('bulunmayan salon bağlantısı geçersiz', (tester) async {
+  testWidgets('bulunmayan işletme bağlantısı geçersiz', (tester) async {
     await _start(
       tester,
       store: signedInStore(),
@@ -189,7 +192,7 @@ void main() {
     expect(find.text('Bu bağlantı geçersiz'), findsOneWidget);
   });
 
-  testWidgets('girişsiz açılan salon bağlantısına girişten sonra dönülür', (
+  testWidgets('girişsiz açılan işletme bağlantısına girişten sonra dönülür', (
     tester,
   ) async {
     final deps = await _start(

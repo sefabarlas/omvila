@@ -125,7 +125,7 @@ class _HesapSilEkraniState extends ConsumerState<HesapSilEkrani> {
                 aciklama: body,
               ),
             const SizedBox(height: OmvilaBosluk.bosluk3),
-            const _Bolum('Salonlarda kalanlar'),
+            const _Bolum('İşletmelerde kalanlar'),
             _Madde(
               ikon: LucideIcons.store,
               renk: r.metin,

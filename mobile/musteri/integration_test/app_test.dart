@@ -40,7 +40,7 @@ void main() {
 
     // Randevu al: salon (meListBrands) → hizmet → kişi → saat → onay
     // (publicCreateAppointment, müşteri jetonuyla).
-    await tapText(tester, 'Yeni randevu al', expect: 'Hangi salon?');
+    await tapText(tester, 'Yeni randevu al', expect: 'Hangi işletme?');
     await tapText(tester, 'Kuaför Defne', expect: 'Saç kesimi');
     expect(find.text('Hizmet seçin'), findsOneWidget);
     await tapText(tester, 'Saç kesimi');

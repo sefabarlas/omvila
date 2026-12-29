@@ -158,7 +158,7 @@ export function OfferManager({ code, clock = systemClock }: OfferManagerProps) {
           <UserRoundX size={24} />
         </span>
         <h1 className={styles.title}>Bekleme listesinden çıktınız</h1>
-        <p className={styles.lead}>Bu salon için size bekleme listesi mesajı gelmeyecek.</p>
+        <p className={styles.lead}>Bu işletme için size bekleme listesi mesajı gelmeyecek.</p>
         <div className={styles.actions}>
           <LinkButton href={`/${encodeURIComponent(state.brand.slug)}`} block>
             Başka saat seç
@@ -247,7 +247,7 @@ export function OfferManager({ code, clock = systemClock }: OfferManagerProps) {
     const reasons: Record<Closed, string> = {
       Expired: `${shortWhen(offer)} için ayrılan süre geçti, saat sıradaki kişiye önerildi.`,
       Declined: `${shortWhen(offer)} sıradaki kişiye önerildi.`,
-      Withdrawn: `Salon ${shortWhen(offer)} saatini başka bir düzenleme için geri aldı.`,
+      Withdrawn: `İşletme ${shortWhen(offer)} saatini başka bir düzenleme için geri aldı.`,
     };
     return (
       <main className={styles.page}>
@@ -294,7 +294,7 @@ export function OfferManager({ code, clock = systemClock }: OfferManagerProps) {
     ...(offer.depositAmount
       ? [['Kapora (havale ile)', formatMoney(offer.depositAmount)] as [string, ReactNode]]
       : []),
-    ['Salonda ödenecek', formatMoney(offer.amountDue)],
+    ['Yerinde ödenecek', formatMoney(offer.amountDue)],
   ];
   const ratio = initial > 0 ? Math.min(1, Math.max(0, remaining / initial)) : 0;
 
@@ -335,7 +335,7 @@ export function OfferManager({ code, clock = systemClock }: OfferManagerProps) {
         {offer.requiresApproval
           ? offer.depositAmount
             ? ' Randevu kapora havalesinden sonra kesinleşir.'
-            : ' Randevu salon onayından sonra kesinleşir.'
+            : ' Randevu işletme onayından sonra kesinleşir.'
           : ''}{' '}
         Onaylamazsanız saat sıradaki kişiye önerilir.
       </p>

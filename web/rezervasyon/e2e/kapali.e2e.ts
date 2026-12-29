@@ -3,10 +3,10 @@ import { ids } from '../src/test/booking-fixtures';
 import { bookingApi } from './support';
 
 // Dilim 6 KK1 (rezervasyon sayfası): salt okunur abonelikte online randevu kapalıdır. Salon kartı `bookingEnabled:
-// false` dönerse akış hiç açılmaz ("şu an online randevu almıyor", "Salonu ara"); akış açıkken abonelik salt okunura
+// false` dönerse akış hiç açılmaz ("şu an online randevu almıyor", "İşletmeyi ara"); akış açıkken abonelik salt okunura
 // geçerse oluşturma 403 booking_disabled döner ve aynı desen gösterilir. Panel tarafı:
 // web/salon-panel/e2e/salt-okunur.e2e.ts; sunucu tarafı api entegrasyon testleri.
-test('salt okunur salon: online randevu kapalı, akış açılmaz, "Salonu ara" (KK1)', async ({
+test('salt okunur salon: online randevu kapalı, akış açılmaz, "İşletmeyi ara" (KK1)', async ({
   page,
 }) => {
   const errors: string[] = [];
@@ -17,8 +17,8 @@ test('salt okunur salon: online randevu kapalı, akış açılmaz, "Salonu ara" 
   await expect(page.getByRole('heading', { level: 1, name: 'Kuaför Defne' })).toBeAttached();
   const notice = page.getByRole('status').filter({ hasText: 'online randevu almıyor' });
   await expect(notice).toContainText('Kuaför Defne şu an online randevu almıyor.');
-  await expect(notice).toContainText('Randevu için salonu arayabilirsiniz.');
-  await expect(page.getByRole('link', { name: 'Salonu ara' })).toHaveAttribute(
+  await expect(notice).toContainText('Randevu için işletmeyi arayabilirsiniz.');
+  await expect(page.getByRole('link', { name: 'İşletmeyi ara' })).toHaveAttribute(
     'href',
     'tel:+905321234567',
   );
@@ -31,7 +31,7 @@ test('salt okunur salon: online randevu kapalı, akış açılmaz, "Salonu ara" 
   await page.goto(
     `/kuafor-defne-kapali?step=details&services=${ids.sac}&staff=${ids.defne}&date=2026-11-24&time=14:30`,
   );
-  await expect(page.getByRole('link', { name: 'Salonu ara' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'İşletmeyi ara' })).toBeVisible();
   await expect(page.getByLabel('Telefon numaranız')).toHaveCount(0);
   expect(calls.create).toHaveLength(0);
   expect(errors).toEqual([]);
@@ -74,7 +74,7 @@ test('akış sırasında salt okunura geçiş: oluşturma 403 booking_disabled �
   await page.getByRole('button', { name: 'Randevuyu oluştur' }).click();
 
   await expect(page.getByText('Kuaför Defne şu an online randevu almıyor.')).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Salonu ara' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'İşletmeyi ara' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Randevunuz onaylandı' })).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Randevuyu oluştur' })).toHaveCount(0);
 });

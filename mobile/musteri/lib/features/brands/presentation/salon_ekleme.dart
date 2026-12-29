@@ -11,7 +11,7 @@ import 'package:omvila_musteri/features/brands/domain/brand_link.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
 /// Bilinmeyen salon bağlantısı (meSaveBrand 404).
-const salonBulunamadiMetni = 'Bu bağlantıda salon bulunamadı.';
+const salonBulunamadiMetni = 'Bu bağlantıda işletme bulunamadı.';
 
 /// "Bağlantıyı yapıştır" ve "QR kodu okut" (MainBos, KK1): bağlantı adını
 /// çıkarır, salonu ekler (müşteri kaydı açılmaz), ana ekranı yeniler.
@@ -31,7 +31,7 @@ abstract final class SalonEkleme {
     if (slug == null) {
       _bildir(
         context,
-        'Kopyaladığınız metin bir salon bağlantısı değil. Salonun '
+        'Kopyaladığınız metin bir işletme bağlantısı değil. İşletmenin '
         'bağlantısını kopyalayıp tekrar deneyin.',
       );
       return;
@@ -60,7 +60,7 @@ abstract final class SalonEkleme {
       final brand = await ref.read(brandsRepositoryProvider).save(slug, source);
       ref.invalidate(homeProvider);
       if (context.mounted) {
-        _bildir(context, '${brand.name} salonlarınıza eklendi.');
+        _bildir(context, '${brand.name} İşletmelerim listesine eklendi.');
       }
     } on ApiProblem catch (e) {
       if (context.mounted) {

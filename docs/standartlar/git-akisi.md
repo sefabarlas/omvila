@@ -88,7 +88,7 @@ Dilim: D2 · İlgili belgeler: docs/alan/musaitlik.md · Açık soru: S-04
 - `contracts/`, `docs/alan/`, `docs/mimari/` ve migration içeren PR'lar CODEOWNERS ile ürün sahibine düşer.
 
 ## CI kapıları (birleştirme için hepsi zorunlu)
-main kural setindeki zorunlu durum denetimleri: `pr-title`, `contracts`, `api`, `web`, `e2e`, `flutter`, `tasarim` (dal main'le güncel olmalı). `lighthouse`, `odeme-taramasi`, `izleme` (uyarı kuralı sınamaları, Collector ve Loki yapılandırması) ve `gitleaks` her PR'da koşar ama zorunlu değildir.
+main kural setindeki zorunlu durum denetimleri: `pr-title`, `contracts`, `api`, `web`, `e2e`, `flutter`, `tasarim` (dal main'le güncel olmalı). `lighthouse`, `odeme-taramasi`, `izleme` (uyarı kuralı sınamaları, Collector ve Loki yapılandırması) ve `gitleaks` her PR'da koşar ama zorunlu değildir. `api` toplayıcı iştir: `api-derleme`, `api-bicim` ve `api-test` parçalarından biri düşer, iptal olur veya atlanırsa düşer ([test-stratejisi.md](test-stratejisi.md#cida-backend-testleri)).
 
 1. Commit/PR başlığı biçimi
 2. Değişen projelerde derleme + lint + biçim

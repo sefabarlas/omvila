@@ -31,11 +31,18 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  Future<void> fillForm(WidgetTester tester, {bool phone = true}) async {
+  Future<void> fillForm(
+    WidgetTester tester, {
+    bool phone = true,
+    String industry = 'Berber',
+  }) async {
     await tester.enterText(field('Adınız soyadınız'), '  Defne   Kaya ');
     await tester.enterText(field('İşletme adı'), 'Kuaför Defne');
-    await tester.tap(find.text('Berber'));
+    await tester.ensureVisible(find.text(industry));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(industry));
     if (phone) {
+      await tester.ensureVisible(field('Cep telefonunuz'));
       await tester.enterText(field('Cep telefonunuz'), '532 418 77 05');
     }
   }
@@ -91,6 +98,49 @@ void main() {
     });
     expect(h.store.values['auth.refreshToken'], 'rt-1');
     expect(find.text('Talepleri anında görün'), findsOneWidget);
+  });
+
+  // Kural: dilim-14 kabul kriteri 1 (altı yeni tür "Diğer"den önce; seçilen tür
+  // o kodla kaydolur).
+  testWidgets('yeni işletme türüyle kayıt', (tester) async {
+    final h = signedOut();
+    h.api
+      ..reply('POST', otpVerify, {
+        'result': 'SignupRequired',
+        'signupToken': 'st-1',
+      })
+      ..reply('POST', signup, signedInJson, status: 201)
+      ..reply('GET', '/api/v1/manage/session', ownerSessionJson);
+    await openSignup(tester, h);
+
+    expect(
+      tester
+          .widgetList<SelectChip>(find.byType(SelectChip, skipOffstage: false))
+          .map((chip) => chip.label),
+      [
+        'Kuaför',
+        'Berber',
+        'Güzellik salonu',
+        'Tırnak',
+        'Spa ve masaj',
+        'Diyetisyen',
+        'Dövme ve piercing',
+        'Pet kuaförü',
+        'Kişisel antrenör',
+        'Özel ders',
+        'Fotoğraf stüdyosu',
+        'Danışmanlık ve koçluk',
+        'Diğer',
+      ],
+    );
+    await fillForm(tester, industry: 'Danışmanlık ve koçluk');
+    await acceptTerms(tester);
+    await tapSubmit(tester, 'Doğrulama kodu gönder');
+    await tester.enterText(find.byType(EditableText).last, '482193');
+    await tester.pumpAndSettle();
+
+    final body = h.api.to('POST', signup).single.body! as Map<String, dynamic>;
+    expect(body['industryCode'], 'consulting');
   });
 
   // Adresler dart-define'dan (TERMS_OF_USE_URL, PRIVACY_NOTICE_URL); yoksa
