@@ -151,7 +151,7 @@ export function WaitlistJoined({ entry, brandSlug, channels }: WaitlistJoinedPro
         className={[shared.linkButton, shared.center].join(' ')}
         href={`/${encodeURIComponent(brandSlug)}`}
       >
-        Salon sayfasına dön
+        İşletme sayfasına dön
       </a>
     </div>
   );

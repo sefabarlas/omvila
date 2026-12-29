@@ -368,10 +368,10 @@ export const Havale = () => (
         Kaporayı havale ile gönderin
       </h1>
       <p style={{ margin: 0, color: 'var(--metin-ikincil)' }}>
-        Kendi bankanızdan aşağıdaki hesaba gönderin. Açıklamaya kodu yazmayı unutmayın; salon
+        Kendi bankanızdan aşağıdaki hesaba gönderin. Açıklamaya kodu yazmayı unutmayın; işletme
         havalenizi bu kodla eşleştirir.
       </p>
-      {/* Kapora kartı, geri sayım ve "Salon onayı bekleniyor" uygulamada: web/rezervasyon/src/deposit. */}
+      {/* Kapora kartı, geri sayım ve "İşletme onayı bekleniyor" uygulamada: web/rezervasyon/src/deposit. */}
       <CopyList>
         <CopyField label="Alıcı" value="Defne Kaya" onCopy={() => undefined} />
         <CopyField
@@ -390,7 +390,7 @@ export const Havale = () => (
       </CopyList>
     </div>
     <StickyFooter
-      action={<BookingButton>Havaleyi yaptım, salona bildir</BookingButton>}
+      action={<BookingButton>Havaleyi yaptım, işletmeye bildir</BookingButton>}
       note="Bu bilgiler SMS ile de gönderildi."
     />
   </Phone>

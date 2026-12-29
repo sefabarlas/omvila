@@ -5451,8 +5451,12 @@ export interface components {
         TimeZoneId: string;
         /** @description ISO gün (1 = Pazartesi … 7 = Pazar) */
         DayOfWeek: number;
-        /** @enum {string} */
-        IndustryCode: "barber" | "hair_salon" | "beauty" | "spa" | "nail" | "dietitian" | "other";
+        /**
+         * @description İşletme türü (kayıt ve işletme bilgileri). personal_training birebir pilates ve yogayı da kapsar.
+         *     İstemciler bilinmeyen değerde tür adı yazmaz.
+         * @enum {string}
+         */
+        IndustryCode: "barber" | "hair_salon" | "beauty" | "spa" | "nail" | "dietitian" | "tattoo" | "pet_grooming" | "personal_training" | "tutoring" | "photography" | "consulting" | "other";
         /** @description Kaynak sürümü (ETag ile aynı değer) */
         Version: string;
         ManageOtpRequest: {

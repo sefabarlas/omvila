@@ -12,11 +12,11 @@ export function DepositNotReceived({ phone }: { phone: string | null | undefined
       tone="uyari"
       icon={<TimerOff size={20} />}
       title="Kapora süresinde gelmedi, randevu iptal edildi."
-      description="Havaleyi yaptıysanız dekontla salonu arayın."
+      description="Havaleyi yaptıysanız dekontla işletmeyi arayın."
     >
       {phone ? (
         <LinkButton href={`tel:${phone}`} icon={<Phone size={18} />}>
-          Salonu ara
+          İşletmeyi ara
         </LinkButton>
       ) : null}
     </StateBanner>

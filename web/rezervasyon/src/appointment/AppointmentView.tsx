@@ -58,7 +58,7 @@ interface AppointmentViewProps {
 function CallSalon({ phone }: { phone: string | null | undefined }) {
   return phone ? (
     <LinkButton href={`tel:${phone}`} icon={<Phone size={18} />} block>
-      Salonu ara
+      İşletmeyi ara
     </LinkButton>
   ) : null;
 }
@@ -83,7 +83,7 @@ function NoticeBanner({ notice, appointment }: { notice: Notice; appointment: Pu
           tone="uyari"
           icon={<Clock size={20} />}
           title="Online değişiklik süresi geçti."
-          description="Randevunuzu değiştirmek veya iptal etmek için salonu arayın."
+          description="Randevunuzu değiştirmek veya iptal etmek için işletmeyi arayın."
         />
       );
     case 'conflict':
@@ -111,9 +111,9 @@ function NoticeBanner({ notice, appointment }: { notice: Notice; appointment: Pu
  * Randevum (Randevum.png): başlık bloğu, yol tarifi, kalemler ve tutar, "Plan değişti mi?" kartı. Onay bekleyen
  * talepte "Randevunuz · Onay bekliyor" ve kalan yanıt süresi; salonun onaylayamadığı veya zamanında yanıtlamadığı
  * talep "İptal" olarak gösterilir ("reddedildi" yazılmaz, kriter 3). Kapora bekleniyorsa Havale ekranı (Dilim 4,
- * bildirimden sonra "Salon onayı bekleniyor"); kapora alındıysa satırı ve "Salonda ödenecek" (toplam − kapora);
+ * bildirimden sonra "İşletme onayı bekleniyor"); kapora alındıysa satırı ve "Yerinde ödenecek" (toplam − kapora);
  * süresinde gelmediyse Durumlar.png "Kapora gelmedi". Takvime ekle (dosya indirme) ve uygulama tanıtımı (Dilim 5)
- * yok. Markanın sadakat kuralı açıksa "Sadakat kartınız 7/10" (C6). Süre geçmişse butonların yerine "Salonu ara" (durum-makinesi.md § Müşteri sınırları, kriter 10).
+ * yok. Markanın sadakat kuralı açıksa "Sadakat kartınız 7/10" (C6). Süre geçmişse butonların yerine "İşletmeyi ara" (durum-makinesi.md § Müşteri sınırları, kriter 10).
  */
 export function AppointmentView({
   appointment,
@@ -241,7 +241,7 @@ export function AppointmentView({
                 {cancellationText(appointment.brand.name, appointment.cancellation)}
                 {appointment.deposit?.status === 'Received' &&
                 appointment.cancellation?.cancelledBy === 'Salon'
-                  ? ' Kapora iadesi için salon sizinle iletişime geçecek.'
+                  ? ' Kapora iadesi için işletme sizinle iletişime geçecek.'
                   : null}
               </p>
             )}
@@ -258,7 +258,7 @@ export function AppointmentView({
             </span>
             <div className={styles.pendingBody}>
               <h2 id="onay-baslik" className={styles.cardTitle}>
-                Salon onayı bekleniyor
+                İşletme onayı bekleniyor
               </h2>
               <p className={styles.muted}>
                 {responseSentence(
@@ -290,7 +290,7 @@ export function AppointmentView({
             ) : null}
             {deposit?.status === 'Refunded' ? (
               <li className={styles.row}>
-                <span className={styles.rowLabel}>Kapora · Salon iade etti</span>
+                <span className={styles.rowLabel}>Kapora · İşletme iade etti</span>
                 <span className={styles.rowValue}>
                   {formatMoney(deposit.refundedAmount ?? deposit.required)}
                 </span>
@@ -298,7 +298,7 @@ export function AppointmentView({
             ) : null}
             {cancelled ? null : (
               <li className={styles.row}>
-                <span className={styles.rowLabel}>Salonda ödenecek</span>
+                <span className={styles.rowLabel}>Yerinde ödenecek</span>
                 <span className={styles.rowValue}>{formatMoney(appointment.amountDue)}</span>
               </li>
             )}

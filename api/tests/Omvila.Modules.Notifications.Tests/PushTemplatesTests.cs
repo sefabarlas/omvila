@@ -140,7 +140,7 @@ public sealed class PushTemplatesTests
     // Kural: bildirimler.md § Müşteri olayları (talep, onay, saat değişikliği, salon iptali ve talep iptali metinleri,
     // PushKatalog.png; "reddedildi" yazılmaz).
     [Theory]
-    [InlineData("appointment.requested", null, "Talebiniz alındı", "Salon onaylayınca haber vereceğiz.")]
+    [InlineData("appointment.requested", null, "Talebiniz alındı", "İşletme onaylayınca haber vereceğiz.")]
     [InlineData("appointment.approved", null, "Randevunuz onaylandı", "Kuaför Alya · Sal 14:30. Görüşmek üzere.")]
     [InlineData("appointment.rescheduled", null, "Randevu saatiniz değişti", "Kuaför Alya · Sal 16:00. Ayrıntı için dokunun.")]
     [InlineData("appointment.cancelled_by_salon", null, "Randevunuz iptal edildi", "Kuaför Alya, Sal 14:30 randevunuzu iptal etti.")]

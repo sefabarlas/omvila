@@ -267,7 +267,7 @@ export function ReviewForm({ code }: { code: string }) {
             }}
           />
           <p id={`${id}-yorum-not`} className={styles.hint}>
-            Yorumunuz salonla paylaşılır. Adınız &quot;{invite.customerDisplayName}&quot; olarak
+            Yorumunuz işletmeyle paylaşılır. Adınız &quot;{invite.customerDisplayName}&quot; olarak
             görünür.
           </p>
         </div>

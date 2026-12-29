@@ -9614,7 +9614,23 @@ components:
       maximum: 7
     IndustryCode:
       type: string
-      enum: [barber, hair_salon, beauty, spa, nail, dietitian, other]
+      description: |
+        İşletme türü (kayıt ve işletme bilgileri). personal_training birebir pilates ve yogayı da kapsar.
+        İstemciler bilinmeyen değerde tür adı yazmaz.
+      enum:
+        - barber
+        - hair_salon
+        - beauty
+        - spa
+        - nail
+        - dietitian
+        - tattoo
+        - pet_grooming
+        - personal_training
+        - tutoring
+        - photography
+        - consulting
+        - other
     Version:
       type: string
       description: Kaynak sürümü (ETag ile aynı değer)

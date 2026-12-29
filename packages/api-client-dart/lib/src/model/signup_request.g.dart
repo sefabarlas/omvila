@@ -181,6 +181,12 @@ const _$IndustryCodeEnumMap = {
   IndustryCode.spa: 'spa',
   IndustryCode.nail: 'nail',
   IndustryCode.dietitian: 'dietitian',
+  IndustryCode.tattoo: 'tattoo',
+  IndustryCode.petGrooming: 'pet_grooming',
+  IndustryCode.personalTraining: 'personal_training',
+  IndustryCode.tutoring: 'tutoring',
+  IndustryCode.photography: 'photography',
+  IndustryCode.consulting: 'consulting',
   IndustryCode.other: 'other',
   IndustryCode.unknownDefaultOpenApi: 'unknown_default_open_api',
 };

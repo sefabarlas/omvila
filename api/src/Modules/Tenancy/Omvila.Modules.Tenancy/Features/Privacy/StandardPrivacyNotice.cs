@@ -14,7 +14,7 @@ internal static class StandardPrivacyNotice
     {
         var controller = string.IsNullOrWhiteSpace(legalName) ? brandName : $"{brandName} ({legalName})";
         var contact = email ?? (phoneE164 is not null && PhoneNumber.TryParse(phoneE164, out var phone) ? phone.Display : null);
-        var reach = contact is null ? "salona doğrudan başvurabilirsiniz" : $"{contact} üzerinden bize başvurabilirsiniz";
+        var reach = contact is null ? "işletmeye doğrudan başvurabilirsiniz" : $"{contact} üzerinden bize başvurabilirsiniz";
         string[] paragraphs =
         [
             $"{controller} olarak, randevunuz için paylaştığınız kişisel verileri 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) "
@@ -32,7 +32,7 @@ internal static class StandardPrivacyNotice
             "Aktarım: Verileriniz randevu sistemini sağlayan OMVILA'ya ve onun altyapı sağlayıcılarına (sunucu, SMS, WhatsApp, bildirim, takvim) yalnız "
                 + "hizmet için gerektiği kadar, kanunen zorunlu hallerde yetkili kurumlara aktarılır. Personelimiz randevularını Google Takvim'de "
                 + "izliyorsa randevunun tarihi, hizmeti ve kısaltılmış adınız (ad ve soyadın baş harfi) Google Takvim'e aktarılır; telefonunuz ve "
-                + "notunuz aktarılmaz. Mesajlar WhatsApp ile gönderilirse cep telefonu numaranız ve mesajdaki bilgiler (adınız, salon, hizmet, "
+                + "notunuz aktarılmaz. Mesajlar WhatsApp ile gönderilirse cep telefonu numaranız ve mesajdaki bilgiler (adınız, işletme, hizmet, "
                 + "randevu saati, kapora tutarı) mesaj sağlayıcısı Verimor'a ve WhatsApp'ı sağlayan Meta'ya aktarılır; SMS seçerseniz mesajlar yurt "
                 + "içinden gönderilir. Meta, WhatsApp'ın "
                 + "işletme şartlarına göre mesajların teslim bilgisi gibi bazı verileri güvenlik ve kötüye kullanımı önleme için kendi "
