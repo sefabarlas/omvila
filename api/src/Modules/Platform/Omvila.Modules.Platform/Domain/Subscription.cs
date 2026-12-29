@@ -79,7 +79,19 @@ internal sealed class Subscription
     /// <summary>Marka askıya alınınca sürenin durduğu gün (K3, T-189); süre işliyorsa boş.</summary>
     public LocalDate? PausedOn { get; private set; }
 
+    /// <summary>
+    /// Planın seçildiği an (salon, platform ekibi veya eşleşen ilk ödeme; T-192). Boşsa plan yalnız deneme planıdır: fatura kesilmez.
+    /// </summary>
+    public Instant? PlanSelectedUtc { get; private set; }
+
     public Instant CreatedUtc { get; private set; }
+
+    /// <summary>Satır sürümü (xmin; If-Match).</summary>
+    public uint Version { get; private set; }
+
+    /// <summary>Salon planını kendisi seçebilir mi: ilk abonelik ödemesine kadar (T-192).</summary>
+    public bool CanSelectPlan =>
+        PaymentMethod is null && Status is (SubscriptionStatus.Trialing or SubscriptionStatus.PastDue or SubscriptionStatus.ReadOnly);
 
     /// <summary>Kalan ve geçen günlerin sayılacağı gün: süre durduysa durduğu gün, işliyorsa bugün (K3).</summary>
     public LocalDate CountingDay(LocalDate today) => PausedOn is { } paused && paused < today ? paused : today;
@@ -115,12 +127,31 @@ internal sealed class Subscription
 
     /// <summary>
     /// Plan değişikliği (sözleşme adminChangePlan): hemen geçerlidir, yeni fiyat bir sonraki faturadan uygulanır. Sınır denetimi
-    /// (personel, şube) çağıranda yapılır; etkin olmayan plan verilmez.
+    /// (personel, şube) çağıranda yapılır; etkin olmayan plan verilmez. Ödenmeyen dönem henüz faturalanmadıysa
+    /// (<paramref name="periodInvoiced"/> false) dönem sonu yeni fatura dönemine göre yeniden hesaplanır.
     /// </summary>
-    public void ChangePlan(Guid planId, BillingCycle billingCycle)
+    public void ChangePlan(Guid planId, BillingCycle billingCycle, bool periodInvoiced, Instant now)
     {
         PlanId = planId;
         BillingCycle = billingCycle;
+        PlanSelectedUtc ??= now;
+        if (!periodInvoiced && Status is (SubscriptionStatus.PastDue or SubscriptionStatus.ReadOnly))
+        {
+            CurrentPeriodEnd = BillingCalendar.PeriodEnd(CurrentPeriodStart, billingCycle);
+        }
+    }
+
+    /// <summary>Salonun plan seçimi (sözleşme manageSelectPlan): ilk ödemeye kadar; durum ve gecikme süresi değişmez.</summary>
+    // Kural: T-192 (durum-makinesi.md § 8)
+    public Result SelectPlan(Guid planId, BillingCycle billingCycle, bool periodInvoiced, Instant now)
+    {
+        if (!CanSelectPlan)
+        {
+            return Error.Conflict(ErrorCodes.InvalidStateTransition);
+        }
+
+        ChangePlan(planId, billingCycle, periodInvoiced, now);
+        return Result.Success();
     }
 
     /// <summary>
@@ -202,39 +233,48 @@ internal sealed class Subscription
     }
 
     // Kural: durum-makinesi.md § 8 (Trialing → Active "ödeme alındı"; PastDue → Active "havale eşleşti")
-    public Result Activate(LocalDate periodStart, SubscriptionPaymentMethod method)
+    public Result Activate(LocalDate periodStart, SubscriptionPaymentMethod method, BillingCycle? invoicedCycle = null)
     {
         if (Status is not (SubscriptionStatus.Trialing or SubscriptionStatus.PastDue))
         {
             return Error.Conflict(ErrorCodes.InvalidStateTransition);
         }
 
-        BecomeActive(periodStart, method);
+        BecomeActive(periodStart, method, invoicedCycle);
         return Result.Success();
     }
 
     // Kural: durum-makinesi.md § 8 (ReadOnly → Active "ödeme alındı"; salt okunur hemen kalkar)
-    public Result Reactivate(LocalDate periodStart, SubscriptionPaymentMethod method)
+    public Result Reactivate(LocalDate periodStart, SubscriptionPaymentMethod method, BillingCycle? invoicedCycle = null)
     {
         if (Status != SubscriptionStatus.ReadOnly)
         {
             return Error.Conflict(ErrorCodes.InvalidStateTransition);
         }
 
-        BecomeActive(periodStart, method);
+        BecomeActive(periodStart, method, invoicedCycle);
         return Result.Success();
     }
 
-    /// <summary>Ödemenin durumu ne olursa olsun doğru geçişi seçer (Active iken yalnız ödeme yolu yazılır).</summary>
-    public Result RecordPayment(LocalDate periodStart, SubscriptionPaymentMethod method)
+    /// <summary>
+    /// Ödemenin durumu ne olursa olsun doğru geçişi seçer (Active iken yalnız ödeme yolu yazılır). Ödenen dönemin kesilmiş faturası varsa
+    /// <paramref name="invoicedCycle"/> onun fatura dönemidir: plan fatura kesildikten sonra değiştiyse ödenen dönem uzamaz (T-192).
+    /// </summary>
+    public Result RecordPayment(LocalDate periodStart, SubscriptionPaymentMethod method, Instant now, BillingCycle? invoicedCycle = null)
     {
+        if (Status != SubscriptionStatus.Cancelled)
+        {
+            // Plan seçmeden gönderilen havale eşleştiyse deneme planı ödenmiş, yani seçilmiştir.
+            PlanSelectedUtc ??= now;
+        }
+
         if (Status == SubscriptionStatus.Active)
         {
             PaymentMethod = method;
             return Result.Success();
         }
 
-        return Status == SubscriptionStatus.ReadOnly ? Reactivate(periodStart, method) : Activate(periodStart, method);
+        return Status == SubscriptionStatus.ReadOnly ? Reactivate(periodStart, method, invoicedCycle) : Activate(periodStart, method, invoicedCycle);
     }
 
     // Kural: durum-makinesi.md § 8 (ReadOnly → Cancelled "salon iptal / 30 gün"; Active → Cancelled "dönem sonunda iptal")
@@ -335,13 +375,13 @@ internal sealed class Subscription
         StaffCount = Math.Max(0, staffCount);
     }
 
-    private void BecomeActive(LocalDate periodStart, SubscriptionPaymentMethod method)
+    private void BecomeActive(LocalDate periodStart, SubscriptionPaymentMethod method, BillingCycle? invoicedCycle)
     {
         // Gecikme dönem başından sayılır; aradaki fark, ödenmeyen dönemde askıda geçen gündür (K3) ve dönem sonuna eklenir.
         var pausedDays = PastDueSince is { } since && periodStart == CurrentPeriodStart ? Math.Max(0, Period.DaysBetween(periodStart, since)) : 0;
         Status = SubscriptionStatus.Active;
         CurrentPeriodStart = periodStart;
-        CurrentPeriodEnd = BillingCalendar.PeriodEnd(periodStart, BillingCycle).PlusDays(pausedDays);
+        CurrentPeriodEnd = BillingCalendar.PeriodEnd(periodStart, invoicedCycle ?? BillingCycle).PlusDays(pausedDays);
         TrialEndsOn = null;
         PastDueSince = null;
         ReadOnlySince = null;

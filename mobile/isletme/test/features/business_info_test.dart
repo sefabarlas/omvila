@@ -102,6 +102,17 @@ void main() {
     expect(find.text('Kaydedildi'), findsOneWidget);
   });
 
+  // Kural: dilim-14 kabul kriteri 1 (tür işletme bilgilerinden de değişir).
+  testWidgets('yeni işletme türü seçilip kaydedilir', (tester) async {
+    final h = await open(tester);
+    h.api.reply('PATCH', brandPath, brandJson(version: '4'));
+    await tester.tap(find.text('Fotoğraf stüdyosu'));
+    await save(tester);
+    final request = h.api.to('PATCH', brandPath).single;
+    final body = request.body! as Map<String, Object?>;
+    expect(body['industryCode'], 'photography');
+  });
+
   testWidgets('şube: adres, ilçe, telefon; diğer alanlar korunur', (
     tester,
   ) async {

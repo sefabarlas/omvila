@@ -51,7 +51,7 @@ Future<void> _failImages(WidgetTester tester) async {
 }
 
 void main() {
-  group('Hangi salon? (YRSalon)', () {
+  group('Hangi işletme? (YRSalon)', () {
     testWidgets('logo adresi varsa logo, yoksa baş harfler', (tester) async {
       await _pump(
         tester,
@@ -125,7 +125,7 @@ void main() {
     expect(find.text('DK'), findsOneWidget);
   });
 
-  testWidgets('Randevu detayı: salon logosu', (tester) async {
+  testWidgets('Randevu detayı: işletme logosu', (tester) async {
     await _pump(
       tester,
       const RandevuDetayEkrani(id: 'a1'),
@@ -136,7 +136,7 @@ void main() {
     expect(_imageUrls(tester), [_logo]);
   });
 
-  testWidgets('Değerlendir: salon logosu ve personel fotoğrafı', (
+  testWidgets('Değerlendir: işletme logosu ve personel fotoğrafı', (
     tester,
   ) async {
     await _pump(

@@ -6,7 +6,15 @@ import type { FakeApiOptions } from '../../test/fake-api';
 import { creditPackagesFixture } from '../../test/fake-subscription';
 import type { SubscriptionFakeOptions } from '../../test/fake-subscription';
 import { renderApp } from '../../test/render-app';
-import { branchDetail, invoicePeriod, planDetail, staffDetail } from './labels';
+import { plansFixture } from '../../test/fake-subscription';
+import {
+  branchDetail,
+  invoicePeriod,
+  planDetail,
+  planLimitReason,
+  planLimits,
+  staffDetail,
+} from './labels';
 
 // Kural: dilim-06 KK1 ve KK2 (salon tarafı): Ayarlar → Abonelik ve fatura, havale bildirimi, kontör satın alma (K1:
 // yalnız havale), abonelik şeritleri; roller-yetkiler.md (subscription.manage yalnız Owner); S-14 (fiyat ve OMVILA
@@ -70,6 +78,7 @@ describe('Abonelik ve fatura', () => {
       'Deneme sürenizin bitmesine 9 gün var.',
     );
     expect(screen.getByText('Salon')).toBeTruthy();
+    expect(screen.getByRole('region', { name: 'Planınız' })).toBeTruthy();
     expect(screen.getByText('aylık · deneme')).toBeTruthy();
     expect(screen.getByText('1 dahil + 1 ek şube')).toBeTruthy();
 
@@ -228,6 +237,139 @@ describe('Abonelik ve fatura', () => {
     open('/ayarlar/isletme', {}, { session: sessionFixture({ permissions: managerPermissions }) });
     await screen.findByRole('heading', { level: 1, name: 'Ayarlar' });
     expect(screen.queryByRole('link', { name: 'Abonelik ve fatura' })).toBeNull();
+  });
+});
+
+// Kural: T-192 (KARAR-GUNLUGU "Salon planını kendisi seçer"); tasarım PlanSec, AyarlarAbonelikPlanYok, AyarlarAbonelikPlanSecili.
+describe('Plan seçimi', () => {
+  const notSelected = { planSelected: false };
+
+  async function openPlans(
+    subscription: SubscriptionFakeOptions = {},
+    button = 'Plan seç',
+    heading = 'Plan seçin',
+  ) {
+    const selections: NonNullable<SubscriptionFakeOptions['selections']> = [];
+    open('/ayarlar/abonelik', { configured: true, noInvoices: true, selections, ...subscription });
+    const card = await screen.findByRole('region', { name: heading });
+    await userEvent.click(within(card).getByRole('button', { name: button }));
+    const dialog = screen.getByRole('dialog', { name: 'Plan seç' });
+    await within(dialog).findByRole('radio', { name: 'Salon Plus' });
+    return { dialog, selections };
+  }
+
+  it('etiketler: sınırlar ve seçilememe nedeni', () => {
+    const [solo, salon, plus] = plansFixture;
+    if (!solo || !salon || !plus) throw new Error('plan yok');
+    expect(planLimits(solo)).toBe('1 personel · 1 şube');
+    expect(planLimits(salon)).toBe('10 personele kadar · 1 şube');
+    expect(planLimits(plus)).toBe('Personel sınırı yok · 2 şube dahil, ek şube ayda 990\u00A0₺');
+    expect(planLimitReason(solo, { staff: 5, branches: 1 })).toBe(
+      '5 personeliniz var; bu plan 1 personele kadar.',
+    );
+    expect(planLimitReason({ ...solo, branchLimitExceeded: true }, { staff: 5, branches: 3 })).toBe(
+      '5 personeliniz var; bu plan 1 personele kadar. 3 şubeniz var; bu plan 1 şubeye kadar.',
+    );
+    expect(planLimitReason(salon, { staff: 5, branches: 1 })).toBeNull();
+  });
+
+  it('seçilmediyse plan adı ve havale bilgisi yazmaz, seçim istenir', async () => {
+    open('/ayarlar/abonelik', { configured: true, noInvoices: true, detail: notSelected });
+    expect(await screen.findByText('Seçilmedi')).toBeTruthy();
+    expect(screen.queryByText('Salon')).toBeNull();
+    expect(screen.getByText('etkin şube')).toBeTruthy();
+    expect(screen.getByRole('status').textContent).toContain('Planınızı seçip havale ile ödeyin');
+    const transfer = screen.getByRole('region', { name: 'Havale / EFT ile öde' });
+    expect(transfer.textContent).toContain('Önce planınızı seçin');
+    expect(within(transfer).queryByText('ABN-KD-1125')).toBeNull();
+    expect(within(transfer).queryByRole('button')).toBeNull();
+  });
+
+  it('planlar fiyatlarıyla; sınırı aşan pasif ve nedeni yazar; yıllık seçim If-Match ile gider', async () => {
+    const { dialog, selections } = await openPlans({ detail: notSelected });
+    const solo = within(dialog).getByRole<HTMLInputElement>('radio', { name: 'Tekil' });
+    expect(solo.disabled).toBe(true);
+    expect(within(dialog).getByText('5 personeliniz var; bu plan 1 personele kadar.')).toBeTruthy();
+    expect(within(dialog).getByText('1.290 ₺')).toBeTruthy();
+    const save = within(dialog).getByRole<HTMLButtonElement>('button', { name: 'Planı seç' });
+    expect(save.disabled).toBe(true);
+
+    await userEvent.click(within(dialog).getByRole('radio', { name: 'Salon' }));
+    expect(within(dialog).getByRole('status').textContent).toMatch(/KDV dahil\)1\.548\s₺/);
+    await userEvent.click(within(dialog).getByRole('radio', { name: 'Yıllık' }));
+    expect(within(dialog).getByRole('status').textContent).toMatch(/15\.480\s₺/);
+    await userEvent.click(save);
+
+    expect(await screen.findByText('Planınız seçildi')).toBeTruthy();
+    expect(selections).toEqual([
+      { ifMatch: 'W/"8812"', planCode: 'salon', billingCycle: 'Yearly' },
+    ]);
+    expect(screen.queryByRole('dialog')).toBeNull();
+    const card = await screen.findByRole('region', { name: 'Planınız' });
+    expect(card.textContent).toContain('Salon · yıllık');
+    expect(await within(card).findByText(/Yılda 12\.900\s₺ \+ KDV/)).toBeTruthy();
+    expect(within(card).getByRole('button', { name: 'Planı değiştir' })).toBeTruthy();
+    expect(await screen.findByText('ABN-KD-1125')).toBeTruthy();
+  });
+
+  it('412: "Kayıt çakışması" ve Yenile; sınır hatası nedeniyle yazar', async () => {
+    const { dialog } = await openPlans({ detail: notSelected, selectError: 'precondition_failed' });
+    await userEvent.click(within(dialog).getByRole('radio', { name: 'Salon' }));
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Planı seç' }));
+    expect(await within(dialog).findByText('Kayıt çakışması')).toBeTruthy();
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Yenile' }));
+    expect(within(dialog).queryByText('Kayıt çakışması')).toBeNull();
+    cleanup();
+
+    const limited = await openPlans({ detail: notSelected, selectError: 'plan_limit_exceeded' });
+    await userEvent.click(within(limited.dialog).getByRole('radio', { name: 'Salon' }));
+    await userEvent.click(within(limited.dialog).getByRole('button', { name: 'Planı seç' }));
+    expect(
+      await within(limited.dialog).findByText(
+        'Personel veya şube sayınız bu planın sınırını aşıyor.',
+      ),
+    ).toBeTruthy();
+  });
+
+  it('açık fatura: değişikliğin sonraki faturadan uygulanacağı yazar', async () => {
+    const { dialog } = await openPlans(
+      { detail: { status: 'PastDue', hasOpenInvoice: true } },
+      'Planı değiştir',
+      'Planınız',
+    );
+    expect(within(dialog).getByText('Kesilmiş faturanız değişmez')).toBeTruthy();
+    expect(
+      within(dialog).getByRole<HTMLButtonElement>('button', { name: 'Planı seç' }).disabled,
+    ).toBe(true);
+  });
+
+  it('bekleyen havalede ve ilk ödemeden sonra değiştirilemez', async () => {
+    const pendingNotice = {
+      id: '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f9b01',
+      purpose: 'Subscription' as const,
+      transferCode: 'ABN-KD-1125',
+      expectedAmount: null,
+      credits: null,
+      senderName: null,
+      hasReceipt: false,
+      status: 'Pending' as const,
+      notifiedUtc: '2026-11-24T08:00:00Z',
+    };
+    await openPage({ configured: true, detail: { planChangeable: false, pendingNotice } });
+    let card = screen.getByRole('region', { name: 'Planınız' });
+    expect(card.textContent).toContain('Havaleniz eşleştirilirken plan değiştirilemez.');
+    expect(within(card).queryByRole('button')).toBeNull();
+    cleanup();
+
+    await openPage({
+      configured: true,
+      detail: { status: 'Active', trialEndsOn: null, planChangeable: false },
+    });
+    card = screen.getByRole('region', { name: 'Planınız' });
+    expect(card.textContent).toContain('Plan değişikliğini OMVILA ekibi yapar.');
+    expect(within(card).getByRole('link', { name: "OMVILA'ya yaz" }).getAttribute('href')).toBe(
+      'mailto:info@omvila.com.tr',
+    );
   });
 });
 

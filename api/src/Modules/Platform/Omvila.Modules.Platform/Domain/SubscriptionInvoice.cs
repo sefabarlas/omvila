@@ -23,6 +23,12 @@ internal sealed class SubscriptionInvoice
 
     public string InvoiceNumber { get; private set; } = string.Empty;
 
+    /// <summary>Kesildiği andaki plan adı (sonradan plan değişse de fatura değişmez; T-192). Eski faturalarda boş.</summary>
+    public string? PlanName { get; private set; }
+
+    /// <summary>Kesildiği andaki fatura dönemi; eski faturalarda boş.</summary>
+    public BillingCycle? BillingCycle { get; private set; }
+
     public LocalDate PeriodStart { get; private set; }
 
     public LocalDate PeriodEnd { get; private set; }
@@ -45,8 +51,11 @@ internal sealed class SubscriptionInvoice
 
     public long TotalMinor => AmountMinor + TaxMinor;
 
+    /// <summary>Ödeme bekliyor (kesildi veya ödenemedi).</summary>
+    public bool IsOpen => Status is SubscriptionInvoiceStatus.Issued or SubscriptionInvoiceStatus.Failed;
+
     public static SubscriptionInvoice Issue(
-        Guid id, Subscription subscription, string invoiceNumber, LocalDate periodStart, LocalDate periodEnd, InvoiceAmount amount, Instant now)
+        Guid id, Subscription subscription, string planName, string invoiceNumber, LocalDate periodStart, LocalDate periodEnd, InvoiceAmount amount, Instant now)
     {
         ArgumentNullException.ThrowIfNull(subscription);
         ArgumentNullException.ThrowIfNull(amount);
@@ -61,6 +70,8 @@ internal sealed class SubscriptionInvoice
             BrandId = subscription.BrandId,
             SubscriptionId = subscription.Id,
             InvoiceNumber = invoiceNumber,
+            PlanName = planName,
+            BillingCycle = subscription.BillingCycle,
             PeriodStart = periodStart,
             PeriodEnd = periodEnd,
             AmountMinor = amount.NetMinor,
@@ -75,7 +86,7 @@ internal sealed class SubscriptionInvoice
     // Kural: alan-modeli.md § PaymentNotice "Eşleştirme sonucu: abonelikte fatura Paid olur"
     public Result MarkPaid(SubscriptionPaymentMethod via, Instant now)
     {
-        if (Status is not (SubscriptionInvoiceStatus.Issued or SubscriptionInvoiceStatus.Failed))
+        if (!IsOpen)
         {
             return Error.Conflict(ErrorCodes.InvalidStateTransition);
         }

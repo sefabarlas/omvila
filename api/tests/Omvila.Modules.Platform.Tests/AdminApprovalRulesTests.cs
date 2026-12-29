@@ -8,6 +8,7 @@ namespace Omvila.Modules.Platform.Tests;
 // adminImportBankTransactions (CSV biçimi, T-124), adminListSubscriptions nextStep (PastDueGraceDays), adminListAuditLog (maske).
 public sealed class AdminApprovalRulesTests
 {
+    private static readonly Instant Now = Instant.FromUtc(2026, 11, 25, 9, 0);
     private static readonly DateTimeZone Istanbul = DateTimeZoneProviders.Tzdb["Europe/Istanbul"];
 
     [Theory]
@@ -89,7 +90,7 @@ public sealed class AdminApprovalRulesTests
         var trial = Trial();
         SubscriptionNextStep.For(trial, 500, 7, 30).ShouldBe(new SubscriptionNextStep(SubscriptionNextStep.TrialEnds, new LocalDate(2026, 12, 9)));
 
-        trial.RecordPayment(trial.NextPeriod().Start, SubscriptionPaymentMethod.BankTransfer).IsSuccess.ShouldBeTrue();
+        trial.RecordPayment(trial.NextPeriod().Start, SubscriptionPaymentMethod.BankTransfer, Now).IsSuccess.ShouldBeTrue();
         SubscriptionNextStep.For(trial, 500, 7, 30).ShouldBe(new SubscriptionNextStep(SubscriptionNextStep.Renews, trial.CurrentPeriodEnd.PlusDays(1)));
         SubscriptionNextStep.For(trial, 0, 7, 30).ShouldBe(new SubscriptionNextStep(SubscriptionNextStep.SmsStopped, null));
         SubscriptionNextStep.IsCreditsLow(199).ShouldBeTrue();

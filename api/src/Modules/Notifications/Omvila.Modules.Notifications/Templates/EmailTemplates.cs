@@ -26,35 +26,47 @@ internal static class EmailTemplates
     private static readonly CultureInfo Turkish = CultureInfo.GetCultureInfo("tr-TR");
 
     // Kural: bildirimler.md owner.trial_ending; tasarım EpostaDeneme
+    // Plan seçilmediyse (planName boş; T-192) plan adı yazılmaz, plan seçimi istenir.
     public static EmailMessage TrialEnding(
-        string to, string brandName, string planName, int trialDays, LocalDate trialEndsOn, int daysLeft, int graceDays, Uri panel)
+        string to, string brandName, string? planName, int trialDays, LocalDate trialEndsOn, int daysLeft, int graceDays, Uri panel)
     {
         var title = $"Deneme sürenizin bitmesine {daysLeft} gün kaldı";
-        return new EmailBuilder(title, "Havale ile ödeyin; online randevularınız kesintisiz devam etsin.")
+        return new EmailBuilder(title, planName is null
+                ? "Planınızı seçip havale ile ödeyin; online randevularınız kesintisiz devam etsin."
+                : "Havale ile ödeyin; online randevularınız kesintisiz devam etsin.")
             .Paragraph($"Merhaba, {brandName} için {trialDays} günlük deneme süresi {TurkishSuffix.Locative(Day(trialEndsOn))} bitiyor. "
-                + $"Havale ile ödeyerek {planName} planıyla devam edebilirsiniz.")
+                + (planName is null
+                    ? "Planınızı seçip havale ile ödeyerek devam edebilirsiniz."
+                    : $"Havale ile ödeyerek {planName} planıyla devam edebilirsiniz."))
             .Summary(EmailTone.Uyari, "Deneme bitişi", Day(trialEndsOn), $"{daysLeft} gün kaldı")
-            .Button("Havale ile öde", new Uri(panel, SubscriptionPath))
-            .Note($"Ödeme yapılmazsa {graceDays} günlük hatırlatma süresi başlar. Sonra panel salt okunur olur ve online randevu kapanır. "
+            .Button(planName is null ? "Plan seç" : "Havale ile öde", new Uri(panel, SubscriptionPath))
+            .Note((planName is null ? "Plan seçmezseniz fatura kesilmez. " : string.Empty)
+                + $"Ödeme yapılmazsa {graceDays} günlük hatırlatma süresi başlar. Sonra panel salt okunur olur ve online randevu kapanır. "
                 + "Verileriniz silinmez.")
             .Build(to, title, NotificationEvents.OwnerTrialEnding);
     }
 
     // Kural: bildirimler.md owner.subscription_payment_failed ("{gün} gün içinde … havale ile ödeyin; {tarih} salt okunur"); EpostaOdemeHata
     public static EmailMessage PaymentFailed(
-        string to, string brandName, string planName, LocalDate periodStart, LocalDate today, LocalDate readOnlyOn, int graceDay, Uri panel)
+        string to, string brandName, string? planName, LocalDate periodStart, LocalDate today, LocalDate readOnlyOn, int graceDay, Uri panel)
     {
-        const string title = "Abonelik ödemeniz alınamadı";
+        // Plan seçilmediyse (T-192) fatura kesilmemiştir: ödeme yerine plan seçimi istenir.
+        var title = planName is null ? "Deneme süreniz bitti" : "Abonelik ödemeniz alınamadı";
         var daysLeft = Math.Max(0, Period.DaysBetween(today, readOnlyOn));
-        return new EmailBuilder(title, $"{daysLeft} gün içinde havale ile ödeyin; aksi hâlde panel salt okunur olur.")
-            .Paragraph($"Merhaba, {brandName} için {Day(periodStart)} dönemine ait {planName} planı ödemesi henüz ulaşmadı. Havaleniz bekleniyor.")
+        return new EmailBuilder(title, planName is null
+                ? $"{daysLeft} gün içinde planınızı seçip havale ile ödeyin; aksi hâlde panel salt okunur olur."
+                : $"{daysLeft} gün içinde havale ile ödeyin; aksi hâlde panel salt okunur olur.")
+            .Paragraph(planName is null
+                ? $"Merhaba, {brandName} için deneme süresi {TurkishSuffix.Locative(Day(periodStart))} bitti ve henüz plan seçilmedi. "
+                    + "Planınızı seçince faturanız kesilir; havale ile ödeyebilirsiniz."
+                : $"Merhaba, {brandName} için {Day(periodStart)} dönemine ait {planName} planı ödemesi henüz ulaşmadı. Havaleniz bekleniyor.")
             .Summary(EmailTone.Uyari, "Salt okunur olacağı tarih", Day(readOnlyOn), $"{daysLeft} gün kaldı")
             .Row("Bugün", $"Hatırlatma süresi · {graceDay}. gün")
             .Row(Day(readOnlyOn), "Panel salt okunur olur")
             .Row("Verileriniz", "Silinmez")
             .Paragraph("Salt okunurda randevularınızı görmeye devam edersiniz; yeni randevu, online rezervasyon ve SMS durur. "
                 + "Ödeme tamamlanınca hepsi hemen geri açılır.")
-            .Button("Havale ile öde", new Uri(panel, SubscriptionPath))
+            .Button(planName is null ? "Plan seç" : "Havale ile öde", new Uri(panel, SubscriptionPath))
             .Build(to, title, NotificationEvents.OwnerSubscriptionPaymentFailed);
     }
 

@@ -28,9 +28,9 @@ const invoice = (id: string, no: string, start: string, end: string) => ({
   invoiceNumber: no,
   periodStart: start,
   periodEnd: end,
-  amount: money(100000),
-  tax: money(20000),
-  total: money(120000),
+  amount: money(129000),
+  tax: money(25800),
+  total: money(154800),
   status: 'Paid',
   issuedUtc: `${start}T06:00:00Z`,
   paidUtc: `${start}T09:12:00Z`,
@@ -54,8 +54,29 @@ export async function subscriptionSession(
   }));
 }
 
-/** AyarlarAbonelik: 9 gün kalan deneme, iki ödenmiş fatura; `configured` ise OMVILA hesabı ve fiyatlar tanımlı. */
-export async function subscriptionDemo(page: Page, configured = true) {
+/** Abonelik sayfasının hâli (T-192): ilk ödemesi gelmiş, denemede planını seçmiş, plan seçmemiş. */
+export type SubscriptionState = 'paid' | 'selected' | 'missing';
+
+const states: Record<SubscriptionState, Record<string, unknown>> = {
+  paid: {
+    status: 'Active',
+    trialEndsOn: null,
+    currentPeriodStart: '2026-11-01',
+    currentPeriodEnd: '2026-11-30',
+    paymentMethod: 'BankTransfer',
+    planSelected: true,
+    planChangeable: false,
+  },
+  selected: { planSelected: true, planChangeable: true },
+  missing: { planSelected: false, planChangeable: true },
+};
+
+/** Abonelik ve fatura; `configured` ise OMVILA hesabı ve fiyatlar tanımlı. Faturalar yalnız ödenmiş hâlde vardır. */
+export async function subscriptionDemo(
+  page: Page,
+  configured = true,
+  state: SubscriptionState = 'selected',
+) {
   await subscriptionSession(page);
   if (!configured) {
     return;
@@ -73,25 +94,33 @@ export async function subscriptionDemo(page: Page, configured = true) {
       const response = await route.fetch();
       const detail = (await response.json()) as Record<string, unknown>;
       await route.fulfill(
-        corsJson({ ...detail, amountDue: money(120000), omvilaBankAccount: demoAccount }),
+        corsJson({
+          ...detail,
+          ...states[state],
+          amountDue: money(154800),
+          omvilaBankAccount: demoAccount,
+        }),
       );
     } else if (path.endsWith('/manage/subscription/invoices')) {
       await route.fulfill(
         corsJson({
-          items: [
-            invoice(
-              '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f9a01',
-              'OMV-2026-000184',
-              '2026-10-01',
-              '2026-10-31',
-            ),
-            invoice(
-              '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f9a02',
-              'OMV-2026-000121',
-              '2026-09-01',
-              '2026-09-30',
-            ),
-          ],
+          items:
+            state !== 'paid'
+              ? []
+              : [
+                  invoice(
+                    '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f9a01',
+                    'OMV-2026-000184',
+                    '2026-10-01',
+                    '2026-10-31',
+                  ),
+                  invoice(
+                    '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f9a02',
+                    'OMV-2026-000121',
+                    '2026-09-01',
+                    '2026-09-30',
+                  ),
+                ],
           nextCursor: null,
         }),
       );

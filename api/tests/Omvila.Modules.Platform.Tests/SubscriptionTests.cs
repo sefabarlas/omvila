@@ -10,6 +10,7 @@ public sealed class SubscriptionTests
     private const int TrialDays = 14;
     private const int Grace = 7;
     private static readonly Guid Brand = Guid.Parse("0193a8f0-0000-7000-8000-0000000000b1");
+    private static readonly Guid OtherPlan = Guid.Parse("0193a8f0-0000-7000-8000-0000000000d2");
     private static readonly LocalDate SignupDay = new(2026, 11, 25);
     private static readonly LocalDate TrialEnd = SignupDay.PlusDays(TrialDays);
     private static readonly Instant Now = Instant.FromUtc(2026, 11, 25, 9, 0);
@@ -144,15 +145,15 @@ public sealed class SubscriptionTests
     public void RecordPayment_PicksTransitionByStatus()
     {
         var active = Active(TrialEnd);
-        active.RecordPayment(TrialEnd, SubscriptionPaymentMethod.BankTransfer).IsSuccess.ShouldBeTrue();
+        active.RecordPayment(TrialEnd, SubscriptionPaymentMethod.BankTransfer, Now).IsSuccess.ShouldBeTrue();
         active.CurrentPeriodStart.ShouldBe(TrialEnd, "aktifken dönem değişmez");
 
         var readOnly = ReadOnly();
-        readOnly.RecordPayment(TrialEnd, SubscriptionPaymentMethod.BankTransfer).IsSuccess.ShouldBeTrue();
+        readOnly.RecordPayment(TrialEnd, SubscriptionPaymentMethod.BankTransfer, Now).IsSuccess.ShouldBeTrue();
         readOnly.Status.ShouldBe(SubscriptionStatus.Active);
 
         var cancelled = Cancelled();
-        cancelled.RecordPayment(TrialEnd, SubscriptionPaymentMethod.BankTransfer).Error!.Code.ShouldBe(ErrorCodes.InvalidStateTransition);
+        cancelled.RecordPayment(TrialEnd, SubscriptionPaymentMethod.BankTransfer, Now).Error!.Code.ShouldBe(ErrorCodes.InvalidStateTransition);
     }
 
     [Fact]
@@ -283,6 +284,66 @@ public sealed class SubscriptionTests
         subscription.IsDueForBrandDataErasure(Now + Duration.FromDays(91), 90).ShouldBeFalse();
     }
 
+    // Kural: T-192 — deneme planı seçim sayılmaz; seçim hemen geçerli, denemenin süresi ve durumu değişmez.
+    [Fact]
+    public void SelectPlan_InTrial_SetsPlanCycleAndKeepsTrial()
+    {
+        var subscription = Trial();
+        subscription.PlanSelectedUtc.ShouldBeNull();
+        subscription.CanSelectPlan.ShouldBeTrue();
+
+        subscription.SelectPlan(OtherPlan, BillingCycle.Yearly, periodInvoiced: false, Now).IsSuccess.ShouldBeTrue();
+
+        subscription.PlanId.ShouldBe(OtherPlan);
+        subscription.BillingCycle.ShouldBe(BillingCycle.Yearly);
+        subscription.PlanSelectedUtc.ShouldBe(Now);
+        subscription.Status.ShouldBe(SubscriptionStatus.Trialing);
+        subscription.CurrentPeriodEnd.ShouldBe(TrialEnd);
+        subscription.CanSelectPlan.ShouldBeTrue("ilk ödemeye kadar değiştirilebilir");
+    }
+
+    [Fact]
+    public void SelectPlan_PastDue_RecalculatesPeriodOnlyWhenNotInvoiced()
+    {
+        var notInvoiced = Trial();
+        notInvoiced.MarkPastDue(TrialEnd);
+        notInvoiced.SelectPlan(OtherPlan, BillingCycle.Yearly, periodInvoiced: false, Now).IsSuccess.ShouldBeTrue();
+        notInvoiced.CurrentPeriodEnd.ShouldBe(new LocalDate(2027, 12, 8));
+        notInvoiced.Status.ShouldBe(SubscriptionStatus.PastDue);
+        notInvoiced.PastDueSince.ShouldBe(TrialEnd, "gecikme süresi seçimle uzamaz");
+
+        var invoiced = Trial();
+        invoiced.MarkPastDue(TrialEnd);
+        invoiced.SelectPlan(OtherPlan, BillingCycle.Yearly, periodInvoiced: true, Now).IsSuccess.ShouldBeTrue();
+        invoiced.CurrentPeriodEnd.ShouldBe(new LocalDate(2027, 1, 8));
+    }
+
+    [Fact]
+    public void SelectPlan_AfterFirstPaymentOrCancelled_ReturnsInvalidStateTransition()
+    {
+        var paid = Trial();
+        paid.RecordPayment(TrialEnd, SubscriptionPaymentMethod.BankTransfer, Now);
+        paid.PlanSelectedUtc.ShouldBe(Now, "ödenen deneme planı seçilmiş sayılır");
+        paid.SelectPlan(OtherPlan, BillingCycle.Monthly, periodInvoiced: false, Now).Error!.Code.ShouldBe(ErrorCodes.InvalidStateTransition);
+        paid.MarkPastDue(paid.CurrentPeriodEnd.PlusDays(1)).IsSuccess.ShouldBeTrue();
+        paid.CanSelectPlan.ShouldBeFalse("sonraki gecikmelerde planı platform ekibi değiştirir");
+
+        Cancelled().CanSelectPlan.ShouldBeFalse();
+    }
+
+    [Fact]
+    public void RecordPayment_InvoicedCycle_WinsOverChangedPlan()
+    {
+        var subscription = Trial();
+        subscription.MarkPastDue(TrialEnd);
+        subscription.SelectPlan(OtherPlan, BillingCycle.Yearly, periodInvoiced: true, Now);
+
+        subscription.RecordPayment(TrialEnd, SubscriptionPaymentMethod.BankTransfer, Now, BillingCycle.Monthly).IsSuccess.ShouldBeTrue();
+
+        subscription.CurrentPeriodEnd.ShouldBe(new LocalDate(2027, 1, 8), "aylık fatura ödendi, bir aylık dönem açılır");
+        subscription.BillingCycle.ShouldBe(BillingCycle.Yearly, "yeni dönem sonraki faturadan");
+    }
+
     [Fact]
     public void BillingCalendar_YearlyPeriodEndsDayBeforeAnniversary() =>
         BillingCalendar.PeriodEnd(new LocalDate(2026, 12, 9), BillingCycle.Yearly).ShouldBe(new LocalDate(2027, 12, 8));
@@ -331,7 +392,7 @@ public sealed class SubscriptionTests
 
         subscription.ReadOnlyOn(Grace).ShouldBe(TrialEnd.PlusDays(Grace + 10));
         subscription.CurrentPeriodStart.ShouldBe(TrialEnd, "fatura dönem başıyla eşleşir; kaysa ikinci fatura kesilirdi");
-        subscription.RecordPayment(subscription.CurrentPeriodStart, SubscriptionPaymentMethod.BankTransfer).IsSuccess.ShouldBeTrue();
+        subscription.RecordPayment(subscription.CurrentPeriodStart, SubscriptionPaymentMethod.BankTransfer, Now).IsSuccess.ShouldBeTrue();
         subscription.CurrentPeriodEnd.ShouldBe(periodEnd.PlusDays(10));
     }
 

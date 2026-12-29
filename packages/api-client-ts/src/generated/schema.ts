@@ -2770,11 +2770,61 @@ export interface paths {
          *     Fiyat ve OMVILA hesap bilgisi yapılandırmadan okunur (S-14): plan fiyatı tanımlı değilse amountDue null, OMVILA hesabı tanımlı değilse
          *     omvilaBankAccount null döner; istemci bu alanları boş gösterir, köşeli parantezli yer tutucu yazmaz. Boş sınır (includedBranchCount, staffLimit) sınırsız demektir.
          *     transferCode markanın sabit abonelik kodudur (ABN-…); her dönem aynıdır. Kartla ödeme (T-06) sözleşmede yoktur; kart alanı eklenince geriye uyumlu gelir.
+         *     planSelected false iken plan deneme planıdır (T-192): salon plan seçmeden fatura kesilmez; ekran plan adı yerine "Seçilmedi" gösterir ve havale bilgisinden
+         *     önce plan seçimini ister. planChangeable true iken salon planını manageSelectPlan ile seçer veya değiştirir (ETag o uca If-Match olarak gider).
          *     Salt okunur abonelikte de çağrılabilir. İzin: subscription.manage (yalnız Owner); diğer roller 403 forbidden.
          */
         get: operations["manageGetSubscription"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/manage/subscription/plans": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Seçilebilir planlar ("Plan seç")
+         * @description PlanSec penceresi (T-192). Etkin planlar ve markanın şube sayısıyla hesaplanan tutarlar, plan büyüklüğüne göre küçükten büyüğe. Fiyat tanımlı değilse (S-14) fiyat ve tutar null
+         *     döner; o dönem seçilemez. staffLimitExceeded veya branchLimitExceeded true olan plan seçilemez; ekran nedenini yazar.
+         *     İzin: subscription.manage (yalnız Owner); diğer roller 403 forbidden.
+         */
+        get: operations["manageListPlans"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/manage/subscription/plan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Plan seç ("Planı seç")
+         * @description Salon planını ve fatura dönemini seçer veya değiştirir (T-192). Denemede, ayrıca ilk abonelik ödemesi gelene kadar PastDue ve ReadOnly durumlarında açıktır;
+         *     sonra 409 invalid_state_transition (planı platform ekibi değiştirir, adminChangePlan). Seçim hemen geçerlidir, durumu ve gecikme süresini değiştirmez.
+         *     Fatura deneme bitince seçilen planla kesilir; PastDue veya ReadOnly iken geçerli dönemin faturası yoksa hemen kesilir. Kesilmiş fatura değişmez, yeni plan
+         *     sonraki faturadan uygulanır. Etkin personel veya şube sayısı planın sınırını aşıyorsa 409 plan_limit_exceeded (meta.staffCount, meta.staffLimit, meta.branchCount,
+         *     meta.includedBranchCount); ek şube ücretli planda şube sınırı yerine ek şube ücreti uygulanır. Eşleştirme bekleyen abonelik havalesi varken
+         *     409 payment_notice_already_pending (meta.paymentNoticeId). Etkin olmayan plan 400 (errors.planCode = [invalid_format]); seçilen dönemin fiyatı tanımlı değilse
+         *     400 (errors.billingCycle = [invalid_format]). Denetime yazılır (Update, Subscription). İzin: subscription.manage (yalnız Owner); diğer roller 403 forbidden.
+         */
+        post: operations["manageSelectPlan"];
         delete?: never;
         options?: never;
         head?: never;
@@ -10476,6 +10526,17 @@ export interface components {
             status: components["schemas"]["SubscriptionStatus"];
             plan: components["schemas"]["PlanRef"];
             billingCycle: components["schemas"]["BillingCycle"];
+            /**
+             * @description Kayıt sürümü; ETag ile aynı değer (manageSelectPlan If-Match). Sunucu her zaman döner
+             * @example W/"8812"
+             */
+            version?: string;
+            /** @description Plan seçildi mi (salon, platform ekibi veya eşleşen ödeme); false ise plan deneme planıdır ve fatura kesilmez (T-192). Sunucu her zaman döner */
+            planSelected?: boolean;
+            /** @description Salon planı şimdi seçebilir mi (ilk ödeme gelmedi ve bekleyen abonelik havalesi yok; T-192). Sunucu her zaman döner */
+            planChangeable?: boolean;
+            /** @description Geçerli dönemin ödenmemiş faturası var mı; varsa plan değişikliği sonraki faturadan uygulanır (T-192). Sunucu her zaman döner */
+            hasOpenInvoice?: boolean;
             /** @description Son kullanılan ödeme yolu; henüz ödeme yoksa null */
             paymentMethod: components["schemas"]["SubscriptionPaymentMethod"] | null;
             /**
@@ -10536,7 +10597,7 @@ export interface components {
                 /** @description Plan personel sınırı; null = sınırsız veya tanımlı değil */
                 limit: number | null;
             };
-            /** @description Bir dönemin tutarı (plan fiyatı + ek şube ücreti, KDV dahil); fiyat tanımlı değilse null ("Tutar") */
+            /** @description Ödenecek tutar, KDV dahil ("Tutar"). Geçerli dönemin ödenmemiş faturası varsa onun toplamı, yoksa bir dönemin tutarı (plan fiyatı + ek şube ücreti); fiyat tanımlı değilse null */
             amountDue: components["schemas"]["Money"] | null;
             /**
              * @description Markanın sabit abonelik havale kodu ("Açıklama")
@@ -10547,6 +10608,53 @@ export interface components {
             omvilaBankAccount: components["schemas"]["OmvilaBankAccount"] | null;
             /** @description Bekleyen abonelik havale bildirimi ("Havale bildirildi · eşleştirme bekliyor"); yoksa null */
             pendingNotice: components["schemas"]["PaymentNoticeSummary"] | null;
+        };
+        /** @description Seçilebilir plan (PlanSec) */
+        SubscriptionPlanOption: {
+            /**
+             * @description Plan kodu
+             * @example salon
+             */
+            code: string;
+            /**
+             * @description Plan adı
+             * @example Salon
+             */
+            name: string;
+            /** @description "Küçük ve orta işletmeler" */
+            description: string | null;
+            /** @description Aylık plan fiyatı, KDV hariç; tanımlı değilse null */
+            monthlyPrice: components["schemas"]["Money"] | null;
+            /** @description Yıllık plan fiyatı, KDV hariç; tanımlı değilse null */
+            yearlyPrice: components["schemas"]["Money"] | null;
+            /** @description Bir aylık dönemin ödenecek tutarı (ek şube ücreti ve KDV dahil); fiyat tanımlı değilse null */
+            monthlyTotal: components["schemas"]["Money"] | null;
+            /** @description Bir yıllık dönemin ödenecek tutarı (ek şube ücreti ve KDV dahil); fiyat tanımlı değilse null */
+            yearlyTotal: components["schemas"]["Money"] | null;
+            /** @description Personel sınırı; null = sınırsız */
+            staffLimit: number | null;
+            /** @description Dahil şube; null = sınırsız */
+            includedBranchCount: number | null;
+            /** @description Ek şube ücreti (aylık, KDV hariç); null = ek şube yok */
+            extraBranchPrice: components["schemas"]["Money"] | null;
+            /** @description Etkin personel sayısı bu planın sınırını aşıyor */
+            staffLimitExceeded: boolean;
+            /** @description Etkin şube sayısı bu planın sınırını aşıyor (ek şube ücretli planda hep false) */
+            branchLimitExceeded: boolean;
+        };
+        /** @description Seçilebilir planlar */
+        SubscriptionPlanList: {
+            /** @description Küçükten büyüğe */
+            items: components["schemas"]["SubscriptionPlanOption"][];
+        };
+        /** @description Plan seçimi */
+        SubscriptionPlanSelection: {
+            /**
+             * @description Seçilen plan kodu
+             * @example salon
+             */
+            planCode: string;
+            billingCycle: components["schemas"]["BillingCycle"];
         };
         /**
          * @description Fatura durumu (kesildi, ödendi, ödenemedi, iptal)
@@ -18612,6 +18720,7 @@ export interface operations {
             /** @description Abonelik */
             200: {
                 headers: {
+                    ETag: components["headers"]["ETag"];
                     [name: string]: unknown;
                 };
                 content: {
@@ -18630,14 +18739,18 @@ export interface operations {
                      *       "pastDueSince": null,
                      *       "readOnlyOn": null,
                      *       "readOnlySince": null,
+                     *       "version": "W/\"8812\"",
+                     *       "planSelected": true,
+                     *       "planChangeable": true,
+                     *       "hasOpenInvoice": false,
                      *       "branches": {
-                     *         "count": 2,
+                     *         "count": 1,
                      *         "included": 1,
-                     *         "extra": 1
+                     *         "extra": 0
                      *       },
                      *       "staff": {
                      *         "count": 5,
-                     *         "limit": null
+                     *         "limit": 10
                      *       },
                      *       "amountDue": null,
                      *       "transferCode": "ABN-KD-1125",
@@ -18650,6 +18763,154 @@ export interface operations {
             };
             401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
+        };
+    };
+    manageListPlans: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Planlar */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "items": [
+                     *         {
+                     *           "code": "solo",
+                     *           "name": "Tekil",
+                     *           "description": "Tek başına çalışanlar",
+                     *           "monthlyPrice": {
+                     *             "amountMinor": 54900,
+                     *             "currency": "TRY"
+                     *           },
+                     *           "yearlyPrice": {
+                     *             "amountMinor": 549000,
+                     *             "currency": "TRY"
+                     *           },
+                     *           "monthlyTotal": {
+                     *             "amountMinor": 65880,
+                     *             "currency": "TRY"
+                     *           },
+                     *           "yearlyTotal": {
+                     *             "amountMinor": 658800,
+                     *             "currency": "TRY"
+                     *           },
+                     *           "staffLimit": 1,
+                     *           "includedBranchCount": 1,
+                     *           "extraBranchPrice": null,
+                     *           "staffLimitExceeded": true,
+                     *           "branchLimitExceeded": false
+                     *         },
+                     *         {
+                     *           "code": "salon",
+                     *           "name": "Salon",
+                     *           "description": "Küçük ve orta işletmeler",
+                     *           "monthlyPrice": {
+                     *             "amountMinor": 129000,
+                     *             "currency": "TRY"
+                     *           },
+                     *           "yearlyPrice": {
+                     *             "amountMinor": 1290000,
+                     *             "currency": "TRY"
+                     *           },
+                     *           "monthlyTotal": {
+                     *             "amountMinor": 154800,
+                     *             "currency": "TRY"
+                     *           },
+                     *           "yearlyTotal": {
+                     *             "amountMinor": 1548000,
+                     *             "currency": "TRY"
+                     *           },
+                     *           "staffLimit": 10,
+                     *           "includedBranchCount": 1,
+                     *           "extraBranchPrice": null,
+                     *           "staffLimitExceeded": false,
+                     *           "branchLimitExceeded": false
+                     *         },
+                     *         {
+                     *           "code": "salon_plus",
+                     *           "name": "Salon Plus",
+                     *           "description": "Çok şubeli işletmeler",
+                     *           "monthlyPrice": {
+                     *             "amountMinor": 249000,
+                     *             "currency": "TRY"
+                     *           },
+                     *           "yearlyPrice": {
+                     *             "amountMinor": 2490000,
+                     *             "currency": "TRY"
+                     *           },
+                     *           "monthlyTotal": {
+                     *             "amountMinor": 298800,
+                     *             "currency": "TRY"
+                     *           },
+                     *           "yearlyTotal": {
+                     *             "amountMinor": 2988000,
+                     *             "currency": "TRY"
+                     *           },
+                     *           "staffLimit": null,
+                     *           "includedBranchCount": 2,
+                     *           "extraBranchPrice": {
+                     *             "amountMinor": 99000,
+                     *             "currency": "TRY"
+                     *           },
+                     *           "staffLimitExceeded": false,
+                     *           "branchLimitExceeded": false
+                     *         }
+                     *       ]
+                     *     }
+                     */
+                    "application/json": components["schemas"]["SubscriptionPlanList"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    manageSelectPlan: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description GET yanıtındaki ETag değeri */
+                "If-Match": components["parameters"]["IfMatch"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "planCode": "salon",
+                 *       "billingCycle": "Monthly"
+                 *     }
+                 */
+                "application/json": components["schemas"]["SubscriptionPlanSelection"];
+            };
+        };
+        responses: {
+            /** @description Plan seçildi; güncel abonelik */
+            200: {
+                headers: {
+                    ETag: components["headers"]["ETag"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SubscriptionDetail"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            409: components["responses"]["Conflict"];
+            412: components["responses"]["PreconditionFailed"];
         };
     };
     manageListInvoices: {

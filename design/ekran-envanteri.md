@@ -147,7 +147,10 @@ Proje: `web/salon-panel` · Klasör: `design/ekranlar/salon-paneli/`
 | [AyarlarBildirim](ekranlar/salon-paneli/AyarlarBildirim.png) | Bildirimler ve SMS; WhatsApp anahtarı ve kontörü (T-176, H-07 K3) | 3 | manageGetNotificationSettings, manageGetSmsOverview | ✓ |
 | [AyarlarRoller](ekranlar/salon-paneli/AyarlarRoller.png) | Roller ve yetkiler (B5: "Personele ek yetkiler") | 6 | — | ✓ |
 | [AyarlarKvkk](ekranlar/salon-paneli/AyarlarKvkk.png) | KVKK ve veri | 5 / 6 | — | ✓ |
-| [AyarlarAbonelik](ekranlar/salon-paneli/AyarlarAbonelik.png) | Abonelik ve fatura | 6 | manageGetSubscription, manageNotifyTransfer | ✓ |
+| [AyarlarAbonelik](ekranlar/salon-paneli/AyarlarAbonelik.png) | Abonelik ve fatura (etkin abonelik) | 6 | manageGetSubscription, manageNotifyTransfer | ✓ |
+| [AyarlarAbonelikPlanYok](ekranlar/salon-paneli/AyarlarAbonelikPlanYok.png) | Abonelik: deneme, plan seçilmedi (T-192) | 6 | manageGetSubscription | ✓ |
+| [AyarlarAbonelikPlanSecili](ekranlar/salon-paneli/AyarlarAbonelikPlanSecili.png) | Abonelik: deneme, plan seçili, ilk ödemeye kadar değiştirilebilir (T-192) | 6 | manageGetSubscription, manageNotifyTransfer | ✓ |
+| [PlanSec](ekranlar/salon-paneli/PlanSec.png) | Plan seç: fatura dönemi, planlar, sınır aşımı (T-192) | 6 | manageListPlans, manageSelectPlan | ✓ |
 | [AyarlarAbonelikTanimsiz](ekranlar/salon-paneli/AyarlarAbonelikTanimsiz.png) | Abonelik: ödeme yöntemi tanımsız | 6 | manageGetSubscription | ✓ |
 | [HavaleBildir](ekranlar/salon-paneli/HavaleBildir.png) | Abonelik havalesini bildir | 6 | manageNotifyTransfer | ✓ |
 | [KontorAl](ekranlar/salon-paneli/KontorAl.png) | Kontör al: paket seç | 6 | manageListCreditPackages, managePurchaseCredits | ✓ |

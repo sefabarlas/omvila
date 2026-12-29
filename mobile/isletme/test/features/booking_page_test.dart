@@ -249,6 +249,8 @@ void main() {
 
     testWidgets('dokununca sağa taşı ve kaldır', (tester) async {
       final h = await open(tester);
+      // T-191 (7): galeri metni her işletme türüne uyar.
+      expect(find.textContaining('İşletme kartında görünür.'), findsOneWidget);
       h.api
         ..reply(
           'PUT',
@@ -260,7 +262,7 @@ void main() {
           '$galleryPath/${galleryPhotoId(2)}',
           brandJson(version: '5', gallery: 2),
         );
-      await tester.tap(find.bySemanticsLabel('Salon fotoğrafı 1 / 3'));
+      await tester.tap(find.bySemanticsLabel('İşletme fotoğrafı 1 / 3'));
       await tester.pumpAndSettle();
       expect(find.text('Fotoğraf 1 / 3'), findsOneWidget);
       await tester.tap(find.text('Sağa taşı'));
@@ -270,7 +272,7 @@ void main() {
       expect(put.body, {
         'photoIds': [galleryPhotoId(2), galleryPhotoId(1), galleryPhotoId(3)],
       });
-      await tester.tap(find.bySemanticsLabel('Salon fotoğrafı 2 / 3'));
+      await tester.tap(find.bySemanticsLabel('İşletme fotoğrafı 2 / 3'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Fotoğrafı kaldır'));
       await tester.pumpAndSettle();
@@ -285,10 +287,10 @@ void main() {
       final h = await open(tester);
       h.api.reply('PUT', '$galleryPath/order', brandJson(gallery: 3));
       final from = tester.getCenter(
-        find.bySemanticsLabel('Salon fotoğrafı 3 / 3'),
+        find.bySemanticsLabel('İşletme fotoğrafı 3 / 3'),
       );
       final to = tester.getCenter(
-        find.bySemanticsLabel('Salon fotoğrafı 1 / 3'),
+        find.bySemanticsLabel('İşletme fotoğrafı 1 / 3'),
       );
       final gesture = await tester.startGesture(from);
       await tester.pump(kLongPressTimeout + const Duration(milliseconds: 50));

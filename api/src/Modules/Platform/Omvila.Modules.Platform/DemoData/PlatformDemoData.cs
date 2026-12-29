@@ -61,6 +61,8 @@ public sealed class PlatformDemoData
         entry.Property(s => s.CurrentPeriodStart).CurrentValue = trialEnd.PlusDays(-_options.TrialDays);
         entry.Property(s => s.CurrentPeriodEnd).CurrentValue = trialEnd;
         entry.Property(s => s.CreatedUtc).CurrentValue = dueUtc - Duration.FromDays(_options.TrialDays);
+        // Demo salonu denemede kendi planını seçmiş sayılır (T-192; seçim yoksa fatura kesilmez).
+        subscription.ChangePlan(subscription.PlanId, subscription.BillingCycle, periodInvoiced: false, dueUtc);
         Ensure(subscription.MarkPastDue(trialEnd));
         var invoice = await IssueAsync(subscription, dueUtc, ct);
         var expected = invoice?.TotalMinor;
@@ -77,7 +79,7 @@ public sealed class PlatformDemoData
             var resolvedUtc = notifiedUtc + Duration.FromHours(3);
             Ensure(notice.Match(withCode.Id, input.PlatformUserId, resolvedUtc));
             _db.Entry(withCode).Property(t => t.MatchedNoticeId).CurrentValue = notice.Id;
-            Ensure(subscription.RecordPayment(subscription.CurrentPeriodStart, SubscriptionPaymentMethod.BankTransfer));
+            Ensure(subscription.RecordPayment(subscription.CurrentPeriodStart, SubscriptionPaymentMethod.BankTransfer, resolvedUtc));
             if (invoice is not null)
             {
                 Ensure(invoice.MarkPaid(SubscriptionPaymentMethod.BankTransfer, resolvedUtc));
@@ -149,9 +151,10 @@ public sealed class PlatformDemoData
             return null;
         }
 
+        var planName = await _db.Plans.AsNoTracking().Where(p => p.Id == subscription.PlanId).Select(p => p.Name).SingleAsync(ct);
         var number = await _numbers.NextAsync(subscription.CurrentPeriodStart.Year, ct);
         var invoice = SubscriptionInvoice.Issue(
-            _ids.New(), subscription, number, subscription.CurrentPeriodStart, subscription.CurrentPeriodEnd, amount, issuedUtc);
+            _ids.New(), subscription, planName, number, subscription.CurrentPeriodStart, subscription.CurrentPeriodEnd, amount, issuedUtc);
         _db.Invoices.Add(invoice);
         return invoice;
     }

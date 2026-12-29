@@ -703,6 +703,10 @@ namespace Omvila.Modules.Platform.Infrastructure.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("plan_id");
 
+                    b.Property<Instant?>("PlanSelectedUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("plan_selected_utc");
+
                     b.Property<LocalDate?>("ReadOnlySince")
                         .HasColumnType("date")
                         .HasColumnName("read_only_since");
@@ -738,6 +742,12 @@ namespace Omvila.Modules.Platform.Infrastructure.Migrations
                     b.Property<LocalDate?>("TrialEndsOn")
                         .HasColumnType("date")
                         .HasColumnName("trial_ends_on");
+
+                    b.Property<uint>("Version")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
 
                     b.HasKey("Id")
                         .HasName("pk_subscriptions");
@@ -783,6 +793,11 @@ namespace Omvila.Modules.Platform.Infrastructure.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("amount_minor");
 
+                    b.Property<string>("BillingCycle")
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)")
+                        .HasColumnName("billing_cycle");
+
                     b.Property<Guid>("BrandId")
                         .HasColumnType("uuid")
                         .HasColumnName("brand_id");
@@ -825,6 +840,11 @@ namespace Omvila.Modules.Platform.Infrastructure.Migrations
                         .HasColumnType("date")
                         .HasColumnName("period_start");
 
+                    b.Property<string>("PlanName")
+                        .HasMaxLength(60)
+                        .HasColumnType("character varying(60)")
+                        .HasColumnName("plan_name");
+
                     b.Property<string>("Status")
                         .IsRequired()
                         .HasMaxLength(10)
@@ -856,6 +876,8 @@ namespace Omvila.Modules.Platform.Infrastructure.Migrations
                     b.ToTable("subscription_invoices", "platform", t =>
                         {
                             t.HasCheckConstraint("ck_subscription_invoices_amounts", "amount_minor >= 0 AND tax_minor >= 0");
+
+                            t.HasCheckConstraint("ck_subscription_invoices_billing_cycle", "billing_cycle IS NULL OR billing_cycle IN ('Monthly', 'Yearly')");
 
                             t.HasCheckConstraint("ck_subscription_invoices_paid_via", "paid_via IS NULL OR paid_via IN ('Card', 'BankTransfer')");
 
