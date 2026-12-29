@@ -5,7 +5,7 @@ import 'package:omvila_ui/omvila_ui.dart';
 import '../helpers/golden.dart';
 
 // Kural: components/AppointmentTicket — onay bekleyen randevuda eylem yerine
-// "Salon onaylayınca SMS ile bildireceğiz"; durum rozeti; tarih/saat/süre.
+// "İşletme onaylayınca SMS ile bildireceğiz"; durum rozeti; tarih/saat/süre.
 void main() {
   RandevuKarti kart({List<Widget> eylemler = const [], String? not}) =>
       RandevuKarti(
@@ -15,21 +15,24 @@ void main() {
         tarih: formatDate('2026-12-03', DateStyle.compact),
         saat: '11:00',
         sure: formatDuration(40),
-        tutar: '${formatMoney(35000)} salonda',
+        tutar: '${formatMoney(35000)} yerinde',
         not: not,
         eylemler: eylemler,
       );
 
   testWidgets('bilgiler ve baş harfler', (tester) async {
     await tester.pumpWidget(
-      omvilaApp(kart(not: 'Salon onaylayınca SMS ile bildireceğiz')),
+      omvilaApp(kart(not: 'İşletme onaylayınca SMS ile bildireceğiz')),
     );
     expect(find.text('NS'), findsOneWidget);
     expect(find.text('Onay bekliyor'), findsOneWidget);
     expect(find.text('Per 3 Ara'), findsOneWidget);
     expect(find.text('40 dk'), findsOneWidget);
-    expect(find.text('350\u00a0₺ salonda'), findsOneWidget);
-    expect(find.text('Salon onaylayınca SMS ile bildireceğiz'), findsOneWidget);
+    expect(find.text('350\u00a0₺ yerinde'), findsOneWidget);
+    expect(
+      find.text('İşletme onaylayınca SMS ile bildireceğiz'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('logo adresi varsa logo, yoksa baş harfler (T-159)', (
@@ -66,7 +69,7 @@ void main() {
         SingleChildScrollView(
           child: SizedBox(
             width: 358,
-            child: kart(not: 'Salon onaylayınca SMS ile bildireceğiz'),
+            child: kart(not: 'İşletme onaylayınca SMS ile bildireceğiz'),
           ),
         ),
         textScale: 1.3,
@@ -89,7 +92,7 @@ void main() {
 
   testWidgets('1× yazıda tutar ve eylemler aynı satırda', (tester) async {
     await tester.pumpWidget(omvilaApp(Center(child: eylemli())));
-    final amount = tester.getCenter(find.text('350\u00a0₺ salonda')).dy;
+    final amount = tester.getCenter(find.text('350\u00a0₺ yerinde')).dy;
     final action = tester.getCenter(find.text('Takvime ekle')).dy;
     expect((amount - action).abs(), lessThan(4));
     expect(tester.takeException(), isNull);
@@ -99,7 +102,7 @@ void main() {
     await tester.pumpWidget(
       omvilaApp(SingleChildScrollView(child: eylemli()), textScale: 1.3),
     );
-    final amount = tester.getBottomLeft(find.text('350\u00a0₺ salonda')).dy;
+    final amount = tester.getBottomLeft(find.text('350\u00a0₺ yerinde')).dy;
     final action = tester.getTopLeft(find.text('İptal et')).dy;
     expect(action, greaterThan(amount));
     expect(tester.takeException(), isNull);
@@ -111,7 +114,7 @@ void main() {
     builder: (_) => Column(
       spacing: OmvilaBosluk.bosluk4,
       children: [
-        kart(not: 'Salon onaylayınca SMS ile bildireceğiz'),
+        kart(not: 'İşletme onaylayınca SMS ile bildireceğiz'),
         RandevuKarti(
           salonAdi: 'Kuaför Defne',
           hizmetVePersonel: 'Saç kesimi, Fön · Defne Kaya',

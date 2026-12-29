@@ -14,7 +14,7 @@ import 'helpers/fakes.dart';
 import 'helpers/fixtures.dart';
 
 void main() {
-  group('salon bağlantısı', () {
+  group('işletme bağlantısı', () {
     const hosts = AppConfig.defaultLinkHosts;
 
     test('yapıştırılan bağlantıdan ad çıkar', () {
@@ -42,14 +42,14 @@ void main() {
       );
     });
 
-    test('tanıtım sitesinin yolları salon değildir', () {
+    test('tanıtım sitesinin yolları işletme değildir', () {
       for (final segment in siteSegments) {
         expect(brandSlugFromText('omvila.com.tr/$segment', hosts), isNull);
         expect(isBrandSlug(segment), isFalse);
       }
     });
 
-    test('kişiye özel, yabancı ve bozuk bağlantı salon değildir', () {
+    test('kişiye özel, yabancı ve bozuk bağlantı işletme değildir', () {
       expect(brandSlugFromText('omvila.com/r/ABC123', hosts), isNull);
       expect(brandSlugFromText('omvila.com/r', hosts), isNull);
       expect(

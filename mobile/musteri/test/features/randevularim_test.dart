@@ -115,7 +115,7 @@ void main() {
       expect(find.text('Yaklaşan'), findsOneWidget);
       expect(find.text('Nail Studio Moda'), findsOneWidget);
       expect(find.text('Onay bekliyor'), findsOneWidget);
-      expect(find.text('Salon onaylayınca haber vereceğiz'), findsOneWidget);
+      expect(find.text('İşletme onaylayınca haber vereceğiz'), findsOneWidget);
       expect(
         find.text("Bildirimler kapalı. Hatırlatmalar WhatsApp'tan gelecek."),
         findsNothing,
@@ -179,7 +179,7 @@ void main() {
       expect(find.text('Hepsi burada'), findsOneWidget);
     });
 
-    testWidgets('yapıştırılan bağlantıyla salon eklenir', (tester) async {
+    testWidgets('yapıştırılan bağlantıyla işletme eklenir', (tester) async {
       final deps = TestDeps(
         appointments: FakeAppointmentsRepository(home: bosHome),
         brands: FakeBrandsRepository(brands: [brand('Kuaför Defne')]),
@@ -190,11 +190,14 @@ void main() {
       await tester.pump();
       await tester.pump();
       expect(deps.brands.saved, [('kuafor-defne', BrandSource.link)]);
-      expect(find.text('Kuaför Defne salonlarınıza eklendi.'), findsOneWidget);
+      expect(
+        find.text('Kuaför Defne İşletmelerim listesine eklendi.'),
+        findsOneWidget,
+      );
       expect(deps.appointments.loads, 2);
     });
 
-    testWidgets('salon bağlantısı olmayan metin eklenmez', (tester) async {
+    testWidgets('işletme bağlantısı olmayan metin eklenmez', (tester) async {
       final deps = TestDeps(
         appointments: FakeAppointmentsRepository(home: bosHome),
       );
@@ -204,10 +207,13 @@ void main() {
       await tester.pump();
       await tester.pump();
       expect(deps.brands.saved, isEmpty);
-      expect(find.textContaining('bir salon bağlantısı değil'), findsOneWidget);
+      expect(
+        find.textContaining('bir işletme bağlantısı değil'),
+        findsOneWidget,
+      );
     });
 
-    testWidgets('bilinmeyen salon bağlantısı', (tester) async {
+    testWidgets('bilinmeyen işletme bağlantısı', (tester) async {
       final deps = TestDeps(
         appointments: FakeAppointmentsRepository(home: bosHome),
         brands: FakeBrandsRepository()
@@ -218,7 +224,7 @@ void main() {
       await tester.tap(find.text('Bağlantıyı yapıştır'));
       await tester.pump();
       await tester.pump();
-      expect(find.text('Bu bağlantıda salon bulunamadı.'), findsOneWidget);
+      expect(find.text('Bu bağlantıda işletme bulunamadı.'), findsOneWidget);
     });
 
     testWidgets('QR kodu okut tarama ekranını açar', (tester) async {
@@ -301,12 +307,12 @@ void main() {
       expect(find.text('Başka randevu al'), findsOneWidget);
     });
 
-    testWidgets('salon var, randevu hiç yok', (tester) async {
+    testWidgets('işletme var, randevu hiç yok', (tester) async {
       await _pump(
         tester,
         TestDeps(appointments: FakeAppointmentsRepository(home: homeData())),
       );
-      expect(find.text('Salonunuzdan ilk randevunuzu alın.'), findsOneWidget);
+      expect(find.text('Bir işletmeden ilk randevunuzu alın.'), findsOneWidget);
       expect(find.text('Yeni randevu al'), findsOneWidget);
     });
   });

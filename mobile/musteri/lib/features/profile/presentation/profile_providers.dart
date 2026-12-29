@@ -56,5 +56,5 @@ String izinOzeti(List<MeConsent> consents) {
   final on = consents.where((c) => c.marketingGranted).length;
   return on == 0
       ? 'Kampanya mesajları kapalı'
-      : '$on salonda kampanya mesajları açık';
+      : '$on işletmede kampanya mesajları açık';
 }
