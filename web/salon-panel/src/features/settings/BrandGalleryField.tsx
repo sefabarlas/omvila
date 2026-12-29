@@ -140,7 +140,7 @@ export function BrandGalleryField({ brand, onConflict }: BrandGalleryFieldProps)
         <div className={styles.galleryEmpty}>
           <strong>Henüz fotoğraf yok</strong>
           <span className={styles.logoHint}>
-            Salonunuzun ve işlerinizin fotoğraflarını ekleyin.
+            İşletmenizin ve işlerinizin fotoğraflarını ekleyin.
           </span>
         </div>
       ) : (

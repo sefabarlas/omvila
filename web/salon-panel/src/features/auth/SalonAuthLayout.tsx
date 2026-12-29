@@ -1,14 +1,8 @@
 import { AuthLayout } from '@omvila/ui-web/panel';
 import type { ReactNode } from 'react';
 
-/** Salon paneli giriş ve kayıt düzeni (salon-paneli/Giris): ortak düzen, salonun sloganıyla. */
-export function SalonAuthLayout({
-  children,
-  sloganText = 'Takvim, müşteriler, personel ve kasa. Salonunuzun bütün günü tek ekranda.',
-}: {
-  children: ReactNode;
-  sloganText?: string;
-}) {
+/** Salon paneli giriş ve kayıt düzeni (salon-paneli/Giris): ortak düzen, panelin sloganıyla. */
+export function SalonAuthLayout({ children }: { children: ReactNode }) {
   return (
     <AuthLayout
       sloganTitle={
@@ -18,7 +12,7 @@ export function SalonAuthLayout({
           tek yerde.
         </>
       }
-      sloganText={sloganText}
+      sloganText="Takvim, müşteriler, personel ve kasa. İşletmenizin bütün günü tek ekranda."
     >
       {children}
     </AuthLayout>

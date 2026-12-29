@@ -41,6 +41,14 @@ describe('giriş', () => {
     });
   });
 
+  // Kural: T-191 (7): giriş ekranı her işletme türüne açık (salon-paneli/Giris).
+  it('tanıtım cümlesi "işletme" der, "salon" demez', async () => {
+    renderApp('/giris', { signedIn: false });
+    await screen.findByLabelText('Cep telefonu');
+    expect(screen.getByText(/İşletmenizin bütün günü tek ekranda/)).toBeTruthy();
+    expect(document.body.textContent).not.toMatch(/salonunuz/i);
+  });
+
   it('geçersiz telefon alan hatası', async () => {
     renderApp('/giris', { signedIn: false });
     await userEvent.type(await screen.findByLabelText('Cep telefonu'), '0212 555 12 34');

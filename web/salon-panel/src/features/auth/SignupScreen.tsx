@@ -23,9 +23,6 @@ import { signupHandoff } from './handoff';
 import { privacyNoticeUrl, termsOfUseUrl } from '@/app/config';
 import { personNameMessages as ownerNameMessages } from '@/shared/person-name';
 
-// Dilim 14, K1: kayıt her işletme türüne açık.
-const sloganText = 'Takvim, müşteriler, personel ve kasa. İşletmenizin bütün günü tek ekranda.';
-
 const industryCodes = industries.map((i) => i.value) as [IndustryCode, ...IndustryCode[]];
 
 function schema(phoneVerified: boolean) {
@@ -121,7 +118,7 @@ export function SignupScreen() {
 
   if (challenge) {
     return (
-      <AuthLayout sloganText={sloganText}>
+      <AuthLayout>
         <CodeStep
           challenge={challenge}
           eyebrow="2 / 2 · Telefon doğrulama"
@@ -141,7 +138,7 @@ export function SignupScreen() {
 
   const errors = form.formState.errors;
   return (
-    <AuthLayout sloganText={sloganText}>
+    <AuthLayout>
       <form className={styles.fields} onSubmit={(event) => void submit(event)} noValidate>
         <div className={styles.header}>
           <p className={styles.eyebrow}>

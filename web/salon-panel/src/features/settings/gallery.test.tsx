@@ -23,6 +23,8 @@ describe('Galeri', () => {
     expect(within(card).getByText('0 / 10 fotoğraf')).toBeTruthy();
     expect(within(card).getByText('Henüz fotoğraf yok')).toBeTruthy();
     expect(within(card).queryByRole('list')).toBeNull();
+    // T-191 (7): galeri metinleri "işletme" der.
+    expect(card.textContent).not.toMatch(/salon/i);
   });
 
   it('seçilen fotoğraf 4:3 kırpılır ve sürümle yüklenir', async () => {
