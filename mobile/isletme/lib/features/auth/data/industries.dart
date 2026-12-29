@@ -9,5 +9,11 @@ const industryLabels = <IndustryCode, String>{
   IndustryCode.nail: 'Tırnak',
   IndustryCode.spa: 'Spa ve masaj',
   IndustryCode.dietitian: 'Diyetisyen',
+  IndustryCode.tattoo: 'Dövme ve piercing',
+  IndustryCode.petGrooming: 'Pet kuaförü',
+  IndustryCode.personalTraining: 'Kişisel antrenör',
+  IndustryCode.tutoring: 'Özel ders',
+  IndustryCode.photography: 'Fotoğraf stüdyosu',
+  IndustryCode.consulting: 'Danışmanlık ve koçluk',
   IndustryCode.other: 'Diğer',
 };

@@ -149,7 +149,7 @@ class _GalleryCardState extends ConsumerState<GalleryCard> {
           else
             const Loading(),
           Text(
-            'Salon kartında görünür. Basılı tutup sürükleyerek sıralayın. '
+            'İşletme kartında görünür. Basılı tutup sürükleyerek sıralayın. '
             'Dokununca taşı veya kaldır. En çok $galleryMaxPhotos fotoğraf.',
             style: OmvilaYazi.aciklama.copyWith(color: r.metinIkincil),
           ),
@@ -170,7 +170,7 @@ class _GalleryCardState extends ConsumerState<GalleryCard> {
           final photo = _PhotoTile(url: photos[i].url, side: side);
           return Semantics(
             button: true,
-            label: 'Salon fotoğrafı ${i + 1} / ${photos.length}',
+            label: 'İşletme fotoğrafı ${i + 1} / ${photos.length}',
             customSemanticsActions: {
               if (i > 0)
                 const CustomSemanticsAction(label: 'Sola taşı'): () =>
