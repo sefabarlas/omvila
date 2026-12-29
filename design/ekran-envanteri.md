@@ -476,6 +476,14 @@ Proje: `web/tanitim` · Klasör: `design/ekranlar/tanitim-sitesi/`
 | [RehberFiyatMobil](ekranlar/tanitim-sitesi/RehberFiyatMobil.png) | Rehber: Kuaför ve berber fiyat listesi (mobil) | — | — | ✓ |
 | [RehberGelmeyen](ekranlar/tanitim-sitesi/RehberGelmeyen.png) | Rehber: Randevuya gelmeyen müşteri (masaüstü) | — | — | ✓ |
 | [RehberGelmeyenMobil](ekranlar/tanitim-sitesi/RehberGelmeyenMobil.png) | Rehber: Randevuya gelmeyen müşteri (mobil) | — | — | ✓ |
+| [RehberKuaforAcmak](ekranlar/tanitim-sitesi/RehberKuaforAcmak.png) | Rehber: Kuaför ve berber salonu açmak (masaüstü) | — | — | ✓ |
+| [RehberKuaforAcmakMobil](ekranlar/tanitim-sitesi/RehberKuaforAcmakMobil.png) | Rehber: Kuaför ve berber salonu açmak (mobil) | — | — | ✓ |
+| [RehberGuzellikAcmak](ekranlar/tanitim-sitesi/RehberGuzellikAcmak.png) | Rehber: Güzellik salonu açmak (masaüstü) | — | — | ✓ |
+| [RehberGuzellikAcmakMobil](ekranlar/tanitim-sitesi/RehberGuzellikAcmakMobil.png) | Rehber: Güzellik salonu açmak (mobil) | — | — | ✓ |
+| [RehberPaketIptal](ekranlar/tanitim-sitesi/RehberPaketIptal.png) | Rehber: Paket iptali ve iade (masaüstü) | — | — | ✓ |
+| [RehberPaketIptalMobil](ekranlar/tanitim-sitesi/RehberPaketIptalMobil.png) | Rehber: Paket iptali ve iade (mobil) | — | — | ✓ |
+| [RehberIys](ekranlar/tanitim-sitesi/RehberIys.png) | Rehber: Kampanya mesajı ve İYS (masaüstü) | — | — | ✓ |
+| [RehberIysMobil](ekranlar/tanitim-sitesi/RehberIysMobil.png) | Rehber: Kampanya mesajı ve İYS (mobil) | — | — | ✓ |
 | [Yakinda](ekranlar/tanitim-sitesi/Yakinda.png) | Yakında yayında (masaüstü) | — | publicCreateLaunchNotification | ✓ |
 | [YakindaMobil](ekranlar/tanitim-sitesi/YakindaMobil.png) | Yakında yayında (mobil) | — | publicCreateLaunchNotification | ✓ |
 | [YakindaTamam](ekranlar/tanitim-sitesi/YakindaTamam.png) | Yakında yayında, kayıt alındı (masaüstü) | — | publicCreateLaunchNotification | ✓ |
