@@ -48,53 +48,106 @@ jobs:
             if [ "$files" = "*" ] || printf '%s\n' "$files" | grep -qE "$1"; then echo "$2=true"; else echo "$2=false"; fi >> "$GITHUB_OUTPUT"
           }
           common='^(contracts/|\.github/workflows/ci\.yml$)'
-          match "$common|^api/|^global\.json$" api
+          match "$common|^api/|^global\.json$|^scripts/api_test_parcasi\.py$" api
           match "$common|^web/|^packages/(api-client-ts|design-tokens|ui-web)/|^packages/omvila_ui/lib/theme/|^(package\.json|pnpm-lock\.yaml|pnpm-workspace\.yaml|turbo\.json|tsconfig\.base\.json|eslint\.config\.mjs|stylelint\.config\.mjs|prettier\.config\.mjs|\.prettierignore|\.nvmrc)$" web
           match "$common|^mobile/|^packages/(api-client-dart|omvila_ui|design-tokens)/|^(pubspec\.yaml|pubspec\.lock|analysis_options\.yaml|\.fvmrc)$" flutter
           cat "$GITHUB_OUTPUT"
 
-  api:
+  # Backend (docs/standartlar/test-stratejisi.md § CI'da backend testleri): çözüm bir kez derlenir, testler derlenmiş
+  # çıktıyla paralel parçalarda koşar, zorunlu denetim olan `api` işi sonuçları toplar.
+  api-derleme:
     needs: changes
+    if: needs.changes.outputs.api == 'true'
     runs-on: ubuntu-latest
-    env:
-      RUN: ${{ needs.changes.outputs.api }}
     steps:
       - uses: actions/checkout@v7
-      - name: Proje var mı
-        id: guard
-        run: |
-          if [ "$RUN" != "true" ]; then echo "Backend dosyaları değişmedi; atlandı."; echo "go=false" >> "$GITHUB_OUTPUT"
-          elif [ ! -f api/Omvila.slnx ]; then echo "api/Omvila.slnx henüz yok; atlandı."; echo "go=false" >> "$GITHUB_OUTPUT"
-          else echo "go=true" >> "$GITHUB_OUTPUT"; fi
-      # Test projelerinin çıktısı ~10 GB (SkiaSharp'ın bütün platform dosyaları), üstüne Testcontainers.
+      # Test projelerinin çıktısı ~10 GB (SkiaSharp'ın bütün platform dosyaları).
       - uses: ./.github/actions/disk-ac
-        if: steps.guard.outputs.go == 'true'
         with:
           paths: /usr/local/lib/android /opt/ghc /usr/local/.ghcup /usr/share/swift
+          yeterli-gb: '40'
       - uses: actions/setup-dotnet@v6
-        if: steps.guard.outputs.go == 'true'
         with:
           global-json-file: api/global.json
       # Komutlar api/ içinden: test platformu ayarı (Microsoft.Testing.Platform) api/global.json'da.
       - name: Derleme (uyarı = hata)
-        if: steps.guard.outputs.go == 'true'
         working-directory: api
         run: dotnet build Omvila.slnx -warnaserror
+      # Projelerin çıktısı büyük ölçüde aynı dosyalardır; uzun pencereli zstd ile 10 GB yerine ~50 MB taşınır.
+      - name: Test çıktısını paketle
+        working-directory: api
+        run: |
+          tar -cf - --exclude='runtimes/win*' --exclude='runtimes/osx*' tests/*Tests/bin/Debug \
+            | zstd -T0 --long=30 -3 -o "$RUNNER_TEMP/api-testler.tar.zst"
+          ls -lh "$RUNNER_TEMP/api-testler.tar.zst"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: api-testler
+          path: ${{ runner.temp }}/api-testler.tar.zst
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 3
+
+  api-bicim:
+    needs: changes
+    if: needs.changes.outputs.api == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: api/global.json
       - name: Biçim
-        if: steps.guard.outputs.go == 'true'
         working-directory: api
-        run: dotnet format Omvila.slnx --verify-no-changes --no-restore
-      - uses: ./.github/actions/docker-ayna
-        if: steps.guard.outputs.go == 'true'
-      # Alan, entegrasyon (Testcontainers; runner'da Docker var) ve mimari testler.
-      - name: Testler
-        if: steps.guard.outputs.go == 'true'
-        working-directory: api
-        run: dotnet test --solution Omvila.slnx --no-build
+        run: |
+          dotnet restore Omvila.slnx
+          dotnet format Omvila.slnx --verify-no-changes --no-restore
       # Belge üretimi çalışıyor mu. Sözleşmeyle karşılaştırma (oasdiff diff) D1 uçları tamamlanınca açılır.
       - name: OpenAPI dışa aktarımı
-        if: steps.guard.outputs.go == 'true'
         run: api/scripts/export-openapi.sh
+
+  # Alan, entegrasyon (Testcontainers; runner'da Docker var) ve mimari testler. Parça sayısını değiştirmek için yalnız
+  # `parca` listesi uzatılır veya kısaltılır: betik dağıtımı job-index / job-total'dan hesaplar.
+  api-test:
+    needs: api-derleme
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        parca: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: api/global.json
+      - uses: ./.github/actions/docker-ayna
+      - uses: actions/download-artifact@v8
+        with:
+          name: api-testler
+          path: ${{ runner.temp }}
+      - name: Test çıktısını aç
+        working-directory: api
+        run: zstd -d --long=30 -c "$RUNNER_TEMP/api-testler.tar.zst" | tar -xf -
+      - name: Testler
+        run: python3 scripts/api_test_parcasi.py --parca ${{ strategy.job-index }} --toplam ${{ strategy.job-total }} --surec 3
+
+  # Zorunlu denetim (main kural seti). Her zaman koşar: atlanan iş GitHub'da "geçti" sayılır, bu yüzden parçalardan
+  # biri düşer, iptal olur veya atlanırsa burada açıkça düşülür. Backend değişmediyse hemen geçer.
+  api:
+    needs: [changes, api-derleme, api-bicim, api-test]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Sonuçları topla
+        env:
+          CHANGES: ${{ needs.changes.result }}
+          RUN: ${{ needs.changes.outputs.api }}
+          SONUCLAR: ${{ needs.api-derleme.result }} ${{ needs.api-bicim.result }} ${{ needs.api-test.result }}
+        run: |
+          echo "changes: $CHANGES (api=$RUN); derleme, biçim, testler: $SONUCLAR"
+          if [ "$CHANGES" = "success" ] && [ "$RUN" = "false" ]; then echo "Backend dosyaları değişmedi; atlandı."; exit 0; fi
+          [ "$CHANGES" = "success" ] && [ "$RUN" = "true" ] && [ "$SONUCLAR" = "success success success" ]
 
   web:
     needs: changes

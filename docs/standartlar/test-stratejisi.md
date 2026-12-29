@@ -58,6 +58,12 @@ Satır kapsama hedef değil, **kural kapsaması** hedeftir:
 | `pnpm turbo test --filter=...[origin/main]` | Değişen web paketleri | < 2 dk |
 | `melos run test` | Flutter paketleri | < 3 dk |
 
+## CI'da backend testleri
+`Omvila.Api.IntegrationTests` tek veritabanını paylaşır ve sırayla koşar; süre neredeyse tamamen oradadır. CI (`ci.yml`) çözümü bir kez derler (`api-derleme`), testleri paralel parçalarda koşar (`api-test`), zorunlu `api` işi sonuçları toplar. Dağıtımı `scripts/api_test_parcasi.py` yapar: test listesini derlenmiş çıktıdan okur, yeni test sınıfı veya projesi kendiliğinden bir parçaya girer, koşmayan test parçayı düşürür. Parça sayısı `ci.yml`'deki `parca` listesidir. Yerelde aynı bölme (kökten, derlemeden sonra):
+```bash
+python3 scripts/api_test_parcasi.py --parca 0 --toplam 1 --surec 4
+```
+
 ## Ajan kuralları (özet)
 1. Önce testi yazın veya güncelleyin, sonra kodu. Hata düzeltmesi, hatayı yeniden üreten bir testle başlar.
 2. Var olan bir testi silmek veya beklentisini değiştirmek, iş kuralının değiştiğini gösteren bir belge değişikliği (veya kullanıcı onayı) gerektirir. PR açıklamasında belirtilir.
