@@ -19,7 +19,7 @@ export function awaitingTransfer(
   return { ...deposit, instructions: deposit.instructions };
 }
 
-/** Müşterinin bankasından gönderdiği ve salonun aldığını işaretlediği kapora ("Salonda ödenecek"ten düşülür). */
+/** Müşterinin bankasından gönderdiği ve salonun aldığını işaretlediği kapora ("Yerinde ödenecek"ten düşülür). */
 export function receivedDeposit(appointment: PublicAppointment): AppointmentDeposit | null {
   const status = appointment.deposit?.status;
   return status === 'Received' || status === 'Refunded' ? (appointment.deposit ?? null) : null;

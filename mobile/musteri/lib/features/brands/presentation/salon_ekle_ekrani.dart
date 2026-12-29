@@ -34,7 +34,9 @@ class SalonEkleEkrani extends ConsumerWidget {
       if (next case AsyncData(:final value)) {
         ref.invalidate(homeProvider);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('${value.name} salonlarınıza eklendi.')),
+          SnackBar(
+            content: Text('${value.name} İşletmelerim listesine eklendi.'),
+          ),
         );
         context.go(Routes.randevularim);
       }

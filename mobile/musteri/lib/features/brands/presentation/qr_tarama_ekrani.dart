@@ -82,9 +82,9 @@ class _QrTaramaEkraniState extends ConsumerState<QrTaramaEkrani> {
                         liveRegion: true,
                         child: Text(
                           _invalid
-                              ? 'Bu QR kod bir salon bağlantısı değil. '
-                                    'Salondaki OMVILA QR kartını okutun.'
-                              : 'Salondaki QR kartı çerçeveye getirin.',
+                              ? 'Bu QR kod bir işletme bağlantısı değil. '
+                                    'İşletmedeki OMVILA QR kartını okutun.'
+                              : 'İşletmedeki QR kartı çerçeveye getirin.',
                           style: OmvilaYazi.ikincil.copyWith(
                             color: _invalid ? r.hata : r.metin,
                           ),

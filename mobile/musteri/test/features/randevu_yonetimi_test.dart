@@ -158,7 +158,7 @@ void main() {
       expect(find.text('Randevunuz iptal edildi.'), findsOneWidget);
     });
 
-    testWidgets('iptal son süresi geçtiyse "Salonu ara"', (tester) async {
+    testWidgets('iptal son süresi geçtiyse "İşletmeyi ara"', (tester) async {
       final deps = await _pump(
         tester,
         const RandevuDetayEkrani(id: 'a1'),
@@ -169,7 +169,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('İptal için geç kaldınız'), findsOneWidget);
       expect(find.text('24 saat önceye kadar'), findsOneWidget);
-      await tester.tap(find.text('Salonu ara'));
+      await tester.tap(find.text('İşletmeyi ara'));
       await tester.pump();
       expect(deps.external.urls.single.scheme, 'tel');
     });
@@ -209,7 +209,10 @@ void main() {
         find.text('Kuaför Defne şu an online randevu almıyor.'),
         findsOneWidget,
       );
-      expect(find.text('Randevu için salonu arayabilirsiniz.'), findsOneWidget);
+      expect(
+        find.text('Randevu için işletmeyi arayabilirsiniz.'),
+        findsOneWidget,
+      );
       expect(find.text('Saat değişikliği için geç kaldınız'), findsNothing);
       expect(find.text('Randevuyu iptal et'), findsWidgets);
     });
@@ -292,7 +295,7 @@ void main() {
       expect(
         find.text(
           'Saat değişikliği randevudan 12 saat öncesine kadar yapılabilir. '
-          'Salon onaylı çalışıyorsa yeni saat onaya düşer.',
+          'İşletme onaylı çalışıyorsa yeni saat onaya düşer.',
         ),
         findsOneWidget,
       );
@@ -323,7 +326,7 @@ void main() {
         ..slotsError = const ApiProblem(status: 409, code: 'cutoff_passed');
       await _pump(tester, const ErteleEkrani(id: 'a1'), repo);
       expect(
-        find.text('Değişiklik süresi geçti. Salonu arayın.'),
+        find.text('Değişiklik süresi geçti. İşletmeyi arayın.'),
         findsOneWidget,
       );
     });
@@ -357,12 +360,12 @@ void main() {
       expect(find.text('IBAN kopyalandı.'), findsOneWidget);
     });
 
-    testWidgets('"Havaleyi yaptım" salona bildirir, başarı ekranı açılır', (
+    testWidgets('"Havaleyi yaptım" işletmeye bildirir, başarı ekranı açılır', (
       tester,
     ) async {
       final repo = FakeAppointmentsRepository(detail: awaiting());
       await _pump(tester, const HavaleEkrani(id: 'a1', yeni: true), repo);
-      await tester.tap(find.text('Havaleyi yaptım, salona bildir'));
+      await tester.tap(find.text('Havaleyi yaptım, işletmeye bildir'));
       await tester.pumpAndSettle();
       expect(repo.reported, ['a1']);
       expect(find.text('adres:/randevu/a1/tamam'), findsOneWidget);
@@ -377,7 +380,7 @@ void main() {
       expect(find.text('adres:/randevu/a1/tamam'), findsOneWidget);
     });
 
-    testWidgets('bildirilmişse "Salon onayı bekleniyor"', (tester) async {
+    testWidgets('bildirilmişse "İşletme onayı bekleniyor"', (tester) async {
       await _pump(
         tester,
         const HavaleEkrani(id: 'a1'),
@@ -389,14 +392,14 @@ void main() {
         ),
       );
       expect(find.text('SALON ONAYI BEKLENİYOR'), findsOneWidget);
-      expect(find.text('Havaleyi yaptım, salona bildir'), findsNothing);
+      expect(find.text('Havaleyi yaptım, işletmeye bildir'), findsNothing);
     });
 
     testWidgets('süre dolduysa mesaj', (tester) async {
       final repo = FakeAppointmentsRepository(detail: awaiting())
         ..actionError = const ApiProblem(status: 409, code: 'hold_expired');
       await _pump(tester, const HavaleEkrani(id: 'a1'), repo);
-      await tester.tap(find.text('Havaleyi yaptım, salona bildir'));
+      await tester.tap(find.text('Havaleyi yaptım, işletmeye bildir'));
       await tester.pump();
       expect(find.text('Bu saatin süresi doldu.'), findsOneWidget);
     });
@@ -435,7 +438,7 @@ void main() {
           status: DisplayStatus.depositPending,
           deposit: kapora(DepositStatus.customerReported),
         ),
-        'Havaleniz salona bildirildi',
+        'Havaleniz işletmeye bildirildi',
         'Kapora bekleniyor',
       ),
     ]) {
@@ -460,7 +463,7 @@ void main() {
         const BasariEkrani(id: 'a1'),
         FakeAppointmentsRepository(detail: detay()),
       );
-      expect(find.text('500\u00a0₺ salonda'), findsOneWidget);
+      expect(find.text('500\u00a0₺ yerinde'), findsOneWidget);
       await tester.tap(find.text('Takvime ekle'));
       await tester.tap(find.text('Yol tarifi'));
       await tester.tap(find.text('Paylaş'));
@@ -568,7 +571,7 @@ void main() {
       expect(find.text('Sizi bu randevuda ağırlayan kişi'), findsOneWidget);
       expect(
         find.text(
-          'Yorumunuz salonla paylaşılır. Adınız "Merve Y." olarak görünür.',
+          'Yorumunuz işletmeyle paylaşılır. Adınız "Merve Y." olarak görünür.',
         ),
         findsOneWidget,
       );

@@ -221,7 +221,7 @@ class _DegerlendirEkraniState extends ConsumerState<DegerlendirEkrani> {
             ikon: LucideIcons.badgeCheck,
             baslik: 'Bu randevuyu değerlendirdiniz',
             aciklama:
-                t.existingComment ?? 'Değerlendirmeniz salonla paylaşıldı.',
+                t.existingComment ?? 'Değerlendirmeniz işletmeyle paylaşıldı.',
           ),
         ] else ...[
           if (staff != null) ...[
@@ -296,8 +296,8 @@ class _DegerlendirEkraniState extends ConsumerState<DegerlendirEkrani> {
           const SizedBox(height: OmvilaBosluk.bosluk2),
           Text(
             name == null
-                ? 'Yorumunuz salonla paylaşılır.'
-                : 'Yorumunuz salonla paylaşılır. Adınız "$name" olarak '
+                ? 'Yorumunuz işletmeyle paylaşılır.'
+                : 'Yorumunuz işletmeyle paylaşılır. Adınız "$name" olarak '
                       'görünür.',
             style: OmvilaYazi.aciklama.copyWith(color: r.metinIkincil),
           ),

@@ -171,14 +171,14 @@ class _Detay extends ConsumerWidget {
                 false,
               ),
             if (depositText != null) ('Kapora', depositText, false),
-            ('Salonda ödenecek', formatMoney(a.amountDue.amountMinor), false),
+            ('Yerinde ödenecek', formatMoney(a.amountDue.amountMinor), false),
           ],
         ),
         if (deposit?.status == DepositStatus.received) ...[
           const SizedBox(height: OmvilaBosluk.bosluk2),
           Text(
-            "Kapora salonun IBAN'ına havale ile ödendi ve salon tarafından "
-            'onaylandı. İade koşullarını salon belirler.',
+            "Kapora işletmenin IBAN'ına havale ile ödendi ve işletme "
+            'tarafından onaylandı. İade koşullarını işletme belirler.',
             style: OmvilaYazi.aciklama.copyWith(color: r.metinIkincil),
           ),
         ],

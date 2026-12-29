@@ -39,7 +39,7 @@ public sealed class CustomerEmailTemplatesTests
     {
         var mail = CustomerEmailTemplates.Cancelled("ayse@ornek.com", Sample, depositReceived: true);
 
-        mail.TextBody.ShouldContain("Kapora iadesi için salon sizinle iletişime geçecek.");
+        mail.TextBody.ShouldContain("Kapora iadesi için işletme sizinle iletişime geçecek.");
         mail.TextBody.ShouldContain("Başka bir saat seç: https://omvila.com/kuafor-defne");
         mail.TextBody.ShouldNotContain("reddedildi");
     }

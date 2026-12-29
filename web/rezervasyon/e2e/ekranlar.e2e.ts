@@ -109,7 +109,7 @@ const screens: ScreenCase[] = [
       await expect(page.getByRole('heading', { name: 'Talebiniz alındı' })).toBeVisible();
     },
   },
-  // Dilim 4: Onay.png kapora kutusu, Havale.png, havale bildirildikten sonra "Salon onayı bekleniyor".
+  // Dilim 4: Onay.png kapora kutusu, Havale.png, havale bildirildikten sonra "İşletme onayı bekleniyor".
   { name: 'OnayKapora', api: { deposit: true }, reach: confirm },
   {
     name: 'Havale',
@@ -128,8 +128,8 @@ const screens: ScreenCase[] = [
     reach: async (page) => {
       await confirm(page);
       await page.getByRole('button', { name: 'Randevuyu oluştur' }).click();
-      await page.getByRole('button', { name: 'Havaleyi yaptım, salona bildir' }).click();
-      await expect(page.getByRole('heading', { name: 'Salon onayı bekleniyor' })).toBeVisible();
+      await page.getByRole('button', { name: 'Havaleyi yaptım, işletmeye bildir' }).click();
+      await expect(page.getByRole('heading', { name: 'İşletme onayı bekleniyor' })).toBeVisible();
     },
   },
   { name: 'Masaustu', desktop: true, reach: services },
@@ -218,7 +218,7 @@ const screens: ScreenCase[] = [
   {
     name: 'DurumOnlineKapali',
     slug: 'kuafor-defne-kapali',
-    reach: (page) => expect(page.getByRole('link', { name: 'Salonu ara' })).toBeVisible(),
+    reach: (page) => expect(page.getByRole('link', { name: 'İşletmeyi ara' })).toBeVisible(),
   },
   // Durumlar.png "Bağlantı yok": personel seçildikten sonra tarayıcı çevrimdışı; Saat adımının istekleri düşer ve
   // çevrimdışı deseni (LoadError: bilgi tonu, "İnternet bağlantısı yok.") görünür.

@@ -542,7 +542,7 @@ public sealed class MeAppointmentTests(PostgresFixture db) : IAsyncLifetime
         summary.To.ShouldBe("merve@example.com");
         summary.FromName.ShouldBeNull();
         summary.TextBody.ShouldContain("Yaklaşan randevular: 2 randevu iptal edildi");
-        summary.TextBody.ShouldContain("Salonlardaki kartlarınız: 2 salonda anonimleştirildi");
+        summary.TextBody.ShouldContain("İşletmelerdeki kartlarınız: 2 işletmede anonimleştirildi");
 
         (await _api.GetAsync("/api/v1/me/profile", merve)).Status.ShouldBe(401);
         (await _api.SendAsync(HttpMethod.Post, "/api/v1/me/auth/refresh", new { refreshToken = signedIn.GetProperty("refreshToken").GetString() })).Status.ShouldBe(401);

@@ -100,7 +100,7 @@ Future<T?> _sheet<T>(BuildContext context, Widget child) =>
       builder: (_) => child,
     );
 
-/// Son süre geçti (ErteleKapali): "Salonu ara" veya "Kapat".
+/// Son süre geçti (ErteleKapali): "İşletmeyi ara" veya "Kapat".
 Future<void> gecKaldinizGoster(
   BuildContext context,
   MeAppointment a, {
@@ -149,7 +149,7 @@ class GecKaldinizSayfasi extends ConsumerWidget {
           ? '${a.brand.name} şu an online randevu almıyor.'
           : 'Saat değişikliği için geç kaldınız',
       aciklama: closed
-          ? 'Randevu için salonu arayabilirsiniz.'
+          ? 'Randevu için işletmeyi arayabilirsiniz.'
           : [
               if (limit != null) _kabulMetni(a.brand.name, limit, iptal: iptal),
               if (left >= 1)
@@ -206,7 +206,7 @@ class GecKaldinizSayfasi extends ConsumerWidget {
         const SizedBox(height: OmvilaBosluk.bosluk5),
         if (phone != null)
           OmvilaButon(
-            etiket: 'Salonu ara',
+            etiket: 'İşletmeyi ara',
             ikon: LucideIcons.phone,
             boyut: OmvilaButonBoyutu.lg,
             tamGenislik: true,
@@ -294,7 +294,7 @@ class _IptalSayfasiState extends ConsumerState<IptalSayfasi> {
           BilgiKutusu(
             metin:
                 '${formatMoney(deposit.required_.amountMinor)} kaporanın '
-                'iadesi salonun iade koşullarına bağlıdır. Salon sizinle '
+                'iadesi işletmenin iade koşullarına bağlıdır. İşletme sizinle '
                 'iletişime geçecek.',
             ikon: null,
             zemin: r.uyariZemin,

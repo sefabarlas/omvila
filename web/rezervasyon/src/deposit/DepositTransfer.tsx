@@ -53,7 +53,7 @@ interface DepositTransferProps {
 
 /**
  * Havale (Havale.png, KK3–KK4): kapora tutarı ve geri sayım, kopyalanabilir alıcı / IBAN / açıklama kodu / tutar,
- * "Havaleyi yaptım, salona bildir". Bildirimden sonra "Salon onayı bekleniyor" (S-03); "onaylandı" yazılmaz, onay
+ * "Havaleyi yaptım, işletmeye bildir". Bildirimden sonra "İşletme onayı bekleniyor" (S-03); "onaylandı" yazılmaz, onay
  * salonun "Kapora geldi" işaretidir. IBAN boşluklu gösterilir, boşluksuz kopyalanır. OMVILA para almaz.
  */
 export function DepositTransfer({
@@ -139,11 +139,11 @@ export function DepositTransfer({
           </span>
           <div className={styles.reportedBody}>
             <h2 id="salon-onayi" className={styles.reportedTitle}>
-              Salon onayı bekleniyor
+              İşletme onayı bekleniyor
             </h2>
             <p>
-              Havalenizi salona bildirdik. Salon kaporayı hesabında görünce randevunuzu onaylar ve
-              size {arrives} gelir.
+              Havalenizi işletmeye bildirdik. İşletme kaporayı hesabında görünce randevunuzu onaylar
+              ve size {arrives} gelir.
             </p>
           </div>
         </section>
@@ -152,7 +152,7 @@ export function DepositTransfer({
       <div className={styles.intro}>
         <Heading className={styles.title}>Kaporayı havale ile gönderin</Heading>
         <p className={styles.lead}>
-          Kendi bankanızdan aşağıdaki hesaba gönderin. Açıklamaya kodu yazmayı unutmayın; salon
+          Kendi bankanızdan aşağıdaki hesaba gönderin. Açıklamaya kodu yazmayı unutmayın; işletme
           havalenizi bu kodla eşleştirir.
         </p>
       </div>
@@ -177,7 +177,7 @@ export function DepositTransfer({
       <div className={styles.info}>
         <Info size={20} aria-hidden="true" className={styles.infoIcon} />
         <p>
-          Salon havaleyi görünce onaylar, size {arrives} gelir. Kapora {dueTime} kadar gelmezse
+          İşletme havaleyi görünce onaylar, size {arrives} gelir. Kapora {dueTime} kadar gelmezse
           randevu otomatik iptal olur ve saat başkasına açılır.
         </p>
       </div>
@@ -202,7 +202,7 @@ export function DepositTransfer({
                 void report();
               }}
             >
-              Havaleyi yaptım, salona bildir
+              Havaleyi yaptım, işletmeye bildir
             </BookingButton>
           }
           note={`Bu bilgiler ${alsoViaChannels(channels)} gönderildi.`}

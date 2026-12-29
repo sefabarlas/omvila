@@ -371,7 +371,7 @@ class _OnayEkraniState extends ConsumerState<OnayEkrani> {
         ],
         const SizedBox(height: OmvilaBosluk.bosluk4),
         Text(
-          'Salona not (isteğe bağlı)',
+          'İşletmeye not (isteğe bağlı)',
           style: OmvilaYazi.etiket.copyWith(color: r.metin),
         ),
         const SizedBox(height: OmvilaBosluk.bosluk2),
@@ -543,7 +543,7 @@ class _Ozet extends StatelessWidget {
         ('Kapora (havale ile)', formatMoney(-summary.depositMinor), false),
       if (!summary.pricesHidden)
         (
-          'Salonda ödenecek',
+          'Yerinde ödenecek',
           formatPrice(
             summary.totalMinor - summary.depositMinor,
             display: summary.startingFrom
@@ -644,10 +644,10 @@ class _KaporaKutusu extends StatelessWidget {
               'Bu randevu $amount kapora ile kesinleşir. Randevuyu '
               // Ada iyelik eki (tasarım YROnay: "Kuaför Defne'nin"); ek
               // çıkarılamayan adda (sayı, kısaltma) "… salonunun".
-              'oluşturunca ${withGenitive(salon) ?? '$salon salonunun'} '
+              'oluşturunca ${withGenitive(salon) ?? '$salon işletmesinin'} '
               'IBAN bilgisini göstereceğiz; havaleyi belirtilen süre içinde '
               'yapmanız gerekir. Kapora '
-              'salondaki tutardan düşülür. Kesin tutar randevu oluşunca '
+              'yerinde ödenecek tutardan düşülür. Kesin tutar randevu oluşunca '
               'gösterilir.',
               style: OmvilaYazi.ikincil.copyWith(color: r.metin),
             ),

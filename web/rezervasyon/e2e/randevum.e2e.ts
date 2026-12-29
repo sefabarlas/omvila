@@ -61,7 +61,7 @@ const screens: ScreenCase[] = [
     },
     ready: async (page) => {
       await expect(page.getByText('Randevunuz · Onay bekliyor')).toBeVisible();
-      await expect(page.getByRole('heading', { name: 'Salon onayı bekleniyor' })).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'İşletme onayı bekleniyor' })).toBeVisible();
     },
   },
   {
@@ -117,7 +117,7 @@ const screens: ScreenCase[] = [
     appointment: linkDepositFixture('Received'),
     ready: async (page) => {
       await expect(
-        page.getByText(/kaporanın iadesi salonun iade koşullarına bağlıdır/),
+        page.getByText(/kaporanın iadesi işletmenin iade koşullarına bağlıdır/),
       ).toBeVisible();
     },
   },
@@ -219,10 +219,10 @@ test.describe('Kritik akış 6: SMS bağlantısından iptal ve saat değiştirme
 
     await expect(page.getByRole('heading', { name: 'Plan değişti mi?' })).toBeVisible();
     await expect(
-      page.getByText('Online randevu kapalı. Yeni saat için salonu arayın.'),
+      page.getByText('Online randevu kapalı. Yeni saat için işletmeyi arayın.'),
     ).toBeVisible();
     await expect(page.getByRole('button', { name: 'Saati değiştir' })).toHaveCount(0);
-    await expect(page.getByRole('link', { name: 'Salonu ara' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'İşletmeyi ara' })).toBeVisible();
 
     await page.getByRole('button', { name: 'Randevuyu iptal et' }).click();
     const dialog = page.getByRole('dialog', { name: 'Randevu iptal edilsin mi?' });
@@ -232,7 +232,7 @@ test.describe('Kritik akış 6: SMS bağlantısından iptal ve saat değiştirme
     expect(calls.cancel).toHaveLength(1);
   });
 
-  test('son süre geçtiyse saat değiştirme ve iptal yerine "Salonu ara"', async ({ page }) => {
+  test('son süre geçtiyse saat değiştirme ve iptal yerine "İşletmeyi ara"', async ({ page }) => {
     await appointmentApi(page, {
       canCancel: false,
       canReschedule: false,
@@ -248,10 +248,10 @@ test.describe('Kritik akış 6: SMS bağlantısından iptal ve saat değiştirme
     await expect(page.getByRole('button', { name: 'Randevuyu iptal et' })).toHaveCount(0);
     await expect(
       page.getByText(
-        'Online değişiklik süresi geçti. Saati değiştirmek veya iptal etmek için salonu arayın.',
+        'Online değişiklik süresi geçti. Saati değiştirmek veya iptal etmek için işletmeyi arayın.',
       ),
     ).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Salonu ara' })).toHaveAttribute(
+    await expect(page.getByRole('link', { name: 'İşletmeyi ara' })).toHaveAttribute(
       'href',
       'tel:+905321234567',
     );

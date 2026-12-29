@@ -27,8 +27,8 @@ import 'package:omvila_ui/omvila_ui.dart';
     DisplayStatus.depositPending
         when deposit == DepositStatus.customerReported =>
       (
-        'Havaleniz salona bildirildi',
-        'Salon onayı bekleniyor. Salon havaleyi görünce onaylar, size '
+        'Havaleniz işletmeye bildirildi',
+        'İşletme onayı bekleniyor. İşletme havaleyi görünce onaylar, size '
             '${mesajAdi(kanallar)} gelir.',
       ),
     DisplayStatus.depositPending => (
@@ -36,7 +36,7 @@ import 'package:omvila_ui/omvila_ui.dart';
       'Randevunuz kapora gelince kesinleşir. Havale bilgileri randevu '
           'detayında.',
     ),
-    _ => ('Talebiniz alındı', 'Salon onaylayınca size haber vereceğiz.'),
+    _ => ('Talebiniz alındı', 'İşletme onaylayınca size haber vereceğiz.'),
   };
 }
 
@@ -173,7 +173,7 @@ class _Govde extends ConsumerWidget {
           sure: formatDuration(sureDakika(a.startUtc, a.endUtc)),
           durum: status,
           tutar: a.amountDue.amountMinor > 0
-              ? '${formatMoney(a.amountDue.amountMinor)} salonda'
+              ? '${formatMoney(a.amountDue.amountMinor)} yerinde'
               : null,
           eylemler: [
             if (a.canCancel && isActive(a))

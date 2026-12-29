@@ -19,7 +19,7 @@ final FutureProvider<List<MeBrand>> brandsProvider =
       (ref) => ref.watch(brandsRepositoryProvider).list(),
     );
 
-/// Randevu alma akışının başlangıcı "Hangi salon?" (YRSalon, YRSalonBos).
+/// Randevu alma akışının başlangıcı "Hangi işletme?" (YRSalon, YRSalonBos).
 /// Salon seçilince (birden çok şubede önce şube) hizmet adımı açılır.
 class SalonSecimiEkrani extends ConsumerWidget {
   /// Ekran.
@@ -57,31 +57,31 @@ class SalonSecimiEkrani extends ConsumerWidget {
             Semantics(
               header: true,
               child: Text(
-                'Hangi salon?',
+                'Hangi işletme?',
                 style: OmvilaYazi.buyukBaslik.copyWith(color: r.metin),
               ),
             ),
             if (value.isEmpty) ...[
               const SizedBox(height: OmvilaBosluk.bosluk4),
               IlkSalonKarti(
-                baslik: 'Henüz bir salonunuz yok',
+                baslik: 'Henüz bir işletme yok',
                 aciklama:
-                    'Randevu almak için salonunuzun bağlantısını açın ya da '
-                    'salondaki QR kodu okutun. Randevu aldığınız salonlar '
+                    'Randevu almak için işletmenin bağlantısını açın ya da '
+                    'işletmedeki QR kodu okutun. Randevu aldığınız işletmeler '
                     'burada listelenir.',
                 onQr: () => SalonEkleme.qrIle(context, ref),
                 onPaste: () => SalonEkleme.panodan(context, ref),
               ),
               const SizedBox(height: OmvilaBosluk.bosluk4),
               Text(
-                "OMVILA'da salon araması yoktur. Salonunuz OMVILA "
+                "OMVILA'da işletme araması yoktur. Gittiğiniz işletme OMVILA "
                 'kullanıyorsa bağlantısını ondan isteyebilirsiniz.',
                 textAlign: TextAlign.center,
                 style: OmvilaYazi.aciklama.copyWith(color: r.metinIkincil),
               ),
             ] else ...[
               Text(
-                'Daha önce randevu aldığınız salonlar.',
+                'Daha önce randevu aldığınız işletmeler.',
                 style: OmvilaYazi.govde.copyWith(color: r.metinIkincil),
               ),
               const SizedBox(height: OmvilaBosluk.bosluk4),
@@ -104,9 +104,9 @@ class SalonSecimiEkrani extends ConsumerWidget {
                       const SizedBox(width: OmvilaBosluk.bosluk3),
                       Expanded(
                         child: Text(
-                          'Yeni bir salonda randevu için salonun paylaştığı '
-                          'bağlantıyı açın. Randevunuz buraya kendiliğinden '
-                          'eklenir.',
+                          'Yeni bir işletmede randevu için '
+                          'işletmenin paylaştığı bağlantıyı açın. Randevunuz '
+                          'buraya kendiliğinden eklenir.',
                           style: OmvilaYazi.ikincil.copyWith(
                             color: r.metinIkincil,
                           ),
@@ -264,7 +264,7 @@ class _SalonSatiri extends ConsumerWidget {
                     ),
                     if (!brand.bookingEnabled)
                       Text(
-                        'Online randevu kapalı · Salonu arayın',
+                        'Online randevu kapalı · İşletmeyi arayın',
                         style: OmvilaYazi.aciklama.copyWith(color: r.uyari),
                       ),
                     if (package != null) ...[

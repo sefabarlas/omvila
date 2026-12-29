@@ -15,7 +15,7 @@ export function LinkMissing({ title }: LinkMissingProps) {
     <StatePage
       icon={<Link2 size={24} />}
       title={title}
-      description="Bağlantı hatalı ya da artık geçerli değil. Güncel bağlantıyı salondan isteyebilirsiniz."
+      description="Bağlantı hatalı ya da artık geçerli değil. Güncel bağlantıyı işletmeden isteyebilirsiniz."
     />
   );
 }

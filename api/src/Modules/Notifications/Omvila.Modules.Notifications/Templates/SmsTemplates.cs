@@ -21,7 +21,7 @@ internal static partial class SmsTemplates
     /// <summary>Kalemlerde personel yoksa onay metni personel parantezi olmadan.</summary>
     public const string WithoutStaffVariant = "without_staff";
 
-    /// <summary>Salon iptalinde kapora alınmışsa " Kapora iadesi için salon sizinle iletişime geçecek." eki (bildirimler.md).</summary>
+    /// <summary>Salon iptalinde kapora alınmışsa " Kapora iadesi için işletme sizinle iletişime geçecek." eki (bildirimler.md).</summary>
     public const string DepositReceivedVariant = "deposit_received";
 
     // Kırpılan değişken en az bu kadar karakter kalır (okunabilirlik).
@@ -46,7 +46,7 @@ internal static partial class SmsTemplates
     // Salon iptalinde kapora cümlesi bağlantıdan önemlidir: salon adı en kısaya kırpıldığı hâlde uzun rezervasyon bağlantısıyla
     // (slug 60 karaktere kadar) 150'yi aşarsa bağlantısız metin gider (T-83).
     private static readonly Template CancelledWithDepositShort = new(
-        "{salon}, {tarih} {saat} randevunuzu iptal etti. Kapora iadesi için salon sizinle iletişime geçecek.", SalonOnly);
+        "{salon}, {tarih} {saat} randevunuzu iptal etti. Kapora iadesi için işletme sizinle iletişime geçecek.", SalonOnly);
 
     // Kapora metni (V2): IBAN boşluksuz yazılır; aşımda salon adı 30 karaktere, sonra alıcı adı, en son salon adı kırpılır.
     // IBAN, tutar, süre ve açıklama kodu kırpılmaz (dilim-04 kabul kriteri 3).
@@ -63,7 +63,7 @@ internal static partial class SmsTemplates
             "{salon}: {tarih} {saat} {hizmet} randevunuz onaylandı. Değişiklik/iptal: {bağlantı}",
             [new("salon", SalonNameLength), new("hizmet", MinTrimmedLength), new("salon", MinTrimmedLength)]),
         [Key(NotificationEvents.AppointmentRequested, null)] = new(
-            "{salon}: Talebiniz alındı. {tarih} {saat} için salon onaylayınca haber vereceğiz. {bağlantı}", SalonOnly),
+            "{salon}: Talebiniz alındı. {tarih} {saat} için işletme onaylayınca haber vereceğiz. {bağlantı}", SalonOnly),
 
         // Katalogdaki "Görüşmek üzere!" ses tonu kuralıyla (ünlem yok) "Görüşmek üzere." yazılır (T-65).
         [Key(NotificationEvents.AppointmentApproved, null)] = new(
@@ -82,18 +82,19 @@ internal static partial class SmsTemplates
         [Key(NotificationEvents.AppointmentCancelledBySalon, null)] = new(
             "{salon}, {tarih} {saat} randevunuzu iptal etti. {rezervasyon bağlantısı}", SalonOnly),
         [Key(NotificationEvents.AppointmentCancelledBySalon, DepositReceivedVariant)] = new(
-            "{salon}, {tarih} {saat} randevunuzu iptal etti. Kapora iadesi için salon sizinle iletişime geçecek. {rezervasyon bağlantısı}",
+            "{salon}, {tarih} {saat} randevunuzu iptal etti. Kapora iadesi için işletme sizinle iletişime geçecek. {rezervasyon bağlantısı}",
             SalonOnly,
             CancelledWithDepositShort),
         [Key(NotificationEvents.DepositAwaiting, null)] = new(
             "{salon}: {tarih} {saat} için {tutar} TL kaporayı {süre} içinde gönderin. IBAN {iban}, {alıcı}, açıklama {kod}", DepositTrims),
         [Key(NotificationEvents.DepositReceived, null)] = new(
             "{salon}: {tutar} TL kaporanız alındı, {tarih} {saat} randevunuz kesinleşti. {bağlantı}", SalonOnly),
+        // "salonu" bilerek duruyor: "işletmeyi" ile metin 150 birimi aşar ve işletme adı kırpılır; cümle ürün kararı bekler (T-191 (5)).
         [Key(NotificationEvents.DepositNotReceived, null)] = new(
-            "{salon}: {tutar} TL kapora {süre} içinde gelmediği için {tarih} {saat} randevunuz iptal edildi. Havale yaptıysanız salonu arayın.",
+            "{salon}: {tutar} TL kapora {süre} içinde gelmediği için {tarih} {saat} randevunuz iptal edildi. Havale yaptıysanız bizi arayın.",
             SalonOnly),
-        // Tasarımdaki "Lütfen salona yakın olun." ses tonu kuralıyla (lütfen yok) "Salona yakın olun." yazılır (bildirimler.md ¹, S-17).
-        [Key(NotificationEvents.WalkInAlmostTurn, null)] = new("{salon}: Sıranız yaklaştı, önünüzde 1 kişi var. Salona yakın olun.", SalonOnly),
+        // Tasarımdaki "Lütfen işletmeye yakın olun." ses tonu kuralıyla (lütfen yok) "İşletmeye yakın olun." yazılır (bildirimler.md ¹, S-17).
+        [Key(NotificationEvents.WalkInAlmostTurn, null)] = new("{salon}: Sıranız yaklaştı, önünüzde 1 kişi var. İşletmeye yakın olun.", SalonOnly),
         // Katalogdaki "15 dk" WaitlistOfferHoldMinutes'tan gelir (sabit yazılmaz).
         [Key(NotificationEvents.WaitlistOffer, null)] = new(
             "{salon}: Beklediğiniz {tarih} {saat} boşaldı. {dakika} dk içinde onaylarsanız sizin: {b bağlantısı}", SalonOnly),

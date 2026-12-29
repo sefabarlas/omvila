@@ -68,7 +68,7 @@ abstract interface class AppointmentsRepository {
     DateTime startUtc,
   );
 
-  /// "Havaleyi yaptım, salona bildir".
+  /// "Havaleyi yaptım, işletmeye bildir".
   Future<MeAppointment> reportDeposit(String id);
 
   /// Değerlendirme hedefi; [appointmentId] veya [accessCode].

@@ -124,8 +124,8 @@ class _IzinlerEkraniState extends ConsumerState<IzinlerEkrani> {
       baslik: 'İzinlerim',
       aciklama: choosable
           ? 'Randevu mesajlarının nereden geleceğini ve kampanya '
-                'mesajlarını her salon için ayrı ayrı seçebilirsiniz.'
-          : 'Kampanya mesajlarını her salon için ayrı ayrı açıp '
+                'mesajlarını her işletme için ayrı ayrı seçebilirsiniz.'
+          : 'Kampanya mesajlarını her işletme için ayrı ayrı açıp '
                 'kapatabilirsiniz.',
       onRefresh: () => ref.refresh(consentsProvider.future),
       children: [
@@ -168,7 +168,7 @@ class _IzinlerEkraniState extends ConsumerState<IzinlerEkrani> {
         ...switch (consents) {
           AsyncData(:final value) when value.isEmpty => [
             Text(
-              'Salon eklediğinizde kampanya izinleri burada görünür.',
+              'İşletme eklediğinizde kampanya izinleri burada görünür.',
               style: OmvilaYazi.ikincil.copyWith(color: r.metinIkincil),
             ),
           ],

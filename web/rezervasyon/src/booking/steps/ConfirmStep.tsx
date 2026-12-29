@@ -199,8 +199,8 @@ export function ConfirmStep({
           </p>
           <p>
             Bu randevu {formatMoney(depositHint)} kapora ile kesinleşir. Randevuyu oluşturunca
-            salonun IBAN bilgisini göstereceğiz; havaleyi belirtilen süre içinde yapmanız gerekir.
-            Kapora salondaki tutardan düşülür.
+            işletmenin IBAN bilgisini göstereceğiz; havaleyi belirtilen süre içinde yapmanız
+            gerekir. Kapora yerinde ödenecek tutardan düşülür.
           </p>
         </section>
       ) : null}
@@ -253,7 +253,7 @@ export function ConfirmStep({
       <p className={[styles.note, styles.center].join(' ')}>
         {depositHint
           ? 'Ödeme sayfadan alınmaz; havaleyi kendi bankanızdan yaparsınız.'
-          : 'Ödeme sayfadan alınmaz; ücreti salonda ödersiniz.'}
+          : 'Ödeme sayfadan alınmaz; ücreti yerinde ödersiniz.'}
       </p>
     </div>
   );
