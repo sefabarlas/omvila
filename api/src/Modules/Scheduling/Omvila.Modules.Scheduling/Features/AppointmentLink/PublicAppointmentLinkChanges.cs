@@ -188,7 +188,8 @@ internal sealed class PublicAppointmentLinkChanges(
 
         var staffIds = items.Where(i => i.StaffId is not null).Select(i => i.StaffId!.Value).Distinct().ToList();
         var snapshot = await loader.LoadAsync(
-            appointment.BrandId, appointment.BranchId, date, date, [.. items.Select(i => i.ServiceId).Distinct()], staffIds.Count == items.Count ? staffIds : null, ct);
+            appointment.BrandId, appointment.BranchId, date, date, [.. items.Select(i => i.ServiceId).Distinct()], staffIds.Count == items.Count ? staffIds : null, ct,
+            allowInactiveServices: true);
         if (snapshot is null)
         {
             return Error.NotFound();

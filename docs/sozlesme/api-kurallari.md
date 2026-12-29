@@ -93,6 +93,7 @@ RFC 9457 `application/problem+json`:
 | 409 | `gift_voucher_unavailable` | Hediye çeki kullanılamıyor (başka markanın, Active değil, son günü geçmiş, bakiye yetmiyor veya aynı çek iki kez; C4) | "Bu hediye çeki kullanılamıyor" + `meta.giftVoucherId` |
 | 409 | `product_unavailable` | Ürün satışta değil (arşivde; C3) | "Bu ürün satışta değil" + `meta.productId` |
 | 409 | `loyalty_reward_unavailable` | Sadakat hediye hakkı kullanılamıyor (başka müşterinin, kullanılmış veya süresi geçmiş, hizmet uyuşmuyor, kalem paketten düşülüyor veya kural kapalı; C6) | "Bu hediye hakkı kullanılamıyor" + `meta.loyaltyRewardId` |
+| 409 | `service_in_use` | Hizmet satıştaki pakette, kalan paket seanslarında veya sadakat kartı hediyesinde kullanılıyor; pasifleştirilemez (B8) | "{ad} kullanımda" penceresi: `meta.packageNames`, `meta.remainingSessions`, `meta.customerCount`, `meta.isLoyaltyReward`, `meta.unusedRewardCount` |
 | 409 | `cash_day_already_closed` | Kapatılmış kasa günü yeniden kapatılmak istendi | "Bu gün zaten kapatıldı" · yenile |
 | 409 | `outside_working_hours` | Panelde çalışma saati dışı (onaysız) | Uyarı + "Yine de ekle" |
 | 409 | `staff_on_time_off` | Personel izinli (onaysız) | Uyarı |

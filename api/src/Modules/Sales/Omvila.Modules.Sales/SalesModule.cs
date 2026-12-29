@@ -51,8 +51,7 @@ public static class SalesModule
         services.AddScoped<CustomerPaymentReader>();
         // D5 müşteri uygulaması Paketlerim ve Ödemelerim (T-104).
         services.AddScoped<Features.Me.MeWalletReader>();
-        services.AddScoped<ICommissionQueries, CommissionQueries>();
-        services.AddScoped<MyCommissionSummaryReader>();
+        AddQueries(services);
         // Dilim 6 raporlar (T-120): hak edilen gelir, tahsilat, prim raporu; net tahsilat Genel bakış ve gün sonu özeti için.
         services.AddScoped<ICollectionQueries, CollectionLedger>();
         // Platform paneli "Kullandığı özellikler" (T-185).
@@ -80,6 +79,14 @@ public static class SalesModule
         // Demo verisi --reset (T-74): markanın tahsilat, paket ve prim kayıtları.
         services.AddBrandDataEraser<SalesDbContext>();
         return services;
+    }
+
+    /// <summary>Diğer modüllerin sorduğu okumalar: prim ve hizmetin paket ile sadakat kartındaki kullanımı (pasifleştirme denetimi, B8).</summary>
+    private static void AddQueries(IServiceCollection services)
+    {
+        services.AddScoped<ICommissionQueries, CommissionQueries>();
+        services.AddScoped<MyCommissionSummaryReader>();
+        services.AddScoped<IServiceUsageQueries, ServiceUsageQueries>();
     }
 
     /// <summary>Hediye çeki (C4, dilim-09): satış, liste, kullanım, süre dolumu, birleştirme ve KVKK.</summary>

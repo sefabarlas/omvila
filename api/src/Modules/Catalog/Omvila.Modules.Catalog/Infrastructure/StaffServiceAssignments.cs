@@ -11,7 +11,7 @@ internal sealed class StaffServiceAssignments(CatalogDbContext db, IIdGenerator 
     {
         var rows = await (from x in db.ServiceStaff.AsNoTracking()
                           join s in db.Services.AsNoTracking() on x.ServiceId equals s.Id
-                          where x.BrandId == brandId && x.StaffId == staffId && x.IsActive
+                          where x.BrandId == brandId && x.StaffId == staffId && x.IsActive && s.IsActive
                           orderby s.SortOrder, s.Name
                           select new { x, s.CurrencyCode }).ToListAsync(ct);
         return [.. rows.Select(r => new StaffServiceAssignment(
@@ -77,9 +77,20 @@ internal sealed class StaffServiceAssignments(CatalogDbContext db, IIdGenerator 
             return Error.Validation(errors);
         }
 
+        await ReplaceAsync(brandId, staffId, assignments, serviceIds, ct);
+        return Result.Success();
+    }
+
+    private async Task ReplaceAsync(
+        Guid brandId, Guid staffId, IReadOnlyList<StaffServiceAssignment> assignments, List<Guid> serviceIds, CancellationToken ct)
+    {
         var wanted = assignments.ToDictionary(a => a.ServiceId);
-        await db.ServiceStaff.Where(x => x.BrandId == brandId && x.StaffId == staffId && !serviceIds.Contains(x.ServiceId)).ExecuteDeleteAsync(ct);
-        var existing = await db.ServiceStaff.Where(x => x.BrandId == brandId && x.StaffId == staffId).ToListAsync(ct);
+        // Pasif hizmet formda görünmez; bağı ve ayarları korunur, etkinleştirilince geri gelir (B8).
+        await db.ServiceStaff
+            .Where(x => x.BrandId == brandId && x.StaffId == staffId && !serviceIds.Contains(x.ServiceId)
+                        && db.Services.Any(s => s.Id == x.ServiceId && s.IsActive))
+            .ExecuteDeleteAsync(ct);
+        var existing = await db.ServiceStaff.Where(x => x.BrandId == brandId && x.StaffId == staffId && serviceIds.Contains(x.ServiceId)).ToListAsync(ct);
         foreach (var row in existing)
         {
             var a = wanted[row.ServiceId];
@@ -94,6 +105,5 @@ internal sealed class StaffServiceAssignments(CatalogDbContext db, IIdGenerator 
         }
 
         await db.SaveChangesAsync(ct);
-        return Result.Success();
     }
 }

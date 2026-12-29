@@ -1197,7 +1197,13 @@ paths:
       tags: [manage-catalog]
       operationId: manageUpdateService
       summary: Hizmeti güncelle
-      description: Fiyat değişikliği var olan randevuları etkilemez (fiyat randevuya kopyalanmıştır).
+      description: |
+        Fiyat değişikliği var olan randevuları etkilemez (fiyat randevuya kopyalanmıştır).
+        `isActive: false` hizmeti pasifleştirir (B8): yeni randevuda ve rezervasyon sayfasında görünmez, var olan randevular yerinde
+        kalır ve saatleri değiştirilebilir. Hizmet satıştaki bir pakette, müşterilerin kalan seanslarında veya açık sadakat kartının
+        hediyesinde kullanılıyorsa 409 `service_in_use`; `meta`: `packageNames` (satıştaki paketler), `remainingSessions` ve
+        `customerCount` (kalan seanslar), `isLoyaltyReward` (hediye hizmet), `unusedRewardCount` (kullanılmamış hediye hakları).
+        `isActive: true` yeniden etkinleştirir; aynı adlı etkin hizmet varsa 400 `name: already_exists`.
       security: [ { manageBearer: [] } ]
       parameters:
         - $ref: '#/components/parameters/IfMatch'
@@ -9655,6 +9661,7 @@ components:
         - payment_total_mismatch
         - package_session_unavailable
         - loyalty_reward_unavailable
+        - service_in_use
         - gift_voucher_unavailable
         - product_unavailable
         - cash_day_already_closed

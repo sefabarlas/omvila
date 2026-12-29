@@ -12,6 +12,7 @@ using Omvila.Infrastructure.Security;
 using Omvila.Modules.Catalog.Domain;
 using Omvila.Modules.Catalog.Infrastructure;
 using Omvila.Modules.Identity.Contracts;
+using Omvila.Modules.Sales.Contracts;
 using Omvila.Modules.Tenancy.Contracts;
 using Omvila.SharedKernel;
 
@@ -108,7 +109,7 @@ internal static class ServiceEndpoints
 
     private static async Task<IResult> UpdateAsync(
         Guid serviceId, ServiceWriteRequest body, HttpContext http, ITenantContext tenant, CatalogDbContext db, ITenantQueries tenants,
-        IBrandBankAccounts bankAccounts, IIdGenerator ids, CancellationToken ct)
+        IBrandBankAccounts bankAccounts, IServiceUsageQueries usages, IIdGenerator ids, CancellationToken ct)
     {
         var brandId = tenant.RequireBrandId();
         var service = await db.Services.SingleOrDefaultAsync(s => s.Id == serviceId && s.BrandId == brandId, ct);
@@ -133,12 +134,29 @@ internal static class ServiceEndpoints
             return validated.Error.ToProblem();
         }
 
+        // Kural: alan-modeli.md § Service "Pasifleştirme" (B8): müşterinin hakkı olan hizmet kullanılamaz hâle gelmez
+        if (service.IsActive && !validated.Value.IsActive
+            && await usages.GetAsync(brandId, serviceId, ct) is { IsInUse: true } usage)
+        {
+            return Error.Conflict(ErrorCodes.ServiceInUse, UsageMeta(usage)).ToProblem();
+        }
+
         service.Update(validated.Value);
         db.Entry(service).State = EntityState.Modified;
         await db.SaveChangesAsync(ct);
         await ReplaceChildrenAsync(db, ids, service, validated.Value.Draft.Stages, body.StaffIds!, ct);
         return VersionedResults.Versioned(http, service.Version, await ToResponseAsync(db, service, ct));
     }
+
+    /// <summary>Sözleşme manageUpdateService 409 <c>service_in_use</c> meta alanları.</summary>
+    private static Dictionary<string, object?> UsageMeta(ServiceUsage usage) => new(StringComparer.Ordinal)
+    {
+        ["packageNames"] = usage.PackageNames,
+        ["remainingSessions"] = usage.RemainingSessions,
+        ["customerCount"] = usage.CustomerCount,
+        ["isLoyaltyReward"] = usage.IsLoyaltyReward,
+        ["unusedRewardCount"] = usage.UnusedRewardCount,
+    };
 
     private static async Task<Result<ServiceDetails>> ValidateAsync(
         ServiceWriteRequest body, Guid brandId, Guid? exceptId, int defaultSort, CatalogDbContext db, ITenantQueries tenants,
@@ -151,8 +169,9 @@ internal static class ServiceEndpoints
             return Error.Validation(errors);
         }
 
-        // Kural: alan-modeli.md § BrandBankAccount — "Her zaman iste" kaporası aktif hesap (IBAN) ister.
-        var rules = ServiceRules.Validate(details.Draft, await bankAccounts.HasActiveAsync(brandId, ct));
+        // Kural: alan-modeli.md § BrandBankAccount — "Her zaman iste" kaporası aktif hesap (IBAN) ister. Pasif hizmet
+        // kapora istemez; hesap etkinleştirilirken aranır (B8).
+        var rules = ServiceRules.Validate(details.Draft, !details.IsActive || await bankAccounts.HasActiveAsync(brandId, ct));
         if (!rules.IsSuccess)
         {
             return rules.Error;
@@ -171,7 +190,10 @@ internal static class ServiceEndpoints
 
         var staffIds = body.StaffIds!.Distinct().ToList();
         var active = await tenants.GetActiveStaffIdsAsync(brandId, staffIds, ct);
-        if (staffIds.Any(id => !active.Contains(id)))
+        var removed = staffIds.Where(id => !active.Contains(id)).ToList();
+        // Sonradan pasifleştirilen personelin bağı durur; istemci onu geri gönderince kayıt engellenmez (T-193).
+        if (removed.Count > 0
+            && await db.ServiceStaff.CountAsync(x => x.BrandId == brandId && x.ServiceId == exceptId && removed.Contains(x.StaffId), ct) != removed.Count)
         {
             errors["staffIds"] = ["invalid_format"];
         }

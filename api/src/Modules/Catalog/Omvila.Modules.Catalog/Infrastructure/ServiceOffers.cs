@@ -27,7 +27,7 @@ internal sealed class ServiceOffers(CatalogDbContext db) : IServiceOffers
         var staffIds = requests.Where(r => r.StaffId is not null).Select(r => r.StaffId!.Value).Distinct().ToList();
 
         var services = await db.Services.AsNoTracking()
-            .Where(s => s.BrandId == brandId && s.IsActive && serviceIds.Contains(s.Id))
+            .Where(s => s.BrandId == brandId && serviceIds.Contains(s.Id))
             .ToDictionaryAsync(s => s.Id, ct);
         var stages = (await db.Stages.AsNoTracking()
                 .Where(st => st.BrandId == brandId && serviceIds.Contains(st.ServiceId))
@@ -58,7 +58,7 @@ internal sealed class ServiceOffers(CatalogDbContext db) : IServiceOffers
         Dictionary<Guid, BranchServicePrice> branchPrices,
         Dictionary<(Guid ServiceId, Guid StaffId), ServiceStaff> assignments)
     {
-        if (!services.TryGetValue(request.ServiceId, out var service))
+        if (!services.TryGetValue(request.ServiceId, out var service) || (!service.IsActive && !request.AllowInactive))
         {
             return Error.NotFound();
         }

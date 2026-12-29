@@ -82,7 +82,7 @@ internal sealed class WaitlistViewMapper(IServiceOffers offers, ITenantQueries t
     private async Task<Dictionary<Guid, string>> ServiceNamesAsync(Guid brandId, Guid branchId, IEnumerable<Guid> serviceIds, CancellationToken ct)
     {
         var ids = serviceIds.Distinct().ToList();
-        var resolved = await offers.ResolveAsync(brandId, branchId, [.. ids.Select(s => new ServiceOfferRequest(s, null))], ct);
+        var resolved = await offers.ResolveAsync(brandId, branchId, [.. ids.Select(s => new ServiceOfferRequest(s, null, AllowInactive: true))], ct);
         var names = new Dictionary<Guid, string>();
         for (var i = 0; i < ids.Count; i++)
         {

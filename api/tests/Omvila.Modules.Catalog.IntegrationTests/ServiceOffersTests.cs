@@ -74,6 +74,20 @@ public sealed class ServiceOffersTests(PostgresFixture db) : IAsyncLifetime
         offer.ServiceName.ShouldBe("Boya");
     }
 
+    // Kural: alan-modeli.md § Service "Pasifleştirme" (B8)
+    [Fact]
+    public async Task InactiveService_ResolvesOnlyWhenAllowed()
+    {
+        await using (var connection = await db.OpenMigratorConnectionAsync(Ct))
+        {
+            await using var command = new NpgsqlCommand($"UPDATE catalog.services SET is_active = false WHERE id = '{Haircut}'", connection);
+            await command.ExecuteNonQueryAsync(Ct);
+        }
+
+        (await ResolveAsync(Brand, Kadikoy, Haircut, Zeynep)).Error!.Code.ShouldBe(ErrorCodes.NotFound);
+        (await ResolveAsync(Brand, Kadikoy, Haircut, Zeynep, allowInactive: true)).Value.Price.ShouldBe(Money.Try(45_000));
+    }
+
     [Fact]
     public async Task WithoutBranchPrice_UsesBasePrice_AndStagelessServiceHasOneImplicitStage()
     {
@@ -118,14 +132,15 @@ public sealed class ServiceOffersTests(PostgresFixture db) : IAsyncLifetime
         results.Select(r => r.IsSuccess ? r.Value.Price.AmountMinor : -1).ShouldBe([55_000, -1, 160_000]);
     }
 
-    private async Task<Result<ServiceOffer>> ResolveAsync(Guid brandId, Guid branchId, Guid serviceId, Guid? staffId)
+    private async Task<Result<ServiceOffer>> ResolveAsync(Guid brandId, Guid branchId, Guid serviceId, Guid? staffId, bool allowInactive = false)
     {
         await using var scope = _services.CreateAsyncScope();
         var session = scope.ServiceProvider.GetRequiredService<IDbSession>();
         await session.SetTenantAsync(TenantScope.ForBrand(brandId), Ct);
         await session.BeginAsync(Ct);
-        var result = await scope.ServiceProvider.GetRequiredService<IServiceOffers>().ResolveAsync(brandId, branchId, serviceId, staffId, Ct);
+        var results = await scope.ServiceProvider.GetRequiredService<IServiceOffers>()
+            .ResolveAsync(brandId, branchId, [new ServiceOfferRequest(serviceId, staffId, allowInactive)], Ct);
         await session.RollbackAsync(Ct);
-        return result;
+        return results[0];
     }
 }

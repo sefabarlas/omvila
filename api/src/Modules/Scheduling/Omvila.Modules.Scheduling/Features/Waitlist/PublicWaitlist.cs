@@ -219,7 +219,7 @@ internal sealed class PublicWaitlist(
             ct);
         if (!written.IsSuccess)
         {
-            return written.Error;
+            return AcceptError(written.Error);
         }
 
         var appointment = written.Value.Appointment;
@@ -233,6 +233,10 @@ internal sealed class PublicWaitlist(
         await PublicAppointmentCreator.PublishCreatedAsync(outbox, appointment, ct);
         return (appointment, written.Value.AccessCode!.Code);
     }
+
+    /// <summary>Müşteri alan girmedi: teklif gönderildikten sonra hizmet kapandıysa (pasif, online kapalı) saat artık yoktur (B8).</summary>
+    private static Error AcceptError(Error error) =>
+        string.Equals(error.Code, ErrorCodes.ValidationFailed, StringComparison.Ordinal) ? Error.Conflict(ErrorCodes.SlotTaken) : error;
 
     /// <summary>"Bu saat olmaz": teklif Declined, saat sıradaki uygun kişiye teklif edilir; kişi listede kalır.</summary>
     // Kural: durum-makinesi.md § 3 (Pending → Declined)
@@ -305,8 +309,9 @@ internal sealed class PublicWaitlist(
         }
 
         var person = (await customers.GetDisplayInfoAsync(entry.BrandId, [entry.BrandCustomerId], ct)).GetValueOrDefault(entry.BrandCustomerId);
+        // Teklif gönderildikten sonra pasifleşen hizmet de adı ve fiyatıyla görünür (B8); kabul AcceptAsync'te reddedilir.
         var resolved = await offers.ResolveAsync(
-            entry.BrandId, entry.BranchId, [.. entry.ServiceIds.Select(s => new ServiceOfferRequest(s, offer.OfferedStaffId))], ct);
+            entry.BrandId, entry.BranchId, [.. entry.ServiceIds.Select(s => new ServiceOfferRequest(s, offer.OfferedStaffId, AllowInactive: true))], ct);
         var resolvedOffers = resolved.Where(r => r.IsSuccess).Select(r => r.Value).ToList();
         var staff = await PublicAvailabilityEndpoints.PublicNamesAsync(tenants, entry.BrandId, [offer.OfferedStaffId], ct);
         var staffName = staff.TryGetValue(offer.OfferedStaffId, out var staffCard) ? staffCard.FullName : null;

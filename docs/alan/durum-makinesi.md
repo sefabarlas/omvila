@@ -75,7 +75,7 @@ stateDiagram-v2
 | `ExpireAppointmentHolds` | her dakika | Süresi dolan `PendingApproval` → A5 |
 | `MarkNoShows` | her dakika | A8 |
 | `ScheduleReminders` | randevu oluşunca / değişince | Outbox'a `ScheduledUtc`'li hatırlatma satırları yazar |
-| `ExtendRecurringSeries` | her gün 03:00 yerel | Seriyi 3 ay ileriye üretir |
+| `ExtendRecurringSeries` | her gün 03:00 yerel | Seriyi 3 ay ileriye üretir; pasif hizmetin serisine yeni tarih eklenmez (B8) |
 
 Ayrıca: çakışma kontrolünden önce, aynı personelin süresi dolmuş tutmaları satır içinde iptal edilir. Böylece süresi geçmiş bir tutma, işin bir sonraki çalışmasını beklerken saati boşuna kilitlemez.
 

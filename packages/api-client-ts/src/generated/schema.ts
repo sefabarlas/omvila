@@ -633,6 +633,11 @@ export interface paths {
         /**
          * Hizmeti güncelle
          * @description Fiyat değişikliği var olan randevuları etkilemez (fiyat randevuya kopyalanmıştır).
+         *     `isActive: false` hizmeti pasifleştirir (B8): yeni randevuda ve rezervasyon sayfasında görünmez, var olan randevular yerinde
+         *     kalır ve saatleri değiştirilebilir. Hizmet satıştaki bir pakette, müşterilerin kalan seanslarında veya açık sadakat kartının
+         *     hediyesinde kullanılıyorsa 409 `service_in_use`; `meta`: `packageNames` (satıştaki paketler), `remainingSessions` ve
+         *     `customerCount` (kalan seanslar), `isLoyaltyReward` (hediye hizmet), `unusedRewardCount` (kullanılmamış hediye hakları).
+         *     `isActive: true` yeniden etkinleştirir; aynı adlı etkin hizmet varsa 400 `name: already_exists`.
          */
         put: operations["manageUpdateService"];
         post?: never;
@@ -5460,7 +5465,7 @@ export interface components {
          * @description docs/sozlesme/api-kurallari.md § Hata kodu kataloğu. İstemciler bilinmeyen değeri genel hata olarak ele alır.
          * @enum {string}
          */
-        ErrorCode: "validation_failed" | "unauthorized" | "token_expired" | "forbidden" | "booking_disabled" | "subscription_read_only" | "brand_suspended" | "customer_blocked" | "not_found" | "access_code_invalid" | "slot_taken" | "invalid_state_transition" | "cutoff_passed" | "hold_expired" | "already_reviewed" | "phone_already_exists" | "slug_unavailable" | "deposit_unavailable_no_iban" | "deposit_unavailable_no_phone" | "deposit_required" | "deposit_reminder_already_sent" | "payment_total_mismatch" | "package_session_unavailable" | "loyalty_reward_unavailable" | "gift_voucher_unavailable" | "product_unavailable" | "cash_day_already_closed" | "outside_working_hours" | "staff_on_time_off" | "insufficient_credits" | "concurrency_conflict" | "idempotency_key_reused" | "otp_invalid" | "otp_expired" | "precondition_required" | "otp_attempts_exceeded" | "otp_resend_too_soon" | "rate_limited" | "try_again" | "payment_notice_already_pending" | "bank_transaction_already_matched" | "bank_transaction_duplicate" | "trial_campaign_overlap" | "last_owner_required" | "plan_limit_exceeded" | "no_eligible_appointment" | "customer_sms_unavailable" | "app_update_required";
+        ErrorCode: "validation_failed" | "unauthorized" | "token_expired" | "forbidden" | "booking_disabled" | "subscription_read_only" | "brand_suspended" | "customer_blocked" | "not_found" | "access_code_invalid" | "slot_taken" | "invalid_state_transition" | "cutoff_passed" | "hold_expired" | "already_reviewed" | "phone_already_exists" | "slug_unavailable" | "deposit_unavailable_no_iban" | "deposit_unavailable_no_phone" | "deposit_required" | "deposit_reminder_already_sent" | "payment_total_mismatch" | "package_session_unavailable" | "loyalty_reward_unavailable" | "service_in_use" | "gift_voucher_unavailable" | "product_unavailable" | "cash_day_already_closed" | "outside_working_hours" | "staff_on_time_off" | "insufficient_credits" | "concurrency_conflict" | "idempotency_key_reused" | "otp_invalid" | "otp_expired" | "precondition_required" | "otp_attempts_exceeded" | "otp_resend_too_soon" | "rate_limited" | "try_again" | "payment_notice_already_pending" | "bank_transaction_already_matched" | "bank_transaction_duplicate" | "trial_campaign_overlap" | "last_owner_required" | "plan_limit_exceeded" | "no_eligible_appointment" | "customer_sms_unavailable" | "app_update_required";
         /** @description Kuruş cinsinden tutar */
         Money: {
             /**

@@ -174,6 +174,24 @@ public sealed class PublicAppointmentLinkTests(PostgresFixture db) : IAsyncLifet
         taken.Body.GetProperty("meta").GetProperty("alternatives").GetArrayLength().ShouldBeGreaterThan(0);
     }
 
+    // Kural: alan-modeli.md § Service "Pasifleştirme" (B8): var olan randevunun saati müşteri bağlantısından da değişir.
+    [Fact]
+    public async Task InactiveService_CustomerStillGetsSlotsAndReschedules()
+    {
+        var code = await BookAsync(FridayAt1430);
+        await _api.ScalarAsync<int>($"UPDATE catalog.services SET is_active = false WHERE id = '{_kesim}' RETURNING 1");
+
+        var slots = await SlotsAsync(code, "2026-11-27");
+        slots.Status.ShouldBe(200, slots.Body.ToString());
+        slots.Body.GetProperty("slots").GetArrayLength().ShouldBeGreaterThan(0);
+        var moved = await RescheduleAsync(code, "2026-11-27T11:00:00Z", (await GetAsync(code)).ETag);
+        moved.Status.ShouldBe(200, moved.Body.ToString());
+        (await CreateAsync("2026-11-27T13:00:00Z")).Status.ShouldNotBe(201, "yeni randevuda pasif hizmet yok");
+        var closed = await RescheduleAsync(code, "2026-11-27T20:00:00Z", moved.ETag);
+        closed.Status.ShouldBe(409, closed.Body.ToString());
+        closed.Body.GetProperty("meta").GetProperty("alternatives").GetArrayLength().ShouldBeGreaterThan(0, "pasif hizmette de başka saat önerilir");
+    }
+
     [Fact]
     public async Task StaleIfMatch_Is412_MissingIfMatch_Is428()
     {

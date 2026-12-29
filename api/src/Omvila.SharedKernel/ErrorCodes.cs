@@ -56,6 +56,8 @@ public static class ErrorCodes
 
     public const string LoyaltyRewardUnavailable = "loyalty_reward_unavailable";
 
+    public const string ServiceInUse = "service_in_use";
+
     public const string GiftVoucherUnavailable = "gift_voucher_unavailable";
 
     public const string ProductUnavailable = "product_unavailable";
@@ -135,6 +137,7 @@ public static class ErrorCodes
         PaymentTotalMismatch,
         PackageSessionUnavailable,
         LoyaltyRewardUnavailable,
+        ServiceInUse,
         GiftVoucherUnavailable,
         ProductUnavailable,
         CashDayAlreadyClosed,

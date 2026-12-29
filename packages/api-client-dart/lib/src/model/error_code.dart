@@ -55,6 +55,8 @@ enum ErrorCode {
   packageSessionUnavailable(r'package_session_unavailable'),
   @JsonValue(r'loyalty_reward_unavailable')
   loyaltyRewardUnavailable(r'loyalty_reward_unavailable'),
+  @JsonValue(r'service_in_use')
+  serviceInUse(r'service_in_use'),
   @JsonValue(r'gift_voucher_unavailable')
   giftVoucherUnavailable(r'gift_voucher_unavailable'),
   @JsonValue(r'product_unavailable')
