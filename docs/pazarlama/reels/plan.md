@@ -27,6 +27,9 @@ Amaç: Yakında sayfasının "Haber al" listesine yönlendirmek. Her videonun so
 | — | hikâye anketleri | **Ertelendi (17 Aralık 2026):** takipçi az; anket ya boş kalır ya da birkaç yanıtla yanıltır. Takipçi sayısı anlamlı yanıt alınacak düzeye gelince açılır, açılıştan sonra da olabilir. Reels değil hikâye: "Haftada kaç müşteriniz gelmiyor?", "Randevuları nerede tutuyorsunuz?" O zamana kadar hikâyede yeni videolar ve "Haber al" bağlantısı paylaşılır. | — |
 | Lansman | `yayinda` | Logo animasyonu + "Artık yayında." + "31 Ocak'a kadar kaydolun, 30 gün ücretsiz kullanın. · Kart bilgisi gerekmez · omvila.com.tr" (açılış kampanyası, 26 Aralık 2026 – 31 Ocak 2027) (hazır, 11 sn; efektler ve 4. saniyeden başlayan kısa seslendirme: "Omvila artık yayında. Otuz bir Ocak'a kadar kaydolun, otuz gün ücretsiz kullanın."; açılış günü paylaşılır); ardından § 2'nin kalanı | — |
 | Lansman (reklam) | `yayinda-uzun` | Reklam için 25,5 sn: dert (defter, cevapsız arama, "Yarına yer var mı?"), "Artık yayında.", online randevu, SMS hatırlatma, kapora, kasa/paket/prim, "31 Ocak'a kadar kaydolun, 30 gün ücretsiz kullanın. · Kart bilgisi gerekmez" (açılış kampanyası). Ses kapalı izlenebilsin diye her cümle ekranda; başlık ilk karede hazır; önemli her şey 4:5 akış kırpmasında. Ekranlar diğer videolardan (hazır: seslendirme ve altında efektler, 25,5 sn; reklam metni § 5) | — |
+| Profil | `bir-saat` | Tek bir saatin hikâyesi: "Salı 14:30". Ayşe gelmez, saat boş geçer; kadran geri sarılır ve aynı saat OMVILA ile yeniden yaşanır: gece bağlantıdan seçilir, bir gün önce hatırlatma gider, Ayşe haber verince saat bekleme listesindeki Buse'ye geçer, Geldi, Tamamlandı; kart dolu bir günün takvimine oturur. "Saatleriniz boş kalmasın. Bize yazın, 10 dakikada gösterelim." Konuşmasız, 29 sn; ürün ekranı, tarih, fiyat ve kampanya yok, bütün işletme türlerine uyar. Profilde paylaşılır ve sabitlenir (ürün sahibi kararı, 2 Ocak 2027), mesajla gönderilmez; gönderi metni § 5 | — |
+| Mesajla | `randevu-akisi` | Müşterinin telefonunda randevu baştan sona alınır: bağlantı, hizmet, kişi, gün ve saat, ad ve kod, "Randevunuz onaylandı". Aynı randevu salonun takviminde belirir, hatırlatma SMS'i gider. "Siz işinizdeyken randevu alınır. Aklınıza takılanı bu mesajdan sorun." Konuşmasız, altyazılı, 25 sn; gerçek ekranlar (rezervasyon sayfası ve OMVILA İşletme, test verisi). Instagram mesajına cevap verene gönderilir, profilde paylaşılmaz ([takip-metinleri.md](../satis-gorusmesi/takip-metinleri.md)) | — |
+| Mesajla (yedek) | `tanisma` | `yayinda-uzun`'un tarihsiz sürümü: dert, on iki işletme türü, online randevu, SMS hatırlatma, kapora, kasa/paket/prim. Kapora, kasa ve paketi de görmek isteyene gönderilir. Seslendirme `yayinda-uzun`'dan kesilir (`ses.py`; yeni kayıt gerekmez), 26,5 sn | — |
 | Tanıdık an 1 | `cumartesi` | "Cumartesi 10:00 için" mesaj, cevapsız arama, Instagram mesajı ve iki isimli defter kartı düşer, aynı saatin üstüne yığılır: "Saat bir, isteyen beş." → "Kime 'evet' dediniz?" Çözüm gösterilmez, OMVILA yalnız sondaki imzada (taslak, 12,5 sn: seslendirmesiz; ses ortam, olay sesleri ve yükselen ritimden oluşur; § 5 Tanıdık an) | — |
 | Tanıdık an 2 | `yoldayim` | 14:00 randevusu "Yoldayım, 5 dk" yazar; saat 14:12, 14:25, 14:38'e atlar, mesajlar gelir ("Az kaldı", "Park yeri arıyorum", "Geldim sayılır"). Sonra günün takvimi domino gibi kayar: "Bir gecikme, bütün gün kayar." Çözüm gösterilmez (taslak, 12,5 sn: seslendirmesiz; ortam, mesaj ve saat sesleri, her gecikmede yarım ton inen bas; § 5 Tanıdık an) | — |
 | Tanıdık an 3 | `gece-mesaj` | 23:40, salon kapalı: kilit ekranına SMS ve Instagram mesajları düşer ("Yarın yeriniz var mı?", "Fiyat ne?", "Kaçta açıyorsunuz?"): "Salon kapandı. Mesai bitmedi." Sabah 08:30'da aynı kişiler takvimde online randevuyla: "Bağlantınız gece de çalışır." Uygulama bildirimi gösterilmez (K4), fiyatın cevabı yok (taslak, 12,5 sn: seslendirmesiz; gece odası, titreşim, alçak akor; sabahta kuş ve aydınlık arpej; § 5 Tanıdık an) | — |
@@ -650,11 +653,11 @@ Anılmayacaklar (§ 1 sınırlarına ek): değerlendirme daveti yalnız uygulama
 | Gün | İçerik | Tür | Ne |
 |---|---|---|---|
 | 11 Ocak Pazartesi | `bilgi-hatirlatma` (taslak hazır) | Bilgi | Hatırlatma mesajını nasıl yazarsınız: ne zaman gider, içinde ne olur (saat, adres, değiştirme yolu), örnek metinler |
-| 12 Ocak Salı | `kapora` (taslak hazır) | Yeniden | `kapora-deneyin`, 17,2 sn; efekt yok (asıl video da efektsiz) |
+| 12 Ocak Salı | `bir-saat` (hazır) | Ürün hikâyesi | "Salı 14:30"un hikâyesi, 29 sn, konuşmasız (§ 0). Profilde sabitlenir, hikâyede video ve bağlantı çıkartması (ürün sahibi kararı, 2 Ocak 2027) |
 | 13 Ocak Çarşamba | `yanlis-gun` (taslak hazır) | Tanıdık an | Müşteri kapıda: "Bugün değil miydi?" Randevusu yarın; bugünün takvimi dolu |
 | 14 Ocak Perşembe | `soru-uygulama` (taslak hazır) | Soru-cevap | "Müşterim uygulama indirmek zorunda mı?" Hayır: bağlantıdan üye olmadan randevu alır |
 | 15 Ocak Cuma | `onay` (taslak hazır) | Ürün | Online talep gelir, "Onay bekliyor"; tek dokunuşla onaylanır, müşteriye haber gider; onay gerekmeyen hizmet doğrudan takvime düşer (`RandevuKurallari`, `RandevuDetay`) |
-| 16 Ocak Cumartesi | `sablon-kurallar` (taslak hazır) | Şablon | "Randevu kurallarımız": iptal süresi, kapora, geç kalma satırları boş; `bilgi-iptal` ile aynı dil |
+| 16 Ocak Cumartesi | `kapora` (taslak hazır) | Yeniden | `kapora-deneyin`, 17,2 sn; efekt yok (asıl video da efektsiz). 12 Ocak'tan kaydı; kapanışı 31 Ocak kampanyası olduğu için ocakta kalır |
 | 17 Ocak Pazar | `hatirlatma` (taslak hazır) | Yeniden | `hatirlatma-deneyin`, 18,1 sn |
 | 18 Ocak Pazartesi | `bilgi-gec-kalan` (taslak hazır) | Bilgi | Geç kalan müşteriye ne dersiniz: tolerans süresi, kısaltılmış hizmet, tekrar edene kural, örnek mesaj |
 | 19 Ocak Salı | `gece-randevu` (taslak hazır) | Yeniden | `gece-randevu-deneyin`, 16 sn |
@@ -717,7 +720,7 @@ Paylaşmadan önce her seferinde:
 
 ### 8 Şubat – 7 Mart 2027 takvimi (aday)
 
-Haftalık düzen aynı kalır (Pazartesi bilgi, Salı yeniden, Çarşamba tanıdık an, Perşembe soru-cevap, Cuma ürün, Cumartesi şablon, Pazar yeniden). Lansman öncesi videoların sonuncusu (`urun-stok`, `sadakat`) bu dönemde yeniden paylaşılır; ardından Salı ve Pazar 24 Ocak istatistiğindeki en iyi üç videoya, farklı açılış başlığıyla ayrılır. Yeniden havuzu 23 Şubat'ta biter; 28 Şubat'tan sonra Salı ikinci ürün günü, Pazar ikinci tanıdık an günü olur. Hepsi adaydır; 24 Ocak istatistiği 3. ve 4. haftayı değiştirebilir.
+Haftalık düzen aynı kalır (Pazartesi bilgi, Salı yeniden, Çarşamba tanıdık an, Perşembe soru-cevap, Cuma ürün, Cumartesi şablon, Pazar yeniden). Lansman öncesi videoların sonuncusu (`urun-stok`, `sadakat`) bu dönemde yeniden paylaşılır; ardından Salı ve Pazar 24 Ocak istatistiğindeki en iyi üç videoya, farklı açılış başlığıyla ayrılır. Yeniden havuzu 23 Şubat'ta biter; 28 Şubat'tan sonra Salı ikinci ürün günü (2 Mart'ta ocaktan kayan `sablon-kurallar`), Pazar ikinci tanıdık an günü olur. Hepsi adaydır; 24 Ocak istatistiği 3. ve 4. haftayı değiştirebilir.
 
 Her konu yazılmadan önce belgeden doğrulanır; doğrulanamayan soru-cevap başka bir soruyla değişir. Tutar, mağaza uygulaması (K4), Google Takvim (K7) ve WhatsApp anılmaz; değerlendirme videosu yapılmaz. Ramazan Bayramı tarihi metne yazılmadan önce teyit edilir.
 
@@ -745,7 +748,7 @@ Her konu yazılmadan önce belgeden doğrulanır; doğrulanamayan soru-cevap ba�
 | 27 Şubat Cumartesi | `sablon-once-sonra` (taslak hazır) | Şablon | Önce/sonra fotoğraf çerçevesi ve "izinle paylaşıldı" notu; `bilgi-fotograf-izni` ile bağlantılı |
 | 28 Şubat Pazar | — | Tanıdık an (ikinci) | Konu 24 Ocak istatistiğinden sonra seçilir |
 | 1 Mart Pazartesi | `bilgi-bayram` (taslak hazır) | Bilgi | Bayram öncesi yoğunluk: erken duyurmak, kapalı günü ve uzun günü girmek (`ozel-gun` ile bağlantılı) |
-| 2 Mart Salı | — | Ürün (ikinci) | Konu 24 Ocak istatistiğinden sonra seçilir |
+| 2 Mart Salı | `sablon-kurallar` (taslak hazır) | Şablon | "Randevu kurallarımız": iptal süresi, kapora, geç kalma satırları boş; `bilgi-iptal` ile aynı dil. 16 Ocak'tan kaydı |
 | 3 Mart Çarşamba | `erken-gelen` (taslak hazır) | Tanıdık an | Müşteri 40 dakika erken gelir, koltuk dolu |
 | 4 Mart Perşembe | `soru-gelmeyen` (taslak hazır) | Soru-cevap | "Hep gelmeyen müşteriye ne yapabilirim?" Riskli işaretlenir, kapora istenebilir (`gelmedi`, `kapora` ile aynı gerçekler) |
 | 5 Mart Cuma | `sessiz-saat` (taslak hazır) | Ürün | Sessiz saate (22:00–08:00) denk gelen müşteri hatırlatması 08:00'e kayar; doğrulama kodu ve kapora mesajı beklemez (`QuietHoursLocal`, `ReminderPlanner`). İşletme bildirimi anılmaz (push, K4) |
@@ -835,6 +838,17 @@ Eski programdan geçmek gözünüzü korkutmasın. Müşteri listenizi CSV dosya
 31 Ocak'a kadar kaydolun, 30 gün ücretsiz kullanın: omvila.com.tr
 
 #salonyönetimi #müşterilistesi #randevu #kuaför #berber #güzelliksalonu #omvila
+```
+
+**bir-saat** (12 Ocak Salı, profilde sabitlenir)
+```
+Salı 14:30. Ayşe gelecekti, gelmedi. Saat boş geçti.
+
+Aynı saati baştan alalım: gece bağlantıdan seçildi, bir gün önce hatırlatması gitti, Ayşe gelemeyeceğini haber verdi, saat bekleyen müşteriye geçti.
+
+Sizde ayda kaç saat boş geçiyor? Yorumlara yazın.
+
+#randevu #onlinerandevu #beklemelistesi #salonyönetimi #kuaför #berber #güzelliksalonu #omvila
 ```
 
 ### Reklam metni (yayinda-uzun)
@@ -1046,7 +1060,7 @@ OMVILA kullanıyorsanız aynı günleri Çalışma saatleri › Özel gün ekle 
 #kuaför #berber #güzelliksalonu #salonsahibi #randevu #hikâyeşablonu #tatil #omvila
 ```
 
-**kapora, yeniden** (12 Ocak)
+**kapora, yeniden** (16 Ocak)
 ```
 Gelmeyen müşteri boş kalan bir saat demek. Daha önce gelmeyenden kapora isteyin: müşteri havaleyi doğrudan sizin hesabınıza yapar, siz "Kapora geldi" deyince randevu onaylanır.
 

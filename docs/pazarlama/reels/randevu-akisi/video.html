@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Mesaj videosu · Randevu akışı</title>
+<!-- 1080×1920, 25 sn, konuşmasız (efekt.py), altyazılı. Instagram mesajına cevap verene gönderilir (takip-metinleri.md); profilde
+     paylaşılmaz. Tek çekim gibi akar: müşterinin telefonunda randevu alınır, aynı randevu salonun takviminde belirir, hatırlatması gider.
+     Ekranlar gerçek rezervasyon sayfası ve OMVILA İşletme; veriler test verisidir (Kuaför Defne). Bildirim kanalı SMS olarak çekildi.
+     Kapora, fiyat teklifi, tarih ve kampanya yok. Dokunma yerleri ekranın pt ölçüsüdür (390×844). -->
+<meta name="kapak" content="0.5">
+<link rel="stylesheet" href="../../../../packages/design-tokens/dist/fonts.css">
+<link rel="stylesheet" href="../../../../packages/design-tokens/dist/marka.css">
+<link rel="stylesheet" href="../ortak/telefon.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; }
+  body { font-family: var(--yazi-aile-sans); background: var(--zemin); color: var(--metin); position: relative; }
+  .tam { position: absolute; inset: 0; }
+  #son { background: var(--zemin-marka); }
+  .kim { position: absolute; left: 0; right: 0; top: 96px; text-align: center; font-size: 36px; font-weight: 700; color: var(--metin-ikincil); }
+  .alt { position: absolute; left: 40px; right: 40px; top: 156px; text-align: center; font-size: 76px; line-height: 88px; font-weight: 800; letter-spacing: -0.03em; }
+  .alt em { font-style: normal; color: var(--marka); }
+  .tel { --g: 640px; left: 206px; top: 380px; }
+  .tel .ekran { background: var(--zemin); }
+  .s { position: absolute; inset: 0; overflow: hidden; background: var(--gri-50); }
+  .s img { position: absolute; left: 0; top: 0; width: 100%; display: block; }
+  .kirp { position: absolute; left: 0; right: 0; top: 0; overflow: hidden; }
+  .halka { position: absolute; width: 110px; height: 110px; margin: -55px; border-radius: 50%; background: var(--petrol-300); z-index: 5; }
+  .cerceve { position: absolute; border: 6px solid var(--vurgu); border-radius: 18px; z-index: 4; }
+  .sms { position: absolute; left: 130px; top: 720px; width: 820px; padding: 34px 42px 38px; border-radius: 44px; background: var(--zemin-yukseltilmis); border: 3px solid var(--cizgi); z-index: 9; }
+  .sms b { display: block; font-size: 32px; color: var(--metin-ikincil); margin-bottom: 12px; }
+  .sms p { font-size: 46px; line-height: 60px; font-weight: 600; }
+  #son { z-index: 10; }
+  #son .ic { position: absolute; left: 90px; right: 90px; top: 520px; color: var(--metin-ters); }
+  #son img { height: 92px; display: block; }
+  #son h2 { margin-top: 90px; font-size: 112px; line-height: 120px; font-weight: 700; letter-spacing: -0.03em; }
+  #son p { margin-top: 52px; font-size: 52px; line-height: 70px; font-weight: 600; color: var(--petrol-100); }
+</style>
+</head>
+<body>
+<p class="kim" id="kim1">Müşterinizin telefonu</p>
+<p class="kim" id="kim2">Sizin telefonunuz</p>
+<h1 class="alt" id="a1">Müşteriniz randevusunu<br><em>böyle alır.</em></h1>
+<h1 class="alt" id="a2">Bağlantınızı açar,<br><em>hizmetini seçer.</em></h1>
+<h1 class="alt" id="a3">Kişiyi, günü,<br><em>saati seçer.</em></h1>
+<h1 class="alt" id="a4">Üyelik yok.<br><em>Uygulama yok.</em></h1>
+<h1 class="alt" id="a5">Randevusu<br><em>onaylandı.</em></h1>
+<h1 class="alt" id="a4b">Gelen kodu yazar,<br><em>biter.</em></h1>
+<h1 class="alt" id="a6">Aynı anda<br><em>sizin takviminizde.</em></h1>
+<h1 class="alt" id="a7">Hatırlatması da<br><em>kendiliğinden gider.</em></h1>
+
+<div class="tel" id="tel1"><div class="ekran">
+  <div class="durum"><span>09:41</span><i class="ada"></i><span class="simgeler"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.3A10.3 10.3 0 0 0 8 .4 10.3 10.3 0 0 0 .8 3.3L2 4.6a8.6 8.6 0 0 1 6-2.4Zm0 3.6c1.4 0 2.6.5 3.5 1.4l1.2-1.3A6.6 6.6 0 0 0 8 4a6.6 6.6 0 0 0-4.7 1.9l1.2 1.3c.9-.9 2.1-1.4 3.5-1.4Zm0 3.6c.5 0 1 .2 1.3.5L8 11.3 6.7 9.9c.3-.3.8-.5 1.3-.5Z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.5" y="4" width="1.8" height="4" rx=".9" opacity=".4"/></svg></span></div>
+  <div class="uygulama" id="uyg"></div>
+</div></div>
+<div class="tel" id="tel2"><div class="ekran">
+  <div class="durum"><span>09:41</span><i class="ada"></i><span class="simgeler"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.3A10.3 10.3 0 0 0 8 .4 10.3 10.3 0 0 0 .8 3.3L2 4.6a8.6 8.6 0 0 1 6-2.4Zm0 3.6c1.4 0 2.6.5 3.5 1.4l1.2-1.3A6.6 6.6 0 0 0 8 4a6.6 6.6 0 0 0-4.7 1.9l1.2 1.3c.9-.9 2.1-1.4 3.5-1.4Zm0 3.6c.5 0 1 .2 1.3.5L8 11.3 6.7 9.9c.3-.3.8-.5 1.3-.5Z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.5" y="4" width="1.8" height="4" rx=".9" opacity=".4"/></svg></span></div>
+  <div class="uygulama" id="uyg2"></div>
+</div></div>
+
+<div class="sms" id="sms"><b>Ayşe’ye giden SMS · bir gün önce</b><p>Yarın 14:30’da randevunuz var.</p></div>
+
+<div class="tam" id="son"><div class="ic">
+  <img id="s1" src="../../../../packages/design-tokens/assets/logos/omvila-logo-yatay-ters.svg" alt="OMVILA">
+  <h2 id="s2">Siz işinizdeyken<br>randevu alınır.</h2>
+  <p id="s3">Aklınıza takılanı<br>bu mesajdan sorun.</p>
+</div></div>
+
+<script>
+const SURE = 25;
+const $ = (id) => document.getElementById(id);
+const YUMUSAK = 'cubic-bezier(.2,.8,.2,1)', GIT = 'cubic-bezier(.6,0,.2,1)';
+const PT = 640 / 390;
+function iz(el, ozellik, noktalar) {
+  const n = noktalar.map(([t, v, e]) => ({ offset: t / SURE, [ozellik]: v, easing: e ?? 'linear' }));
+  if (n[0].offset > 0) n.unshift({ offset: 0, [ozellik]: noktalar[0][1] });
+  if (n.at(-1).offset < 1) n.push({ offset: 1, [ozellik]: noktalar.at(-1)[1] });
+  (typeof el === 'string' ? $(el) : el).animate(n, { duration: SURE * 1000, fill: 'both' }).pause();
+}
+function gorun(el, gir, cik = SURE + 1, y = 36) {
+  const o = gir === 0 ? [[0, 1]] : [[gir, 0, YUMUSAK], [gir + .35, 1]];
+  const d = gir === 0 ? [[0, 'none']] : [[gir, `translateY(${y}px)`, YUMUSAK], [gir + .45, 'none']];
+  if (cik < SURE) { o.push([cik, 1], [cik + .2, 0]); d.push([cik, 'none', GIT], [cik + .2, `translateY(${-y}px)`]); }
+  iz(el, 'opacity', o); iz(el, 'transform', d);
+}
+const ekle = (ata, html) => { ata.insertAdjacentHTML('beforeend', html); return ata.lastElementChild; };
+const gorsel = (ad) => `<img src="gorseller/${ad}@3x.png" alt="">`;
+// Yeni adım sağdan girer, eskisi sola kayar.
+function adim(ilk, gir, cik) {
+  const s = ekle($('uyg'), `<div class="s">${gorsel(ilk)}</div>`);
+  const k = gir === 0 ? [[0, 'none']] : [[gir, 'translateX(100%)', YUMUSAK], [gir + .4, 'none']];
+  if (cik) k.push([cik, 'none', YUMUSAK], [cik + .4, 'translateX(-30%)']);
+  iz(s, 'transform', k);
+  return s;
+}
+// Aynı ekranın sonraki hâli; kirp verilirse yalnız o bölge (pt: üst, sağ, alt, sol) soldan sağa yazılır gibi açılır.
+function hal(s, ad, an, bolge, sure = .01, adimSay = 0) {
+  const g = ekle(s, gorsel(ad));
+  if (!bolge) { iz(g, 'opacity', [[an, 0], [an + .08, 1]]); return g; }
+  const [u, sg, a, sl] = bolge, c = (x) => `inset(${u * PT}px ${(390 - x) * PT}px ${(844 - a) * PT}px ${sl * PT}px)`;
+  g.dataset.son = c(sg);
+  iz(g, 'clipPath', [[an, c(sl), adimSay ? `steps(${adimSay})` : 'linear'], [an + sure, c(sg)]]);
+  return g;
+}
+function dokun(s, x, y, an) {
+  const h = ekle(s, `<div class="halka" style="left:${x * PT}px;top:${y * PT}px"></div>`);
+  iz(h, 'opacity', [[an - .22, 0], [an - .05, .5], [an + .1, .5], [an + .42, 0]]);
+  iz(h, 'transform', [[an - .22, 'scale(1.5)', YUMUSAK], [an, 'scale(.75)', 'ease-out'], [an + .42, 'scale(1.9)']]);
+}
+// Kaydırma: iki görüntü aynı sayfanın pt kadar arayla iki konumudur, birlikte kayar. alt: sabit alt çubuğun başladığı yer (yoksa 844).
+function kaydir(s, ad, an, sure, pt, alt = 844) {
+  const ic = ekle(s, `<div class="kirp" style="height:${alt * PT}px"><div class="tam"></div></div>`).firstElementChild;
+  ekle(ic, s.querySelector('img').outerHTML);
+  for (const g of [...s.querySelectorAll(':scope > img')].slice(1)) { const k = ekle(ic, g.outerHTML); k.style.clipPath = g.dataset.son ?? ''; }
+  ekle(ic, `<div class="kirp" style="top:${(pt + 60) * PT}px;height:${alt * PT}px"><img src="gorseller/${ad}@3x.png" alt="" style="top:${-60 * PT}px"></div>`);
+  iz(ic, 'transform', [[an, 'none', GIT], [an + sure, `translateY(${-pt * PT}px)`]]);
+  iz(ic.parentElement, 'visibility', [[an, 'hidden'], [an + .01, 'visible']]);
+  hal(s, ad, an + sure);
+}
+
+// 1 · hizmet
+const s1 = adim('1-hizmet', 0, 5.3);
+kaydir(s1, '1-hizmet-k', 1.7, .9, 314, 752);
+hal(s1, '1-hizmet-a', 3.3); dokun(s1, 356, 386, 3.3);
+hal(s1, '1-hizmet-b', 4.1); dokun(s1, 356, 470, 4.1);
+dokun(s1, 315, 802, 5.1);
+// 2 · kişi, gün, saat
+const s2 = adim('2-personel', 5.3, 7.3);
+hal(s2, '2-personel-a', 6.3); dokun(s2, 356, 340, 6.3); dokun(s2, 315, 802, 7.1);
+const s3 = adim('3-saat', 7.3, 10.2);
+hal(s3, '3-saat-a', 8.2); dokun(s3, 104, 206, 8.2);
+hal(s3, '3-saat-b', 9.1); dokun(s3, 149, 512, 9.1); dokun(s3, 315, 802, 10);
+// 3 · bilgiler ve kod
+const s4 = adim('4-telefon', 10.2, 13.3);
+hal(s4, '4-telefon-a', 10.8, [383, 150, 429, 20], .55, 11);
+hal(s4, '4-telefon-a', 11.4, [477, 205, 523, 85], .55, 10);
+kaydir(s4, '4-telefon-k', 12.05, .45, 87);
+hal(s4, '4-telefon-b', 12.7); dokun(s4, 28, 664, 12.7);
+dokun(s4, 195, 802, 13.1);
+const s5 = adim('5-kod', 13.3, 15.1);
+for (let i = 0; i < 6; i++) hal(s5, '5-kod-a', 13.9 + i * .1, [233, 69 + i * 61, 289, 16 + i * 61]);
+hal(s5, '5-kod-a', 14.55);
+// 4 · son kontrol, onay
+const s6 = adim('6-onay', 15.1, 16.2); dokun(s6, 195, 419, 16);
+adim('7-basari', 16.2);
+
+// 5 · salonun takvimi
+const t = ekle($('uyg2'), `<div class="s">${gorsel('8-takvim')}</div>`);
+hal(t, '8-takvim-a', 19);
+const c = ekle(t, `<div class="cerceve" style="left:${59 * PT}px;top:${541 * PT}px;width:${108 * PT}px;height:${80 * PT}px"></div>`);
+iz(c, 'opacity', [[18.95, 0], [19.1, 1], [21, 1], [21.3, 0]]);
+iz(c, 'transform', [[18.95, 'scale(1.5)', YUMUSAK], [19.4, 'scale(1)']]);
+iz('tel1', 'transform', [[18, 'none', GIT], [18.6, 'translateX(-1000px)']]);
+iz('tel2', 'transform', [[18, 'translateX(1000px)', GIT], [18.6, 'none']]);
+iz('tel2', 'opacity', [[17.95, 0], [18, 1]]);
+
+// altyazılar
+gorun('kim1', 0, 18, 0); gorun('kim2', 18.3, 23, 0);
+gorun('a1', 0, 1.9); gorun('a2', 2.1, 5.2); gorun('a3', 5.4, 10.1); gorun('a4', 10.3, 13.2); gorun('a4b', 13.4, 16.1); gorun('a5', 16.3, 18); gorun('a6', 18.3, 20.7); gorun('a7', 20.9, 23);
+gorun('sms', 21.1, 23, 60);
+// kapanış
+iz('son', 'transform', [[22.7, 'translateY(100%)', 'cubic-bezier(.7,0,.2,1)'], [23.2, 'none']]);
+gorun('s1', 23.05); gorun('s2', 23.1); gorun('s3', 23.4);
+</script>
+</body>
+</html>
