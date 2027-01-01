@@ -4,7 +4,8 @@
 #  - metrics/host: sunucunun disk ve belleği (host_metrics, /hostfs salt okunur) → Prometheus, job="omvila-host"
 #  - metrics/uptime: karşı sunucunun /health/live adresi dakikada bir (http_check) → Prometheus, job="omvila-uptime"
 #  - logs: uygulama günlükleri → kişisel veri süzgeci (ikinci katman) → Loki
-# Ortamdan: UPTIME_CHECK_URL (karşı sunucu). Yapılandırmada `$` yazmak için `$$`.
+# Ortamdan: UPTIME_CHECK_URL (karşı sunucu; tek adres veya `[https://a, https://b]` biçiminde liste).
+# Yapılandırmada `$` yazmak için `$$`.
 extensions:
   health_check:
     endpoint: 0.0.0.0:13133
@@ -32,7 +33,7 @@ receivers:
   http_check:
     collection_interval: 60s
     targets:
-      - endpoint: ${env:UPTIME_CHECK_URL}
+      - endpoints: ${env:UPTIME_CHECK_URL}
         method: GET
 
 processors:

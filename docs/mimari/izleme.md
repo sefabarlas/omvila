@@ -7,7 +7,7 @@ Her sunucuda (test ve canlı) aynı yığın, uygulamayla aynı Compose projesin
 
 | Hizmet | İş | Veri |
 |---|---|---|
-| `otel-collector` | api ve worker'dan OTLP (4318) alır; günlükte ikinci kişisel veri süzgeci; disk ve bellek (`job="omvila-host"`); karşı sunucuyu dakikada bir yoklar (`job="omvila-uptime"`) | yok |
+| `otel-collector` | api ve worker'dan OTLP (4318) alır; günlükte ikinci kişisel veri süzgeci; disk ve bellek (`job="omvila-host"`); karşı sunucuyu (ve `UPTIME_CHECK_URL` listesindeki diğer adresleri) dakikada bir yoklar (`job="omvila-uptime"`) | yok |
 | `prometheus` | metrik deposu ve uyarı kuralları (`prometheus/rules.yml`) | `prometheus_data`, 30 gün / en çok 2 GB |
 | `loki` | günlük deposu | `loki_data`, 14 gün |
 | `alertmanager` | uyarıları gruplar, `OPS_ALERT_EMAIL`'e e-postayla gönderir (4 saatte bir hatırlatır, düzelince "Düzeldi" gönderir) | `alertmanager_data` (susturmalar) |
@@ -45,7 +45,7 @@ E-posta konusu `[OMVILA canlı] Uyarı: <ad>` veya `[OMVILA test] …`. Eşikler
 | `SmsSaglayiciReddi` (kritik) | 15 dakikada gönderimlerin > %20'si reddedildi veya hata verdi (en az 5) | Giriş kodları gitmiyor olabilir. Loki'de "[Verimor]" (hata kodu), sağlayıcı panelinde kontör ve başlık |
 | `SmsTeslimHatasi` (uyarı) | 1 saatte teslim raporlarının > %20'si teslim edilemedi (en az 5) | Sağlayıcı panelinde operatör ve BTK başlık durumu |
 | `DiskDoluyor` (uyarı) / `DiskDolu` (kritik) | Bir dosya sistemi %70 / %85 üstünde | `df -h`, `docker system df` (derleme önbelleği: `docker builder prune -af`; dağıtım betikleri her dağıtımda temizler), `/srv/omvila/backups`; kalıcıysa disk büyütülür ([canli-ortam.md](canli-ortam.md) § 1) |
-| `KarsiSunucuErisilemiyor` (kritik) | Diğer sunucunun `/health/live` adresi 5 dakikadır 2xx dönmüyor | Canlıdan geliyorsa test sunucusu düşmüştür (önemsiz olabilir); testten geliyorsa **canlı düşmüştür**: sağlayıcı paneli, `ssh`, `docker compose ps` |
+| `KarsiSunucuErisilemiyor` (kritik) | Diğer sunucunun `/health/live` adresi (veya `UPTIME_CHECK_URL` listesindeki başka bir adres) 5 dakikadır 2xx dönmüyor | Düşen adres uyarının özetinde yazar; adres bir [ek siteyse](test-ortami.md#ek-siteler) sorun onun yığınındadır. Karşı sunucuysa: canlıdan geliyorsa test sunucusu düşmüştür (önemsiz olabilir); testten geliyorsa **canlı düşmüştür**: sağlayıcı paneli, `ssh`, `docker compose ps` |
 | `YedekEski` (kritik, yalnız canlı) | Son başarılı gece yedeği 26 saatten eski | `journalctl -u omvila-backup -n 100` ([backup/README.md](../../deploy/production/backup/README.md)) |
 
 Bakım sırasında beklenen uyarıyı susturmak: Grafana › Alerting › Silences (Alertmanager veri kaynağı) veya `docker compose … exec alertmanager amtool silence add alertname=<ad> --duration=2h --comment="bakım" --alertmanager.url=http://localhost:9093`.
@@ -70,7 +70,7 @@ Metrik etiketlerinde kişi, marka veya kayıt kimliği yoktur (yalnız yol şabl
 Dağıtımdan önce ortam dosyasına (`/srv/omvila/staging.env`, `/srv/omvila/production.env`) eklenir:
 - `GRAFANA_ADMIN_PASSWORD` (zorunlu; yoksa compose derleme adımında durur, çalışan yığın etkilenmez). Üretim: `openssl rand -base64 24`; asıl kopya parola yöneticisine.
 - `OPS_ALERT_EMAIL` ve SMTP değerleri (`EMAIL_SMTP_HOST`, `EMAIL_SMTP_USER`, `EMAIL_SMTP_PASSWORD`): uyarılar bu hesapla gider. Test sunucusunda da dolu olmalı: canlı düştüğünde uyarıyı test sunucusu gönderir.
-- `UPTIME_CHECK_URL` boş bırakılabilir (varsayılanlar karşı sunucunun API'si).
+- `UPTIME_CHECK_URL` boş bırakılabilir (varsayılanlar karşı sunucunun API'si). Birden çok adres `[https://a, https://b]` biçiminde yazılır; liste varsayılanın yerine geçer, karşı sunucunun adresi de listede olmalı.
 - `GRAFANA_HOST` boş bırakılabilir (varsayılanlar `grafana.omvila.com.tr`, `grafana.test.omvila.com.tr`).
 
 **Grafana adresi (DNS):** test sunucusunda `*.test.omvila.com.tr` joker kaydı `grafana.test` adını kapsar, iş yok. Canlıda dağıtımdan **önce** Cloudflare'de `grafana` için canlı sunucunun IP'sine A kaydı eklenir, proxy kapalı (gri bulut; sertifikayı Caddy Let's Encrypt'ten alır). Kayıt yokken dağıtılırsa yalnız bu adın sertifikası alınamaz (Caddy arka planda yeniden dener), diğer adlar etkilenmez. Dağıtım betiği Caddy'yi ve Grafana'yı zaten yeniden başlatır; DNS dağıtımdan sonra eklendiyse sertifikayı hemen almak için: `docker compose … restart caddy`. Denetim: `curl -sI https://grafana.omvila.com.tr/login` 200 ve `strict-transport-security` başlığı; `curl -s -o /dev/null -w '%{http_code}' https://grafana.omvila.com.tr/api/search` 401.

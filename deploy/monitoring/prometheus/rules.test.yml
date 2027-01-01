@@ -185,6 +185,22 @@ tests:
               summary: https://api.omvila.com.tr/health/live 5 dakikadır yanıt vermiyor
               description: Diğer sunucu (test ↔ canlı) veya onun Caddy/API'si düşmüş olabilir. Sağlayıcı paneli ve ssh ile denetleyin.
 
+  - name: liste hâlinde iki adres, yalnız biri düşer
+    interval: 1m
+    input_series:
+      - series: 'httpcheck_status{job="omvila-uptime", http_url="https://api.omvila.com.tr/health/live", http_status_class="2xx", http_method="GET"}'
+        values: '1x25'
+      - series: 'httpcheck_status{job="omvila-uptime", http_url="https://ek.example/saglik", http_status_class="2xx", http_method="GET"}'
+        values: '1x10 0x15'
+    alert_rule_test:
+      - eval_time: 25m
+        alertname: KarsiSunucuErisilemiyor
+        exp_alerts:
+          - exp_labels: { severity: kritik, http_url: 'https://ek.example/saglik' }
+            exp_annotations:
+              summary: https://ek.example/saglik 5 dakikadır yanıt vermiyor
+              description: Diğer sunucu (test ↔ canlı) veya onun Caddy/API'si düşmüş olabilir. Sağlayıcı paneli ve ssh ile denetleyin.
+
   - name: yedek yaşı
     interval: 1h
     input_series:
