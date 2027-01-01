@@ -5,6 +5,11 @@
 {
 	http_port {$CADDY_HTTP_PORT:80}
 	https_port {$CADDY_HTTPS_PORT:443}
+	# Ek siteler (dosyanın sonu) `log ek { output discard }` yazar: hata günlükleri http.log.error.ek adını alır ve burada
+	# dışlanır. Yoksa arkaları kapalıyken bağlananın IP'si Caddy'nin günlüğüne düşer. OMVILA'nın hata günlüğü aynen kalır.
+	log default {
+		exclude http.log.error.ek
+	}
 }
 
 # Tarayıcı güvenlik başlıkları (docs/mimari/test-ortami.md § Güvenlik başlıkları). Silme (-Server) olduğu için blok
@@ -123,3 +128,8 @@
 	rewrite @root {$SMS_LOG_PATH:/dev/sms}
 	reverse_proxy api:8080
 }
+
+# Ek siteler: aynı sunucudaki, OMVILA dışındaki ayrı yığınların site dosyaları (compose.yml § caddy, CADDY_EK_KLASORU;
+# docs/mimari/test-ortami.md § Ek siteler). Klasör boşsa yalnız uyarı yazılır. Bozuk bir ek dosya Caddy'nin tamamını
+# açtırmaz: dosya değişince önce `caddy validate`.
+import /etc/caddy/ek/*.caddy
