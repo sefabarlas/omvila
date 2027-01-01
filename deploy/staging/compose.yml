@@ -231,13 +231,18 @@ services:
       BASIC_AUTH_HASH: ${BASIC_AUTH_HASH:?BASIC_AUTH_HASH}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      # Ek siteler (Caddyfile'ın sonundaki import). Depodaki klasör boştur; sunucuda uygulama kopyasının dışında durur.
+      - ${CADDY_EK_KLASORU:-./caddy-ek}:/etc/caddy/ek:ro
       - caddy_data:/data
       - caddy_config:/config
     networks:
       default:
+        # Varsayılan geçit bu ağda kalsın: eşit öncelikte Docker ada göre seçer ve `omvila-kenar`'a geçer.
+        gw_priority: 1
         # Rezervasyon sunucusunun (SSR) API çağrısı kamu adresine gider; iç ağda doğrudan Caddy'ye çözülür.
         aliases:
           - ${API_HOST:-api.test.omvila.com.tr}
+      kenar: {}
     depends_on:
       - api
       - salon-panel
@@ -293,6 +298,14 @@ networks:
     ipam:
       config:
         - subnet: ${STAGING_SUBNET:-172.30.0.0/24}
+  # Aynı sunucudaki ayrı bir yığının sitesini Caddy'ye açtığı ağ: OMVILA'dan yalnız caddy katılır, postgres ve api oradan
+  # görünmez. Ağı OMVILA açar (external değil), o yığın yokken de açılır; o yığın bu sabit adla dışarıdan (external)
+  # katılır ve Caddy'yi bu alt ağdan tanır. Ad veya alt ağ değişirse o yığın da değişir.
+  kenar:
+    name: omvila-kenar
+    ipam:
+      config:
+        - subnet: ${KENAR_SUBNET:-172.30.1.0/24}
 
 volumes:
   pgdata:

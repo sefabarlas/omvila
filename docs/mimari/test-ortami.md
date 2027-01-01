@@ -1,6 +1,6 @@
 # Test ortamı (staging)
 
-Ürün sahibinin demo yaptığı ve uçtan uca denemelerin yapıldığı tek sunucu. Canlı ortam değildir: gerçek kişi verisi girilmez, SMS ve push sahte sağlayıcıyla çalışır (canlıda Verimor kullanılır, T-03). Kararlar ve varsayımlar: [acik-sorular.md](../acik-sorular.md) T-73 (API'nin Staging ortamı), T-74 (demo verisi), T-75 (imajlar ve compose), T-76 (SMS günlüğü, ters vekil).
+Ürün sahibinin demo yaptığı ve uçtan uca denemelerin yapıldığı tek sunucu. Canlı ortam değildir: OMVILA'ya gerçek kişi verisi girilmez (bu kural OMVILA'nın verisi içindir; sunucudaki ayrı yığınlar: [Ek siteler](#ek-siteler)), SMS ve push sahte sağlayıcıyla çalışır (canlıda Verimor kullanılır, T-03). Kararlar ve varsayımlar: [acik-sorular.md](../acik-sorular.md) T-73 (API'nin Staging ortamı), T-74 (demo verisi), T-75 (imajlar ve compose), T-76 (SMS günlüğü, ters vekil).
 
 ## Ortamlar
 
@@ -66,6 +66,28 @@ Tarayıcı güvenlik başlıklarını kenardaki Caddy verir ([`deploy/staging/Ca
 - Salon panelinde Zod 4 açılışta `Function("")` ile JIT denemesi yapar; CSP bunu engeller, Zod `try/catch` ile JIT'siz doğrulamaya düşer. Konsolda bir CSP ihlali görünmesi beklenir, işlev bozulmaz (`z.config({ jitless: true })` ile susturulabilir).
 - Daha sıkı politika için: panellerde `style-src`'den `'unsafe-inline'`ı kaldırmak için satır içi `<style>` ve `style=""` olmadığının tarayıcıda doğrulanması; `report-to` ile ihlal raporu toplamak.
 
+### Ek siteler
+
+Test sunucusunda OMVILA dışında, kendi verisini taşıyan ayrı bir yığın (ayrı Compose projesi) bulunabilir (ürün sahibi kararı, 1 Ocak 2027). 80 ve 443'ü OMVILA'nın Caddy'si tuttuğundan o yığının sitesini de o sunar. "Gerçek kişi verisi girilmez" kuralı OMVILA'nın verisi içindir; öbür yığının verisi, yedeği ve saklama kuralları kendi deposundadır. Depo herkese açık olduğundan o yığının adı, adresi ve dosyaları buraya yazılmaz.
+
+- **Klasör:** Caddyfile'ın sonundaki `import`, kapsayıcıdaki `/etc/caddy/ek/*.caddy` dosyalarını okur. Sunucudaki yeri `CADDY_EK_KLASORU`'dur: tam yol verilir ve uygulama kopyasının dışında durur (`/srv/omvila/caddy-ek`), çünkü `app` her dağıtımda yenilenir. Değişken boşsa depodaki boş klasör ([`deploy/staging/caddy-ek`](../../deploy/staging/caddy-ek/README.md)) takılır; Caddy yalnız "No files matching import glob pattern" uyarısı yazar.
+- **Ağ:** öbür yığın `omvila-kenar` ağına dışarıdan (`external: true`) katılır. Ağı OMVILA açar, bu yüzden OMVILA öbür yığın yokken de açılır; öbür yığın ise OMVILA'dan sonra açılır. OMVILA'dan bu ağda yalnız Caddy vardır: postgres, api ve diğerleri oradan erişilemez. Öbür yığın Caddy'yi alt ağından tanır (`KENAR_SUBNET`, varsayılan `172.30.1.0/24`); ağın adı veya alt ağı değişirse orada da değişir. Ağa bağlı kapsayıcı varken `dc down` ağı silmez, "Resource is still in use" yazar; sonraki `dc up -d` aynı ağı kullanır.
+- **Dosya:** günlük adı tam olarak `ek` olmalıdır. Caddyfile'daki genel ayar yalnız `http.log.error.ek`'i dışlar; `log ek` yazılmazsa veya başka ad verilirse, sitenin arkası kapalıyken bağlananın IP'si Caddy'nin günlüğüne düşer. OMVILA'nın hata günlüğü değişmez.
+  ```caddyfile
+  ek-site.example {
+  	log ek {
+  		output discard
+  	}
+  	reverse_proxy <kapsayıcı>:<port>
+  }
+  ```
+- **Önce denetim:** bozuk bir ek dosya (yazım hatası, OMVILA'nınkiyle çakışan adres) Caddy'nin tamamını açtırmaz: ilk yeniden başlatmada, yani en geç sonraki dağıtımda, bütün test adresleri kapanır. Çalışan Caddy etkilenmediğinden dosya eklenince veya değişince hemen denetleyin:
+  ```bash
+  dc exec caddy caddy validate --config /etc/caddy/Caddyfile   # "Valid configuration" demeli; demezse dosyayı geri alın
+  dc exec caddy caddy reload --config /etc/caddy/Caddyfile     # kesintisiz uygular
+  ```
+- **İzleme:** ek sitenin canlılık adresi `UPTIME_CHECK_URL` listesine eklenebilir ([izleme.md § 6](izleme.md#6-kurulum-sunucu-başına-bir-kez)).
+
 ## Sunucu
 
 - Hostinger KVM 2 VPS (Almanya), 21 Kasım 2026'da 12 aylık alındı. Ubuntu 26.04 LTS, 2 vCPU, 8 GB bellek, 96 GB disk, 2 GB takas. Adres ve erişim ekipte bilinir; depo herkese açık olduğundan burada yazmaz. Komutlarda `<sunucu>` olarak geçer.
@@ -73,7 +95,7 @@ Tarayıcı güvenlik başlıklarını kenardaki Caddy verir ([`deploy/staging/Ca
 - Güvenlik duvarı (ufw): yalnız 22, 80, 443 (tcp ve udp).
 - Docker Engine 29 ve Compose v5, resmi Docker deposundan.
 - Hostinger'ın ücretsiz haftalık yedeği açık; ücretli günlük yedek alınmadı (veritabanı yedeği aşağıda).
-- Canlı barındırma ayrı sunucudadır (yurt içi; T-07, [canli-ortam.md](canli-ortam.md)); test ortamı gerçek kişi verisi taşımadığından ona bağlı değildir.
+- Canlı barındırma ayrı sunucudadır (yurt içi; T-07, [canli-ortam.md](canli-ortam.md)); OMVILA'nın test ortamı gerçek kişi verisi taşımadığından ona bağlı değildir.
 
 Sunucudaki düzen:
 
@@ -85,6 +107,7 @@ Sunucudaki düzen:
 | `/srv/omvila/basic-auth.txt` | Basic auth parolasının açık hâli (izin 600) |
 | `/srv/omvila/bin/pg-backup.sh` | Günlük veritabanı yedeği betiği |
 | `/srv/omvila/backups` | Yedekler (14 gün) |
+| `/srv/omvila/caddy-ek` | Ek sitelerin Caddy dosyaları (`CADDY_EK_KLASORU`; yalnız [ek site](#ek-siteler) varsa) |
 
 ## İlk kurulum
 
@@ -183,7 +206,7 @@ alias dc='cd /srv/omvila/app && docker compose -f deploy/staging/compose.yml --e
 | Durum | `dc ps` |
 | Günlük | `dc logs -f api worker` (SMS metni, telefon, ad günlüğe yazılmaz); arama ve pano Grafana'da ([izleme.md](izleme.md)) |
 | Yeniden başlatma | `dc restart api worker` |
-| Durdurma (veri kalır) | `dc down` |
+| Durdurma (veri kalır) | `dc down` ([ek siteler](#ek-siteler) de kapanır) |
 | Veritabanına bağlanma | `dc exec postgres psql -U omvila_migrator -d omvila` |
 
 ### Güncelleme
