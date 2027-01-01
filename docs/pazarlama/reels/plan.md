@@ -27,6 +27,8 @@ Amaç: Yakında sayfasının "Haber al" listesine yönlendirmek. Her videonun so
 | — | hikâye anketleri | **Ertelendi (17 Aralık 2026):** takipçi az; anket ya boş kalır ya da birkaç yanıtla yanıltır. Takipçi sayısı anlamlı yanıt alınacak düzeye gelince açılır, açılıştan sonra da olabilir. Reels değil hikâye: "Haftada kaç müşteriniz gelmiyor?", "Randevuları nerede tutuyorsunuz?" O zamana kadar hikâyede yeni videolar ve "Haber al" bağlantısı paylaşılır. | — |
 | Lansman | `yayinda` | Logo animasyonu + "Artık yayında." + "31 Ocak'a kadar kaydolun, 30 gün ücretsiz kullanın. · Kart bilgisi gerekmez · omvila.com.tr" (açılış kampanyası, 26 Aralık 2026 – 31 Ocak 2027) (hazır, 11 sn; efektler ve 4. saniyeden başlayan kısa seslendirme: "Omvila artık yayında. Otuz bir Ocak'a kadar kaydolun, otuz gün ücretsiz kullanın."; açılış günü paylaşılır); ardından § 2'nin kalanı | — |
 | Lansman (reklam) | `yayinda-uzun` | Reklam için 25,5 sn: dert (defter, cevapsız arama, "Yarına yer var mı?"), "Artık yayında.", online randevu, SMS hatırlatma, kapora, kasa/paket/prim, "31 Ocak'a kadar kaydolun, 30 gün ücretsiz kullanın. · Kart bilgisi gerekmez" (açılış kampanyası). Ses kapalı izlenebilsin diye her cümle ekranda; başlık ilk karede hazır; önemli her şey 4:5 akış kırpmasında. Ekranlar diğer videolardan (hazır: seslendirme ve altında efektler, 25,5 sn; reklam metni § 5) | — |
+| Profil | `bir-saat` | Tek bir saatin hikâyesi: "Salı 14:30". Ayşe gelmez, saat boş geçer; kadran geri sarılır ve aynı saat OMVILA ile yeniden yaşanır: gece bağlantıdan seçilir, bir gün önce hatırlatma gider, Ayşe haber verince saat bekleme listesindeki Buse'ye geçer, Geldi, Tamamlandı; kart dolu bir günün takvimine oturur. "Saatleriniz boş kalmasın. Bize yazın, 10 dakikada gösterelim." Konuşmasız, 29 sn; ürün ekranı, tarih, fiyat ve kampanya yok, bütün işletme türlerine uyar. Profilde paylaşılır ve sabitlenir (ürün sahibi kararı, 2 Ocak 2027), mesajla gönderilmez; gönderi metni § 5 | — |
+| Mesajla | `tanisma` | `yayinda-uzun`'un tarihsiz sürümü: dert, on iki işletme türü, online randevu, SMS hatırlatma, kapora, kasa/paket/prim. Instagram mesajına cevap verene gönderilir; mesaja özel ekran akışı videosu hazır olunca yerini ona bırakır ([takip-metinleri.md](../satis-gorusmesi/takip-metinleri.md)). Seslendirme `yayinda-uzun`'dan kesilir (`ses.py`; yeni kayıt gerekmez), 26,5 sn | — |
 | Tanıdık an 1 | `cumartesi` | "Cumartesi 10:00 için" mesaj, cevapsız arama, Instagram mesajı ve iki isimli defter kartı düşer, aynı saatin üstüne yığılır: "Saat bir, isteyen beş." → "Kime 'evet' dediniz?" Çözüm gösterilmez, OMVILA yalnız sondaki imzada (taslak, 12,5 sn: seslendirmesiz; ses ortam, olay sesleri ve yükselen ritimden oluşur; § 5 Tanıdık an) | — |
 | Tanıdık an 2 | `yoldayim` | 14:00 randevusu "Yoldayım, 5 dk" yazar; saat 14:12, 14:25, 14:38'e atlar, mesajlar gelir ("Az kaldı", "Park yeri arıyorum", "Geldim sayılır"). Sonra günün takvimi domino gibi kayar: "Bir gecikme, bütün gün kayar." Çözüm gösterilmez (taslak, 12,5 sn: seslendirmesiz; ortam, mesaj ve saat sesleri, her gecikmede yarım ton inen bas; § 5 Tanıdık an) | — |
 | Tanıdık an 3 | `gece-mesaj` | 23:40, salon kapalı: kilit ekranına SMS ve Instagram mesajları düşer ("Yarın yeriniz var mı?", "Fiyat ne?", "Kaçta açıyorsunuz?"): "Salon kapandı. Mesai bitmedi." Sabah 08:30'da aynı kişiler takvimde online randevuyla: "Bağlantınız gece de çalışır." Uygulama bildirimi gösterilmez (K4), fiyatın cevabı yok (taslak, 12,5 sn: seslendirmesiz; gece odası, titreşim, alçak akor; sabahta kuş ve aydınlık arpej; § 5 Tanıdık an) | — |
@@ -835,6 +837,17 @@ Eski programdan geçmek gözünüzü korkutmasın. Müşteri listenizi CSV dosya
 31 Ocak'a kadar kaydolun, 30 gün ücretsiz kullanın: omvila.com.tr
 
 #salonyönetimi #müşterilistesi #randevu #kuaför #berber #güzelliksalonu #omvila
+```
+
+**bir-saat** (profilde sabitlenir; günü belirlenmedi, içinde "Salı 14:30" geçtiği için salı günü uygundur)
+```
+Salı 14:30. Ayşe gelecekti, gelmedi. Saat boş geçti.
+
+Aynı saati baştan alalım: gece bağlantıdan seçildi, bir gün önce hatırlatması gitti, Ayşe gelemeyeceğini haber verdi, saat bekleyen müşteriye geçti.
+
+Sizde ayda kaç saat boş geçiyor? Yorumlara yazın.
+
+#randevu #onlinerandevu #beklemelistesi #salonyönetimi #kuaför #berber #güzelliksalonu #omvila
 ```
 
 ### Reklam metni (yayinda-uzun)

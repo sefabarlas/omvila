@@ -39,7 +39,7 @@ Amaç satış değil, 10 dakikalık görüşme ya da ziyaret almaktır. Yakında
 
 - Günde 10–15 salon, hepsi elle. Bot, toplu gönderim aracı ve aynı metni arka arkaya yapıştırmak yok; Instagram hesabı kısıtlayabilir.
 - `[…]` yerine o profilde gerçekten gördüğünüz bir şeyi yazın. Yazacak bir şey bulamadıysanız o salonu geçin.
-- İlk mesajda bağlantı, fiyat ve dosya olmasın.
+- İlk mesajda bağlantı, fiyat, video ve dosya olmasın. Tanışma videosu cevap gelince gider (aşağıda).
 - Cevap gelmezse 3–4 gün sonra bir hatırlatma gönderin, sonra bırakın. "İlgilenmiyorum" diyene bir daha yazmayın.
 - Yazdığınız her salonu takip tablosuna ekleyin: kaynak Instagram, sıradaki adım hatırlatma tarihi, istemeyen için "yazmayın" notu. Tür listede yoksa Diğer'i seçip türü nota yazın.
 
@@ -105,12 +105,23 @@ Profilinde "randevu için DM" yazan işletmede ikinci cümlenin yerine şunu yaz
 
 > Merhaba, geçen gün randevu sistemi için yazmıştım. Günde kaç kişi randevu için mesaj atıyor ya da arıyor? Sayı azsa size gerekmeyebilir, çoksa 10 dakikada göstereyim.
 
+### Tanışma videosu
+
+`OMVILA/Pazarlama/Reels/tanisma.mp4`, 26 saniye. Ne yaptığımızı, kimler için olduğunu ve programın ekranlarını gösterir; ses kapalıyken de anlaşılır. Tarih ve fiyat geçmez.
+
+- **Ne zaman:** işletme cevap verip ne olduğunu sorunca ya da kararsız kalınca. "Olur, gösterin" diyene göndermeyin, doğrudan gün alın.
+- **Nasıl:** videoyu gönderin, hemen altına tek soru yazın.
+- **Profilde:** bunu değil, `bir-saat.mp4`'ü paylaşıp sabitleyin. İlk mesajı alan önce profile bakar, onu orada görür.
+
+> 26 saniyelik kısa bir video bırakıyorum, sesi açmanız gerekmiyor. Sizde en çok hangisi işe yarar: online randevu, hatırlatma ya da kapora?
+
 ### Gelen cevaplar
 
 | Cevap | Siz |
 |---|---|
 | "Olur, gösterin." | "[Gün] [saat] uygun mu? Size uğrayabilirim ya da telefonda birlikte bakarız." Numarasını isteyin ve sorun: "Size bu numaradan yazabilir miyim?" |
 | "Fiyatı ne?" | "Tek çalışan için aylık 549 ₺, 10 personele kadar 1.290 ₺, KDV hariç. 31 Ocak'a kadar kaydolursanız ilk 30 gün ücretsiz, kart istenmiyor. Siz kaç kişi çalışıyorsunuz?" |
+| "Nedir bu, nasıl çalışıyor?" | Tanışma videosunu ve altındaki soruyu gönderin. Cevabına göre: "Onu sizin hizmetlerinizle 10 dakikada göstereyim, [gün] uygun mu?" |
 | "Link atın." | Türün sayfasını gönderin: omvila.com.tr/kuafor, /berber, /guzellik-merkezi (tırnak için de), /spa-masaj, /diyetisyen; yeni türlerde /dovme-piercing, /pet-kuaforu, /kisisel-antrenor, /ozel-ders, /fotograf-studyosu, /danismanlik. Sayfa henüz açılmıyorsa omvila.com.tr gönderin. Ardından: "Yarın bakabildiniz mi diye yazayım mı?" |
 | "Zaten program kullanıyoruz." | "Ne güzel. Müşteri oradan saatini kendisi seçebiliyor mu?" Evet derse: "Memnunsanız değiştirmeyin. En çok neyi eksik buluyorsunuz?" |
 | "DM ya da WhatsApp bize yetiyor." | "Anlıyorum. Akşam geç saatte yazana kim cevap veriyor?" |
