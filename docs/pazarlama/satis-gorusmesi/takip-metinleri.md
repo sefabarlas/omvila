@@ -107,13 +107,17 @@ Profilinde "randevu için DM" yazan işletmede ikinci cümlenin yerine şunu yaz
 
 ### Tanışma videosu
 
-`OMVILA/Pazarlama/Reels/tanisma.mp4`, 26 saniye. Ne yaptığımızı, kimler için olduğunu ve programın ekranlarını gösterir; ses kapalıyken de anlaşılır. Tarih ve fiyat geçmez.
+`OMVILA/Pazarlama/Reels/randevu-akisi.mp4`, 25 saniye. Müşterinin telefonunda randevunun nasıl alındığını, sonra aynı randevunun salonun takvimine düştüğünü gösterir. Konuşma yok, altyazılı. Örnek salon kuafördür; başka türde işletmeye gönderirken bunu yazın.
 
 - **Ne zaman:** işletme cevap verip ne olduğunu sorunca ya da kararsız kalınca. "Olur, gösterin" diyene göndermeyin, doğrudan gün alın.
 - **Nasıl:** videoyu gönderin, hemen altına tek soru yazın.
 - **Profilde:** bunu değil, `bir-saat.mp4`'ü paylaşıp sabitleyin. İlk mesajı alan önce profile bakar, onu orada görür.
 
-> 26 saniyelik kısa bir video bırakıyorum, sesi açmanız gerekmiyor. Sizde en çok hangisi işe yarar: online randevu, hatırlatma ya da kapora?
+> Müşterinizin nasıl randevu alacağını 25 saniyede gösteren bir video bırakıyorum, sesi açmanız gerekmiyor. Sizde randevular şimdi nereden geliyor, telefondan mı mesajdan mı?
+
+Kuaför dışındaki işletmeye ilk cümleden sonra ekleyin: "Örnek bir kuaför salonu, sizde kendi hizmetleriniz görünür."
+
+Kapora, kasa ve paketi de soran olursa `tanisma.mp4`'ü gönderin (26 saniye, konuşmalı).
 
 ### Gelen cevaplar
 
