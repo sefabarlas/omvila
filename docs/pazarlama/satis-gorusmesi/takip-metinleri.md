@@ -11,6 +11,7 @@
 - **Tanımadığınız salonlara toplu mesaj atmayın.** Telefona SMS ya da WhatsApp mesajı yalnız görüştüğünüz ve yazmanıza izin veren salona gider. Tanımadığınız salona ilk mesaj yalnız Instagram'dan, tek tek ve elle yazılır (aşağıda).
 - **Tek mesajda tek istek.** Cevap gelmezse iki gün sonra bir kez arayın, sonra bırakın.
 - **Salonun yoğun saatinde aramayın.** Hafta içi sabah açılıştan sonra ya da öğleden sonra arayın; cumartesi aramayın.
+- **Salon olmayana "salon" demeyin.** Dövme, pilates ya da fotoğraf için "stüdyo", diyetisyen ve danışman için "ofis", diğerleri için "işletme"; diyetisyen, antrenör ve danışmanda "müşteri" yerine "danışan", özel derste "veli ya da öğrenci" yazın. Salon ve Salon Plus planın adıdır, her türde aynı kalır.
 - `[…]` yerlerini doldurun. Her aramadan sonra takip tablosuna sıradaki adımı ve tarihini yazın.
 
 ## Takvim
@@ -32,7 +33,7 @@ OMVILA deneme bitmeden 3 gün önce kendiliğinden e-posta gönderir, ama yalnı
 
 Amaç satış değil, 10 dakikalık görüşme ya da ziyaret almaktır. Yakındaki salona önce yazıp sonra uğrayabilirsiniz.
 
-**Kime:** tek ilçe; 2–8 personel; son bir haftada paylaşım yapmış. Profilinde "randevu için DM" yazanlardan başlayın.
+**Kime:** tek ilçe; son bir haftada paylaşım yapmış. Salonlarda 2–8 personel; antrenör, özel ders ve danışmanlıkta tek çalışan da uygundur. Bir haftada bir ya da iki türe yazın ki cevapları karşılaştırabilesiniz. Profilinde "randevu için DM" yazanlardan başlayın.
 
 **Nasıl**
 
@@ -40,11 +41,11 @@ Amaç satış değil, 10 dakikalık görüşme ya da ziyaret almaktır. Yakında
 - `[…]` yerine o profilde gerçekten gördüğünüz bir şeyi yazın. Yazacak bir şey bulamadıysanız o salonu geçin.
 - İlk mesajda bağlantı, fiyat ve dosya olmasın.
 - Cevap gelmezse 3–4 gün sonra bir hatırlatma gönderin, sonra bırakın. "İlgilenmiyorum" diyene bir daha yazmayın.
-- Yazdığınız her salonu takip tablosuna ekleyin: kaynak Instagram, sıradaki adım hatırlatma tarihi, istemeyen için "yazmayın" notu.
+- Yazdığınız her salonu takip tablosuna ekleyin: kaynak Instagram, sıradaki adım hatırlatma tarihi, istemeyen için "yazmayın" notu. Tür listede yoksa Diğer'i seçip türü nota yazın.
 
 > **Hukukçuya sorun:** Salona Instagram'dan yazılan tanıtım mesajının ticari ileti kurallarına girip girmediği teyit edilmedi. Teyide kadar sayıyı düşük tutun.
 
-### İlk mesaj
+### İlk mesaj: bugün yazabileceğiniz türler
 
 **Kuaför**
 
@@ -58,11 +59,51 @@ Amaç satış değil, 10 dakikalık görüşme ya da ziyaret almaktır. Yakında
 
 > Merhaba, ben OMVILA'dan [adınız]. Profilinizde [ipek kirpik ve cilt bakımı] yaptığınızı gördüm. Güzellik salonları için bir randevu sistemi yapıyoruz: müşteri boş saati kendisi seçiyor, paketten kalan seans kendiliğinden sayılıyor. Salonunuzda nasıl duracağını 10 dakikada göstereyim mi?
 
+**Tırnak**
+
+> Merhaba, ben OMVILA'dan [adınız]. Paylaştığınız [protez tırnak] çok güzel olmuş. Tırnak stüdyoları için bir randevu sistemi yapıyoruz: müşteri işlemi ve boş saati kendisi seçiyor, siz işlemdeyken mesaj cevaplamıyorsunuz. Sizde nasıl duracağını 10 dakikada göstereyim mi?
+
+**Spa ve masaj**
+
+> Merhaba, ben OMVILA'dan [adınız]. Profilinizde [aromaterapi masajı] yaptığınızı gördüm. Spa ve masaj salonları için bir randevu sistemi yapıyoruz: müşteri masajını ve saatini kendisi seçiyor, iptal olan saat bekleyen müşteriye teklif ediliyor. Salonunuzda nasıl duracağını 10 dakikada göstereyim mi?
+
 **Diyetisyen**
 
 > Merhaba, ben OMVILA'dan [adınız]. [Online görüşme] yaptığınızı gördüm. Diyetisyenler için bir randevu sistemi yapıyoruz: danışan görüşme saatini kendisi seçiyor, hatırlatma SMS'i kendiliğinden gidiyor. Sizde nasıl duracağını 10 dakikada göstereyim mi?
 
-Profilinde "randevu için DM" yazan salonda ikinci cümlenin yerine şunu yazabilirsiniz: "Randevuları DM'den aldığınızı gördüm."
+Profilinde "randevu için DM" yazan işletmede ikinci cümlenin yerine şunu yazabilirsiniz: "Randevuları DM'den aldığınızı gördüm."
+
+### İlk mesaj: yeni türler
+
+> **Önce bakın:** Bu altı türe, üçü de tamam olunca yazın. (1) Canlı panelde kayıt ekranında tür seçilebiliyor. (2) Türün tanıtım sayfası açılıyor. (3) OMVILA İşletme'nin yeni türleri tanıyan sürümü yayımlandı. 2 Ocak 2027'de ilk ikisi canlıda değildi.
+
+**Dövme ve piercing**
+
+> Merhaba, ben OMVILA'dan [adınız]. Paylaştığınız [dövme] çok iyi olmuş. Dövme ve piercing stüdyoları için bir randevu sistemi yapıyoruz: her seans kendi süresiyle takvime giriyor, uzun seanstan kapora isteyebiliyorsunuz ve havale doğrudan sizin hesabınıza geliyor. Stüdyonuzda nasıl duracağını 10 dakikada göstereyim mi?
+
+**Pet kuaförü**
+
+> Merhaba, ben OMVILA'dan [adınız]. Paylaştığınız [köpeğin tıraşı] çok güzel olmuş. Pet kuaförleri için bir randevu sistemi yapıyoruz: müşteri hizmeti ve boş saati kendisi seçiyor, büyük ırkla küçük ırkın süresi ayrı hesaplanıyor. Sizde nasıl duracağını 10 dakikada göstereyim mi?
+
+**Kişisel antrenör, birebir pilates ve yoga**
+
+> Merhaba, ben OMVILA'dan [adınız]. [Birebir reformer] dersi verdiğinizi gördüm. Birebir ders verenler için bir randevu sistemi yapıyoruz: danışan saatini kendisi seçiyor, paketten kalan ders kendiliğinden sayılıyor. Sizde nasıl duracağını 10 dakikada göstereyim mi?
+
+Yalnız grup dersi veren stüdyoya yazmayın; OMVILA'da her randevu tek kişiliktir.
+
+**Özel ders**
+
+> Merhaba, ben OMVILA'dan [adınız]. [Matematik] dersi verdiğinizi gördüm. Özel ders verenler için bir randevu sistemi yapıyoruz: haftalık dersi bir kez yazıyorsunuz, her hafta takvime kendiliğinden giriyor, hatırlatma SMS'i de gidiyor. Sizde nasıl duracağını 10 dakikada göstereyim mi?
+
+**Fotoğraf stüdyosu**
+
+> Merhaba, ben OMVILA'dan [adınız]. Paylaştığınız [aile çekimi] çok güzel olmuş. Fotoğraf stüdyoları için bir randevu sistemi yapıyoruz: müşteri çekimi ve boş saati kendisi seçiyor, uzun çekimden kapora isteyebiliyorsunuz ve havale doğrudan sizin hesabınıza geliyor. Stüdyonuzda nasıl duracağını 10 dakikada göstereyim mi?
+
+**Danışmanlık ve koçluk**
+
+> Merhaba, ben OMVILA'dan [adınız]. [Kariyer koçluğu] yaptığınızı gördüm. Danışmanlar ve koçlar için bir randevu sistemi yapıyoruz: danışan uygun saati kendisi seçiyor, saat bulmak için yazışmıyorsunuz. Sizde nasıl duracağını 10 dakikada göstereyim mi?
+
+Psikolog ve diğer sağlık mesleklerine bu metinle yazmayın; hazır listede sağlık ve psikoloji hizmeti yoktur.
 
 ### Hatırlatma (3–4 gün sonra, bir kez)
 
@@ -72,20 +113,22 @@ Profilinde "randevu için DM" yazan salonda ikinci cümlenin yerine şunu yazabi
 
 | Cevap | Siz |
 |---|---|
-| "Olur, gösterin." | "[Gün] [saat] uygun mu? Salona uğrayabilirim ya da telefonda birlikte bakarız." Numarasını isteyin ve sorun: "Size bu numaradan yazabilir miyim?" |
+| "Olur, gösterin." | "[Gün] [saat] uygun mu? Size uğrayabilirim ya da telefonda birlikte bakarız." Numarasını isteyin ve sorun: "Size bu numaradan yazabilir miyim?" |
 | "Fiyatı ne?" | "Tek çalışan için aylık 549 ₺, 10 personele kadar 1.290 ₺, KDV hariç. 31 Ocak'a kadar kaydolursanız ilk 30 gün ücretsiz, kart istenmiyor. Siz kaç kişi çalışıyorsunuz?" |
-| "Link atın." | Türün sayfasını gönderin: omvila.com.tr/kuafor, /berber, /guzellik-merkezi ya da /diyetisyen. Ardından: "Yarın bakabildiniz mi diye yazayım mı?" |
+| "Link atın." | Türün sayfasını gönderin: omvila.com.tr/kuafor, /berber, /guzellik-merkezi (tırnak için de), /spa-masaj, /diyetisyen; yeni türlerde /dovme-piercing, /pet-kuaforu, /kisisel-antrenor, /ozel-ders, /fotograf-studyosu, /danismanlik. Yeni sayfayı göndermeden önce kendiniz açıp bakın. Ardından: "Yarın bakabildiniz mi diye yazayım mı?" |
 | "Zaten program kullanıyoruz." | "Ne güzel. Müşteri oradan saatini kendisi seçebiliyor mu?" Evet derse: "Memnunsanız değiştirmeyin. En çok neyi eksik buluyorsunuz?" |
 | "DM ya da WhatsApp bize yetiyor." | "Anlıyorum. Akşam geç saatte yazana kim cevap veriyor?" |
 | "Müşterim bunu kullanmaz." | "Uygulama indirmiyor, üye olmuyor. Bağlantıyı açıp saat seçiyor, telefonuna gelen kodla bitiriyor. Arayanı da siz takvime yazarsınız." |
 | "Gelmeyen müşteri çok." | "Randevudan önce hatırlatma SMS'i gidiyor; isterseniz kapora istersiniz, havale doğrudan sizin hesabınıza gelir. Haftada kaç kişi gelmiyor?" Sayıyı not alın. |
+| "Grup dersim var." (pilates, yoga) | "Şu an her randevu tek kişilik, grup dersi açılmıyor. Birebir dersleriniz de var mı?" Yoksa uğraşmayın, not alın. |
+| "Hayvanın ya da öğrencinin bilgisini tutuyor mu?" | "Ayrı kayıt yok. Müşteri randevu alırken not yazabiliyor, siz de randevuya not ekliyorsunuz. 18 yaşından küçük öğrencide randevuyu velisi alıyor." |
 | "İlgilenmiyorum." | "Anladım, cevabınız için teşekkür ederim. Bir daha yazmam." Yazmayın. |
 
 Fiyat ve kampanya cevabı 31 Ocak 2027'ye kadar geçerlidir; 1 Şubat'tan sonra "ilk 14 gün ücretsiz" yazın.
 
 ### Ne zaman değiştirmeli
 
-İki haftada 100 salona yazın ve kaç görüşme çıktığını sayın. 3'ten azsa önce ilk mesajı değiştirin; 3 ve üstüyse aynı metinle sürdürün. Bu eşik tahmindir, kendi sayınız çıkınca onu kullanın.
+İki haftada 100 işletmeye yazın ve kaç görüşme çıktığını tür tür sayın. Toplam 3'ten azsa önce ilk mesajı değiştirin; 3 ve üstüyse aynı metinle sürdürün. Bu eşik tahmindir, kendi sayınız çıkınca onu kullanın.
 
 Görüşme günü alınınca aşağıdan devam edin.
 
@@ -182,10 +225,12 @@ Bu mesajdan sonra yeniden tanıtım mesajı göndermeyin.
 
 **Mesaj 6: ödediyse**
 
-> Merhaba [Ad] Hanım/Bey, ödemeniz ulaştı, aboneliğiniz açık. Takıldığınız her şey için bu numara sizde. Çevrenizde randevuyla çalışan ve müşterisi gelmeyen bir salon varsa tanıştırırsanız sevinirim.
+> Merhaba [Ad] Hanım/Bey, ödemeniz ulaştı, aboneliğiniz açık. Takıldığınız her şey için bu numara sizde. Çevrenizde randevuyla çalışan ve müşterisi gelmeyen bir işletme varsa tanıştırırsanız sevinirim.
 
 Göndermeden önce ödemenin platform panelinde eşleştiğini görün.
 
 ## Söz vermeyin
+
+Grup dersi, evcil hayvan ya da öğrenci kaydı, fotoğraf teslimi, görüntülü görüşme bağlantısı, sağlık bilgisi tutma.
 
 WhatsApp'tan hatırlatma için tarih, müşteriden kartla ödeme, "verileriniz hiç silinmez", deneme süresini uzatma, yüzde ile azalma.
