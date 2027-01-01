@@ -45,7 +45,7 @@ Amaç satış değil, 10 dakikalık görüşme ya da ziyaret almaktır. Yakında
 
 > **Hukukçuya sorun:** Salona Instagram'dan yazılan tanıtım mesajının ticari ileti kurallarına girip girmediği teyit edilmedi. Teyide kadar sayıyı düşük tutun.
 
-### İlk mesaj: bugün yazabileceğiniz türler
+### İlk mesaj
 
 **Kuaför**
 
@@ -70,12 +70,6 @@ Amaç satış değil, 10 dakikalık görüşme ya da ziyaret almaktır. Yakında
 **Diyetisyen**
 
 > Merhaba, ben OMVILA'dan [adınız]. [Online görüşme] yaptığınızı gördüm. Diyetisyenler için bir randevu sistemi yapıyoruz: danışan görüşme saatini kendisi seçiyor, hatırlatma SMS'i kendiliğinden gidiyor. Sizde nasıl duracağını 10 dakikada göstereyim mi?
-
-Profilinde "randevu için DM" yazan işletmede ikinci cümlenin yerine şunu yazabilirsiniz: "Randevuları DM'den aldığınızı gördüm."
-
-### İlk mesaj: yeni türler
-
-> **Önce bakın:** Bu altı türe, üçü de tamam olunca yazın. (1) Canlı panelde kayıt ekranında tür seçilebiliyor. (2) Türün tanıtım sayfası açılıyor. (3) OMVILA İşletme'nin yeni türleri tanıyan sürümü yayımlandı. 2 Ocak 2027'de ilk ikisi canlıda değildi.
 
 **Dövme ve piercing**
 
@@ -105,6 +99,8 @@ Yalnız grup dersi veren stüdyoya yazmayın; OMVILA'da her randevu tek kişilik
 
 Psikolog ve diğer sağlık mesleklerine bu metinle yazmayın; hazır listede sağlık ve psikoloji hizmeti yoktur.
 
+Profilinde "randevu için DM" yazan işletmede ikinci cümlenin yerine şunu yazabilirsiniz: "Randevuları DM'den aldığınızı gördüm."
+
 ### Hatırlatma (3–4 gün sonra, bir kez)
 
 > Merhaba, geçen gün randevu sistemi için yazmıştım. Günde kaç kişi randevu için mesaj atıyor ya da arıyor? Sayı azsa size gerekmeyebilir, çoksa 10 dakikada göstereyim.
@@ -115,11 +111,12 @@ Psikolog ve diğer sağlık mesleklerine bu metinle yazmayın; hazır listede sa
 |---|---|
 | "Olur, gösterin." | "[Gün] [saat] uygun mu? Size uğrayabilirim ya da telefonda birlikte bakarız." Numarasını isteyin ve sorun: "Size bu numaradan yazabilir miyim?" |
 | "Fiyatı ne?" | "Tek çalışan için aylık 549 ₺, 10 personele kadar 1.290 ₺, KDV hariç. 31 Ocak'a kadar kaydolursanız ilk 30 gün ücretsiz, kart istenmiyor. Siz kaç kişi çalışıyorsunuz?" |
-| "Link atın." | Türün sayfasını gönderin: omvila.com.tr/kuafor, /berber, /guzellik-merkezi (tırnak için de), /spa-masaj, /diyetisyen; yeni türlerde /dovme-piercing, /pet-kuaforu, /kisisel-antrenor, /ozel-ders, /fotograf-studyosu, /danismanlik. Yeni sayfayı göndermeden önce kendiniz açıp bakın. Ardından: "Yarın bakabildiniz mi diye yazayım mı?" |
+| "Link atın." | Türün sayfasını gönderin: omvila.com.tr/kuafor, /berber, /guzellik-merkezi (tırnak için de), /spa-masaj, /diyetisyen; yeni türlerde /dovme-piercing, /pet-kuaforu, /kisisel-antrenor, /ozel-ders, /fotograf-studyosu, /danismanlik. Sayfa henüz açılmıyorsa omvila.com.tr gönderin. Ardından: "Yarın bakabildiniz mi diye yazayım mı?" |
 | "Zaten program kullanıyoruz." | "Ne güzel. Müşteri oradan saatini kendisi seçebiliyor mu?" Evet derse: "Memnunsanız değiştirmeyin. En çok neyi eksik buluyorsunuz?" |
 | "DM ya da WhatsApp bize yetiyor." | "Anlıyorum. Akşam geç saatte yazana kim cevap veriyor?" |
 | "Müşterim bunu kullanmaz." | "Uygulama indirmiyor, üye olmuyor. Bağlantıyı açıp saat seçiyor, telefonuna gelen kodla bitiriyor. Arayanı da siz takvime yazarsınız." |
 | "Gelmeyen müşteri çok." | "Randevudan önce hatırlatma SMS'i gidiyor; isterseniz kapora istersiniz, havale doğrudan sizin hesabınıza gelir. Haftada kaç kişi gelmiyor?" Sayıyı not alın. |
+| "Hemen kaydolayım." | Kaydı birlikte açın. Türü listede henüz yoksa Diğer'i seçin, hizmetleri elle girin; tür gelince Ayarlar › İşletme bilgileri'nden değiştirirsiniz. |
 | "Grup dersim var." (pilates, yoga) | "Şu an her randevu tek kişilik, grup dersi açılmıyor. Birebir dersleriniz de var mı?" Yoksa uğraşmayın, not alın. |
 | "Hayvanın ya da öğrencinin bilgisini tutuyor mu?" | "Ayrı kayıt yok. Müşteri randevu alırken not yazabiliyor, siz de randevuya not ekliyorsunuz. 18 yaşından küçük öğrencide randevuyu velisi alıyor." |
 | "İlgilenmiyorum." | "Anladım, cevabınız için teşekkür ederim. Bir daha yazmam." Yazmayın. |
