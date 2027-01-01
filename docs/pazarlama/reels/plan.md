@@ -652,11 +652,11 @@ Anılmayacaklar (§ 1 sınırlarına ek): değerlendirme daveti yalnız uygulama
 | Gün | İçerik | Tür | Ne |
 |---|---|---|---|
 | 11 Ocak Pazartesi | `bilgi-hatirlatma` (taslak hazır) | Bilgi | Hatırlatma mesajını nasıl yazarsınız: ne zaman gider, içinde ne olur (saat, adres, değiştirme yolu), örnek metinler |
-| 12 Ocak Salı | `kapora` (taslak hazır) | Yeniden | `kapora-deneyin`, 17,2 sn; efekt yok (asıl video da efektsiz) |
+| 12 Ocak Salı | `bir-saat` (hazır) | Ürün hikâyesi | "Salı 14:30"un hikâyesi, 29 sn, konuşmasız (§ 0). Profilde sabitlenir, hikâyede video ve bağlantı çıkartması (ürün sahibi kararı, 2 Ocak 2027) |
 | 13 Ocak Çarşamba | `yanlis-gun` (taslak hazır) | Tanıdık an | Müşteri kapıda: "Bugün değil miydi?" Randevusu yarın; bugünün takvimi dolu |
 | 14 Ocak Perşembe | `soru-uygulama` (taslak hazır) | Soru-cevap | "Müşterim uygulama indirmek zorunda mı?" Hayır: bağlantıdan üye olmadan randevu alır |
 | 15 Ocak Cuma | `onay` (taslak hazır) | Ürün | Online talep gelir, "Onay bekliyor"; tek dokunuşla onaylanır, müşteriye haber gider; onay gerekmeyen hizmet doğrudan takvime düşer (`RandevuKurallari`, `RandevuDetay`) |
-| 16 Ocak Cumartesi | `sablon-kurallar` (taslak hazır) | Şablon | "Randevu kurallarımız": iptal süresi, kapora, geç kalma satırları boş; `bilgi-iptal` ile aynı dil |
+| 16 Ocak Cumartesi | `kapora` (taslak hazır) | Yeniden | `kapora-deneyin`, 17,2 sn; efekt yok (asıl video da efektsiz). 12 Ocak'tan kaydı; kapanışı 31 Ocak kampanyası olduğu için ocakta kalır |
 | 17 Ocak Pazar | `hatirlatma` (taslak hazır) | Yeniden | `hatirlatma-deneyin`, 18,1 sn |
 | 18 Ocak Pazartesi | `bilgi-gec-kalan` (taslak hazır) | Bilgi | Geç kalan müşteriye ne dersiniz: tolerans süresi, kısaltılmış hizmet, tekrar edene kural, örnek mesaj |
 | 19 Ocak Salı | `gece-randevu` (taslak hazır) | Yeniden | `gece-randevu-deneyin`, 16 sn |
@@ -719,7 +719,7 @@ Paylaşmadan önce her seferinde:
 
 ### 8 Şubat – 7 Mart 2027 takvimi (aday)
 
-Haftalık düzen aynı kalır (Pazartesi bilgi, Salı yeniden, Çarşamba tanıdık an, Perşembe soru-cevap, Cuma ürün, Cumartesi şablon, Pazar yeniden). Lansman öncesi videoların sonuncusu (`urun-stok`, `sadakat`) bu dönemde yeniden paylaşılır; ardından Salı ve Pazar 24 Ocak istatistiğindeki en iyi üç videoya, farklı açılış başlığıyla ayrılır. Yeniden havuzu 23 Şubat'ta biter; 28 Şubat'tan sonra Salı ikinci ürün günü, Pazar ikinci tanıdık an günü olur. Hepsi adaydır; 24 Ocak istatistiği 3. ve 4. haftayı değiştirebilir.
+Haftalık düzen aynı kalır (Pazartesi bilgi, Salı yeniden, Çarşamba tanıdık an, Perşembe soru-cevap, Cuma ürün, Cumartesi şablon, Pazar yeniden). Lansman öncesi videoların sonuncusu (`urun-stok`, `sadakat`) bu dönemde yeniden paylaşılır; ardından Salı ve Pazar 24 Ocak istatistiğindeki en iyi üç videoya, farklı açılış başlığıyla ayrılır. Yeniden havuzu 23 Şubat'ta biter; 28 Şubat'tan sonra Salı ikinci ürün günü (2 Mart'ta ocaktan kayan `sablon-kurallar`), Pazar ikinci tanıdık an günü olur. Hepsi adaydır; 24 Ocak istatistiği 3. ve 4. haftayı değiştirebilir.
 
 Her konu yazılmadan önce belgeden doğrulanır; doğrulanamayan soru-cevap başka bir soruyla değişir. Tutar, mağaza uygulaması (K4), Google Takvim (K7) ve WhatsApp anılmaz; değerlendirme videosu yapılmaz. Ramazan Bayramı tarihi metne yazılmadan önce teyit edilir.
 
@@ -747,7 +747,7 @@ Her konu yazılmadan önce belgeden doğrulanır; doğrulanamayan soru-cevap ba�
 | 27 Şubat Cumartesi | `sablon-once-sonra` (taslak hazır) | Şablon | Önce/sonra fotoğraf çerçevesi ve "izinle paylaşıldı" notu; `bilgi-fotograf-izni` ile bağlantılı |
 | 28 Şubat Pazar | — | Tanıdık an (ikinci) | Konu 24 Ocak istatistiğinden sonra seçilir |
 | 1 Mart Pazartesi | `bilgi-bayram` (taslak hazır) | Bilgi | Bayram öncesi yoğunluk: erken duyurmak, kapalı günü ve uzun günü girmek (`ozel-gun` ile bağlantılı) |
-| 2 Mart Salı | — | Ürün (ikinci) | Konu 24 Ocak istatistiğinden sonra seçilir |
+| 2 Mart Salı | `sablon-kurallar` (taslak hazır) | Şablon | "Randevu kurallarımız": iptal süresi, kapora, geç kalma satırları boş; `bilgi-iptal` ile aynı dil. 16 Ocak'tan kaydı |
 | 3 Mart Çarşamba | `erken-gelen` (taslak hazır) | Tanıdık an | Müşteri 40 dakika erken gelir, koltuk dolu |
 | 4 Mart Perşembe | `soru-gelmeyen` (taslak hazır) | Soru-cevap | "Hep gelmeyen müşteriye ne yapabilirim?" Riskli işaretlenir, kapora istenebilir (`gelmedi`, `kapora` ile aynı gerçekler) |
 | 5 Mart Cuma | `sessiz-saat` (taslak hazır) | Ürün | Sessiz saate (22:00–08:00) denk gelen müşteri hatırlatması 08:00'e kayar; doğrulama kodu ve kapora mesajı beklemez (`QuietHoursLocal`, `ReminderPlanner`). İşletme bildirimi anılmaz (push, K4) |
@@ -839,7 +839,7 @@ Eski programdan geçmek gözünüzü korkutmasın. Müşteri listenizi CSV dosya
 #salonyönetimi #müşterilistesi #randevu #kuaför #berber #güzelliksalonu #omvila
 ```
 
-**bir-saat** (profilde sabitlenir; günü belirlenmedi, içinde "Salı 14:30" geçtiği için salı günü uygundur)
+**bir-saat** (12 Ocak Salı, profilde sabitlenir)
 ```
 Salı 14:30. Ayşe gelecekti, gelmedi. Saat boş geçti.
 
@@ -1059,7 +1059,7 @@ OMVILA kullanıyorsanız aynı günleri Çalışma saatleri › Özel gün ekle 
 #kuaför #berber #güzelliksalonu #salonsahibi #randevu #hikâyeşablonu #tatil #omvila
 ```
 
-**kapora, yeniden** (12 Ocak)
+**kapora, yeniden** (16 Ocak)
 ```
 Gelmeyen müşteri boş kalan bir saat demek. Daha önce gelmeyenden kapora isteyin: müşteri havaleyi doğrudan sizin hesabınıza yapar, siz "Kapora geldi" deyince randevu onaylanır.
 
