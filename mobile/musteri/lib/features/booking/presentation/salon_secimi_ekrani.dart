@@ -129,13 +129,29 @@ class SalonSecimiEkrani extends ConsumerWidget {
   }
 }
 
-/// Salon seçildi: tek şubede doğrudan, birden çok şubede şube sorulur.
+/// Salon seçildi: taslak başlar, hizmet adımı açılır.
 Future<void> salonSecildi(
   BuildContext context,
   WidgetRef ref,
   MeBrand brand,
 ) async {
+  if (await taslakBaslat(context, ref, brand) && context.mounted) {
+    await context.push(Routes.yrHizmet);
+  }
+}
+
+/// Salonun randevu taslağını başlatır: tek şubede doğrudan, birden çok şubede
+/// şube sorulur. Online randevu kapalıysa veya şube seçilmezse false.
+Future<bool> taslakBaslat(
+  BuildContext context,
+  WidgetRef ref,
+  MeBrand brand,
+) async {
   final branches = brand.branches;
+  if (!brand.bookingEnabled || branches.isEmpty) {
+    return false;
+  }
+
   final branch = branches.length == 1
       ? branches.single
       : await showModalBottomSheet<MeBranchRef>(
@@ -171,7 +187,7 @@ Future<void> salonSecildi(
           ),
         );
   if (branch == null || !context.mounted) {
-    return;
+    return false;
   }
 
   ref
@@ -184,7 +200,7 @@ Future<void> salonSecildi(
           branchName: branch.name,
         ),
       );
-  await context.push(Routes.yrHizmet);
+  return true;
 }
 
 class _SalonSatiri extends ConsumerWidget {

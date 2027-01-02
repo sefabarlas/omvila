@@ -1,5 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_musteri/app/router.dart';
 import 'package:omvila_musteri/features/brands/data/brands_repository.dart';
 import 'package:omvila_musteri/features/notifications/presentation/bildirimler_ekrani.dart';
@@ -20,6 +22,7 @@ Future<TestDeps> _start(
   FakeBrandsRepository? brands,
   FakeAppointmentsRepository? appointments,
   FakeWaitlistRepository? waitlist,
+  FakeBookingRepository? booking,
 }) async {
   usePhone(tester);
   final deps = TestDeps(
@@ -27,6 +30,8 @@ Future<TestDeps> _start(
     brands: brands,
     appointments: appointments,
     waitlist: waitlist,
+    booking:
+        booking ?? FakeBookingRepository(catalogValue: kuaforDefneKatalog()),
   );
   final container = deps.container();
   addTearDown(container.dispose);
@@ -166,12 +171,55 @@ void main() {
     expect(find.text('Kod gönder'), findsOneWidget);
   });
 
-  testWidgets('işletme bağlantısı işletmeyi ekler', (tester) async {
-    final deps = await _start(
+  testWidgets(
+    'işletme bağlantısı işletmeyi ekler ve hizmet seçimini açar; geri '
+    'Randevularım',
+    (tester) async {
+      final deps = await _start(
+        tester,
+        store: signedInStore(),
+        location: '/kuafor-defne',
+        brands: FakeBrandsRepository(brands: [brand('Kuaför Defne')]),
+      );
+      expect(deps.brands.saved, [('kuafor-defne', BrandSource.link)]);
+      expect(find.text('Hizmet seçin'), findsOneWidget);
+      expect(find.text('Kuaför Defne'), findsOneWidget);
+
+      await tester.tap(find.byTooltip('Geri'));
+      await tester.pumpAndSettle();
+      expect(find.text('Merhaba Merve'), findsOneWidget);
+      expect(deps.brands.saved, hasLength(1));
+    },
+  );
+
+  testWidgets('açık uygulamada aynı bağlantı yeniden hizmet seçimini açar', (
+    tester,
+  ) async {
+    await _start(
       tester,
       store: signedInStore(),
       location: '/kuafor-defne',
       brands: FakeBrandsRepository(brands: [brand('Kuaför Defne')]),
+    );
+    GoRouter.of(tester.element(find.text('Hizmet seçin'))).go('/kuafor-defne');
+    await tester.pumpAndSettle();
+    expect(find.text('Hizmet seçin'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Geri'));
+    await tester.pumpAndSettle();
+    expect(find.text('Merhaba Merve'), findsOneWidget);
+  });
+
+  testWidgets('online randevusu kapalı işletmenin bağlantısı yalnız ekler', (
+    tester,
+  ) async {
+    final deps = await _start(
+      tester,
+      store: signedInStore(),
+      location: '/kuafor-defne',
+      brands: FakeBrandsRepository(
+        brands: [brand('Kuaför Defne', bookingEnabled: false)],
+      ),
     );
     expect(deps.brands.saved, [('kuafor-defne', BrandSource.link)]);
     expect(find.text('Merhaba Merve'), findsOneWidget);
@@ -179,6 +227,48 @@ void main() {
       find.text('Kuaför Defne İşletmelerim listesine eklendi.'),
       findsOneWidget,
     );
+  });
+
+  group('birden çok şubeli işletmenin bağlantısı', () {
+    Future<void> open(WidgetTester tester) => _start(
+      tester,
+      store: signedInStore(),
+      location: '/kuafor-defne',
+      brands: FakeBrandsRepository(
+        brands: [
+          brand(
+            'Kuaför Defne',
+            branches: [
+              MeBranchRef(id: 'br-1', name: 'Kadıköy', district: 'Kadıköy'),
+              MeBranchRef(id: 'br-2', name: 'Moda', district: 'Kadıköy'),
+            ],
+          ),
+        ],
+      ),
+    );
+
+    testWidgets('şubeyi sorar, seçilince hizmet seçimini açar', (tester) async {
+      await open(tester);
+      expect(find.text('Hangi şube?'), findsOneWidget);
+
+      await tester.tap(find.text('Moda'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('Moda şubesi · birden fazla seçebilirsiniz'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('şube seçilmeden kapatılırsa Randevularım', (tester) async {
+      await open(tester);
+      await tester.tapAt(const Offset(20, 20));
+      await tester.pumpAndSettle();
+      expect(find.text('Merhaba Merve'), findsOneWidget);
+      expect(
+        find.text('Kuaför Defne İşletmelerim listesine eklendi.'),
+        findsOneWidget,
+      );
+    });
   });
 
   testWidgets('bulunmayan işletme bağlantısı geçersiz', (tester) async {
@@ -213,6 +303,6 @@ void main() {
     await tester.tap(find.text('Bildirimlere izin ver'));
     await tester.pumpAndSettle();
     expect(deps.brands.saved, [('kuafor-defne', BrandSource.link)]);
-    expect(find.text('Merhaba Merve'), findsOneWidget);
+    expect(find.text('Hizmet seçin'), findsOneWidget);
   });
 }

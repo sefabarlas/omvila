@@ -121,18 +121,22 @@ MeBrand brand(
   String? lastStaffId,
   String? logoUrl,
   List<MeBrandPackageBadge> packages = const [],
+  bool bookingEnabled = true,
+  List<MeBranchRef>? branches,
 }) => MeBrand(
   id: 'brand-$slug',
   name: name,
   slug: slug,
   logoUrl: logoUrl,
   coverColor: MeBrandCoverColorEnum.kum,
-  bookingEnabled: true,
+  bookingEnabled: bookingEnabled,
   hasBooked: lastVisit != null,
   savedUtc: null,
   lastVisitOn: lastVisit == null ? null : DateTime.parse(lastVisit),
   lastStaffId: lastStaffId,
-  branches: [MeBranchRef(id: 'br-$slug', name: 'Kadıköy', district: 'Kadıköy')],
+  branches:
+      branches ??
+      [MeBranchRef(id: 'br-$slug', name: 'Kadıköy', district: 'Kadıköy')],
   activePackages: packages,
 );
 
